@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AMSSS TECHNOLOGICAL INNOVATION</title>
+<meta name="description" content="Solutions numériques, marketing digital et développement commercial à Niamey, Niger.">
+<meta name="theme-color" content="#07152e">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fc;
+    color: #18243a;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    overflow-wrap: anywhere;
+}
+
+/* EN-TETE */
+
+header {
+    background: #07152e;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #38a0ff;
+    letter-spacing: 3px;
+}
+
+header h1 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #c9d9ef;
+    font-size: 13px;
+}
+
+/* MENU */
+
+.navbar {
+    background: #10264b;
+    min-height: 65px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.menu-toggle {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 29px;
+    cursor: pointer;
+    padding: 0 5px;
+}
+
+.nav-logo {
+    color: #38a0ff;
+    font-weight: bold;
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 230px;
+    background: #10264b;
+    padding: 12px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    border-radius: 0 0 10px 0;
+}
+
+.nav-links.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 13px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.nav-links a:hover {
+    color: #38a0ff;
+    background: #183966;
+}
+
+/* ACCUEIL */
+
+.hero {
+    background: linear-gradient(135deg, #07152e, #164b8b);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h2 {
+    font-size: clamp(27px, 5vw, 42px);
+    line-height: 1.25;
+    max-width: 750px;
+    margin: 0 auto 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #dceaff;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 6px 14px;
+    border: 1px solid #8fc7ff;
+    border-radius: 30px;
+    color: #dceaff;
+    font-size: 12px;
+}
+
+.btn {
+    display: inline-block;
+    background: #1685ed;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 22px;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 20px;
+    scroll-margin-top: 80px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    color: #0b2b59;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #68778e;
+}
+
+/* SERVICES */
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 230px), 1fr)
+    );
+    gap: 20px;
+}
+
+.service-card,
+.portfolio-card,
+.about {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.service-card h3,
+.portfolio-card h3 {
+    color: #126ac0;
+    margin-bottom: 12px;
+}
+
+.service-card p,
+.portfolio-card p {
+    color: #536176;
+}
+
+/* A PROPOS */
+
+.about p {
+    margin-bottom: 14px;
+}
+
+.founder {
+    margin-top: 25px;
+    padding: 20px;
+    background: #edf5ff;
+    border-left: 4px solid #1685ed;
+    border-radius: 7px;
+}
+
+.founder h3 {
+    color: #0b2b59;
+    margin-bottom: 8px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.contact p {
+    margin: 13px 0;
+}
+
+.contact-detail {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.contact-detail a {
+    color: #126ac0;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.contact-buttons .btn {
+    margin-top: 0;
+}
+
+.whatsapp-btn {
+    background: #168a50;
+}
+
+.whatsapp-btn:hover {
+    background: #106c3e;
+}
+
+.email-btn {
+    background: #126ac0;
+}
+
+.email-btn:hover {
+    background: #0b4f92;
+}
+
+/* FOOTER */
+
+footer {
+    background: #07152e;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* ORDINATEUR */
+
+@media (min-width: 900px) {
+    .nav-links {
+        display: flex;
+        position: static;
+        width: auto;
+        background: transparent;
+        padding: 0;
+        box-shadow: none;
+        flex-direction: row;
+        margin-left: auto;
+    }
+
+    .nav-links a {
+        border: none;
+        padding: 8px;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 16px;
+    }
+
+    .hero {
+        padding: 65px 18px;
+    }
+
+    section {
+        padding: 45px 16px;
+    }
+
+    .section-title h2 {
+        font-size: 25px;
+    }
+
+    .contact {
+        padding: 25px 15px;
+    }
+
+    .contact-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact-buttons .btn {
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AMSSS</div>
+    <h1>TECHNOLOGICAL INNOVATION</h1>
+    <p>La technologie au service de vos ambitions.</p>
+</header>
+
+<!-- MENU DE NAVIGATION -->
+
+<nav class="navbar">
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <div class="nav-logo">AMSSS</div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#accueil">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#apropos">À propos</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+</nav>
+
+<main>
+
+<!-- ACCUEIL -->
+
+<div class="hero" id="accueil">
+
+    <h2>Construisons ensemble votre avenir numérique.</h2>
+
+    <p>
+        Nous accompagnons les particuliers,
+        les entrepreneurs et les organisations
+        dans leurs projets numériques et leur développement.
+    </p>
+
+    <a class="btn"
+       href="https://wa.me/22788576676?text=Bonjour%20AMSSS%20TECHNOLOGICAL%20INNOVATION%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20vos%20services."
+       target="_blank"
+       rel="noopener noreferrer">
+        Parlons de votre projet
+    </a>
+
+    <br>
+
+    <span class="status">
+        Entreprise en phase de lancement
+    </span>
+
+</div>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+    <div class="section-title">
+        <h2>Nos services</h2>
+        <p>Des solutions numériques adaptées à vos ambitions.</p>
+    </div>
+
+    <div class="services">
+
+        <div class="service-card">
+            <h3>Solutions numériques</h3>
+            <p>
+                Création de sites web, catalogues numériques,
+                solutions digitales et accompagnement technologique.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Marketing digital</h3>
+            <p>
+                Création de contenus visuels, gestion des réseaux
+                sociaux et stratégies de communication numérique.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Développement commercial</h3>
+            <p>
+                Accompagnement des entrepreneurs et entreprises
+                dans leur visibilité et leur présence numérique.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Innovation et intelligence artificielle</h3>
+            <p>
+                Étude et conception progressive de solutions
+                intelligentes et d'automatisation.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- A PROPOS -->
+
+<section id="apropos">
+
+    <div class="section-title">
+        <h2>À propos de AMSSS</h2>
+        <p>Une vision tournée vers l'innovation.</p>
+    </div>
+
+    <div class="about">
+
+        <p>
+            AMSSS TECHNOLOGICAL INNOVATION est un projet
+            entrepreneurial porté par une ambition :
+            rendre les technologies numériques plus accessibles
+            et accompagner la transformation digitale
+            des particuliers et des organisations.
+        </p>
+
+        <p>
+            Notre approche repose sur l'innovation,
+            la créativité, la qualité du service
+            et la recherche de solutions concrètes.
+        </p>
+
+        <p>
+            Notre priorité est le marché nigérien,
+            avec une ambition de développement progressif
+            vers d'autres marchés africains et internationaux.
+        </p>
+
+        <div class="founder">
+            <h3>Direction</h3>
+            <p><strong>Abdourahamane Mahamadou</strong></p>
+            <p>Fondateur et Directeur général</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+
+    <div class="section-title">
+        <h2>Portfolio</h2>
+        <p>Découvrez un projet numérique réalisé.</p>
+    </div>
+
+    <div class="portfolio-card">
+
+        <h3>GERMANY SHOP</h3>
+
+        <p>
+            Projet de vitrine commerciale numérique consacré
+            à la présentation de produits importés d'Allemagne
+            et proposés à Niamey.
+        </p>
+
+        <a class="btn"
+           href="https://abdouramanemahamadou618-maker.github.io/germany-shop/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Découvrir le projet
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="section-title">
+        <h2>Contactez-nous</h2>
+        <p>Parlons de votre prochain projet.</p>
+    </div>
+
+    <div class="contact">
+
+        <p>
+            Vous avez un projet ou souhaitez développer
+            votre présence numérique ? Contactez-nous.
+        </p>
+
+        <p><strong>AMSSS TECHNOLOGICAL INNOVATION</strong></p>
+
+        <p>📍 Niamey, Niger</p>
+
+        <p class="contact-detail">
+            📱 WhatsApp :
+            <a href="https://wa.me/22788576676"
+               target="_blank"
+               rel="noopener noreferrer">
+                +227 88 57 66 76
+            </a>
+        </p>
+
+        <p class="contact-detail">
+            📧 E-mail :
+            <a href="mailto:abdouramanemahamadou618@gmail.com?subject=Demande%20de%20renseignements%20-%20AMSSS&body=Bonjour%20AMSSS%2C%0A%0AJe%20souhaite%20obtenir%20des%20informations%20sur%20vos%20services.%0A%0ACordialement.">
+                abdouramanemahamadou618@gmail.com
+            </a>
+        </p>
+
+        <div class="contact-buttons">
+
+            <a class="btn whatsapp-btn"
+               href="https://wa.me/22788576676?text=Bonjour%20AMSSS%20TECHNOLOGICAL%20INNOVATION%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20vos%20services."
+               target="_blank"
+               rel="noopener noreferrer">
+                Contacter sur WhatsApp
+            </a>
+
+            <a class="btn email-btn"
+               href="mailto:abdouramanemahamadou618@gmail.com?subject=Demande%20de%20renseignements%20-%20AMSSS">
+                Envoyer un e-mail
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <p><strong>AMSSS TECHNOLOGICAL INNOVATION</strong></p>
+
+    <p>La technologie au service de vos ambitions.</p>
+
+    <p>Niamey, Niger</p>
+
+    <p>
+        © 2026 AMSSS TECHNOLOGICAL INNOVATION.
+        Tous droits réservés.
+    </p>
+
+</footer>
+
+<script>
+
+/* MENU HAMBURGER */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function () {
+
+    const isOpen = navLinks.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.innerHTML = isOpen ? "✕" : "☰";
+
+});
+
+/* FERMETURE DU MENU APRES SELECTION */
+
+navLinks.querySelectorAll("a").forEach(function (link) {
+
+    link.addEventListener("click", function () {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.innerHTML = "☰";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+
+
