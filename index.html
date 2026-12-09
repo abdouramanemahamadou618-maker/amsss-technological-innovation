@@ -1,653 +1,473 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>AMSSS TECHNOLOGICAL INNOVATION</title>
-<meta name="description" content="Solutions numériques, marketing digital et développement commercial à Niamey, Niger.">
 <meta name="theme-color" content="#07152e">
+<meta name="description" content="AMSSS TECHNOLOGICAL INNOVATION accompagne les entrepreneurs et organisations dans leurs projets numériques à Niamey, Niger.">
+<title>AMSSS TECHNOLOGICAL INNOVATION | Solutions numériques</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --navy:#061329;
+  --navy-2:#0a1d3b;
+  --blue:#1685ed;
+  --cyan:#55c7ff;
+  --ink:#14233b;
+  --muted:#64748b;
+  --paper:#f4f7fc;
+  --white:#fff;
+  --line:rgba(255,255,255,.12);
+  --shadow:0 22px 60px rgba(5,20,48,.12);
 }
-
-html {
-    scroll-behavior: smooth;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#70caff;text-transform:uppercase;letter-spacing:2px;font-size:.72rem;font-weight:800}
+.eyebrow:before{content:"";width:24px;height:2px;background:currentColor}
+.section{padding:100px 0}
+.section-heading{max-width:680px;margin:0 auto 48px;text-align:center}
+.section-heading .eyebrow{color:var(--blue)}
+.section-heading h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;letter-spacing:-1.2px;color:var(--navy);margin:13px 0}
+.section-heading p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:9px;font-weight:800;font-size:.92rem;transition:transform .25s,box-shadow .25s,background .25s;border:1px solid transparent}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:linear-gradient(110deg,#1685ed,#36b7ff);color:#fff;box-shadow:0 12px 28px rgba(22,133,237,.25)}
+.btn-primary:hover{box-shadow:0 17px 34px rgba(22,133,237,.36)}
+.btn-outline{border-color:rgba(255,255,255,.32);color:#fff;background:rgba(255,255,255,.05)}
+.btn-outline:hover{background:rgba(255,255,255,.12)}
+/* top bar and navigation */
+.topbar{background:#040d1d;color:#b8c8df;font-size:.78rem;padding:8px 0}
+.topbar-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.topbar strong{color:#fff}
+.site-header{position:sticky;top:0;z-index:1000;background:rgba(6,19,41,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;min-width:0}
+.brand-mark{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#1b9cff,#0755b4);box-shadow:0 8px 22px rgba(22,133,237,.3);font-size:1.1rem;font-weight:900;letter-spacing:-1px}
+.brand-name{font-weight:900;letter-spacing:1.6px;font-size:1.05rem;line-height:1.1}
+.brand-name small{display:block;color:#9bb6d8;font-size:.58rem;letter-spacing:1.45px;margin-top:5px}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{color:#d4e0f1;font-size:.88rem;font-weight:650;transition:color .2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-links .nav-cta{padding:10px 16px;border-radius:8px;background:var(--blue);color:#fff}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:8px;width:44px;height:44px;font-size:1.45rem;cursor:pointer}
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 80% 20%,rgba(28,139,245,.25),transparent 30%),linear-gradient(125deg,#061329 0%,#0a2450 56%,#073b72 100%);color:#fff;padding:104px 0 92px}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(105,190,255,.16);border-radius:50%;width:480px;height:480px;right:-150px;top:-210px;animation:orbit 22s linear infinite}
+.hero:after{width:620px;height:620px;right:-220px;top:-280px;animation-direction:reverse}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px}
+.hero-copy{animation:rise .8s both}
+.hero h1{font-size:clamp(2.55rem,5.5vw,4.65rem);line-height:1.06;letter-spacing:-2.5px;max-width:720px;margin:20px 0}
+.hero h1 span{background:linear-gradient(90deg,#fff,#71caff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy>p{max-width:610px;color:#c5d7ef;font-size:1.05rem}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.launch-status{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:8px 13px;border:1px solid rgba(142,204,255,.28);border-radius:30px;color:#d9ebff;background:rgba(255,255,255,.06);font-size:.76rem}
+.launch-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#59d69b;box-shadow:0 0 0 5px rgba(89,214,155,.12)}
+.hero-visual{min-height:360px;position:relative;display:grid;place-items:center;animation:rise .9s .15s both}
+.orbit-card{width:min(100%,390px);padding:28px;border:1px solid rgba(255,255,255,.18);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045));box-shadow:0 30px 80px rgba(0,0,0,.25);backdrop-filter:blur(14px);transform:rotate(2deg)}
+.visual-top{display:flex;justify-content:space-between;align-items:center;color:#b9d8f7;font-size:.75rem}
+.visual-logo{font-weight:900;font-size:1.25rem;letter-spacing:2px;color:#fff}
+.visual-line{height:1px;background:rgba(255,255,255,.15);margin:22px 0}
+.visual-main{font-size:2rem;line-height:1.15;font-weight:850;letter-spacing:-1px}
+.visual-main span{color:#6dcaff}
+.visual-sub{color:#bdd0e9;font-size:.85rem;margin-top:12px}
+.visual-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.visual-pills span{border:1px solid rgba(255,255,255,.18);padding:7px 10px;border-radius:30px;font-size:.7rem;color:#d9eaff}
+.floating-chip{position:absolute;padding:12px 15px;border:1px solid rgba(255,255,255,.2);background:#102b52;color:#e8f5ff;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.2);font-size:.78rem;font-weight:750;animation:float 5s ease-in-out infinite}
+.chip-one{left:-3%;top:15%}.chip-two{right:-2%;bottom:12%;animation-delay:-2.5s}
+/* proof strip */
+.proof-strip{background:#fff;border-bottom:1px solid #e7edf5}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px 0}
+.proof-item{display:flex;align-items:center;justify-content:center;gap:12px;color:#40516a;font-size:.85rem;font-weight:750;text-align:center}
+.proof-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#eaf4ff;color:#0876d5;font-size:1.1rem}
+/* services */
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.service-card{position:relative;overflow:hidden;background:#fff;border:1px solid #e9eff7;border-radius:17px;padding:27px 23px;box-shadow:0 8px 25px rgba(11,37,75,.045);transition:transform .3s,box-shadow .3s,border-color .3s}
+.service-card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(22,133,237,.055);right:-45px;bottom:-55px;transition:transform .35s}
+.service-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:#c7e2ff}
+.service-card:hover:after{transform:scale(1.6)}
+.service-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#e9f5ff,#d8ebff);color:#0874d1;font-size:1.45rem;margin-bottom:20px}
+.service-card h3{font-size:1.08rem;color:var(--navy);margin-bottom:10px;line-height:1.3}
+.service-card p{color:var(--muted);font-size:.88rem}
+/* about */
+.about-section{background:#fff}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.about-art{min-height:340px;border-radius:22px;background:radial-gradient(circle at 70% 25%,rgba(87,195,255,.35),transparent 25%),linear-gradient(145deg,#061329,#104c8c);position:relative;overflow:hidden;display:grid;place-items:center;padding:30px;box-shadow:var(--shadow)}
+.about-art:before,.about-art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:50%;width:280px;height:280px}
+.about-art:after{width:390px;height:390px}
+.about-art-logo{position:relative;z-index:1;text-align:center;color:#fff}
+.about-art-logo strong{display:block;font-size:3rem;letter-spacing:5px}
+.about-art-logo span{font-size:.75rem;letter-spacing:3px;color:#a9d9ff}
+.about-copy .eyebrow{color:var(--blue)}
+.about-copy h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;letter-spacing:-1px;color:var(--navy);margin:14px 0 20px}
+.about-copy p{color:var(--muted);margin-bottom:14px}
+.founder-box{display:flex;align-items:center;gap:15px;margin-top:25px;padding:17px;border-radius:13px;background:#f0f6ff;border:1px solid #e0edfc}
+.founder-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0d3970;color:#fff;font-weight:900}
+.founder-box strong{display:block;color:var(--navy)}
+.founder-box span{color:var(--muted);font-size:.82rem}
+/* portfolio */
+.portfolio-section{background:linear-gradient(180deg,#f4f7fc,#edf3fa)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.project-card{background:#fff;border:1px solid #e5edf7;border-radius:19px;overflow:hidden;box-shadow:0 10px 30px rgba(8,30,65,.06);transition:transform .3s,box-shadow .3s}
+.project-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.project-visual{height:205px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:25px}
+.project-visual.germany{background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.24),transparent 24%),linear-gradient(130deg,#092344,#1474b8)}
+.project-visual.dubai{background:radial-gradient(circle at 75% 20%,rgba(255,221,151,.22),transparent 24%),linear-gradient(130deg,#101d32,#71532b)}
+.browser-window{width:min(100%,360px);border-radius:12px;background:rgba(255,255,255,.96);box-shadow:0 18px 40px rgba(0,0,0,.22);overflow:hidden;transform:rotate(-2deg);transition:transform .35s}
+.project-card:hover .browser-window{transform:rotate(0) scale(1.035)}
+.browser-bar{height:19px;background:#e9eef5;display:flex;align-items:center;gap:4px;padding:0 9px}
+.browser-bar i{width:5px;height:5px;border-radius:50%;background:#a8b5c5}
+.browser-content{padding:19px;color:#102342;text-align:left}
+.browser-content small{font-size:.55rem;letter-spacing:2px;color:#1477c9;font-weight:900}
+.browser-content strong{display:block;font-size:1.2rem;line-height:1.15;margin:7px 0}
+.browser-content span{font-size:.62rem;color:#63738a}
+.browser-blocks{display:flex;gap:7px;margin-top:13px}
+.browser-blocks b{height:35px;flex:1;border-radius:5px;background:linear-gradient(135deg,#dcecff,#a8d4ff)}
+.dubai .browser-content small{color:#98713b}
+.dubai .browser-blocks b{background:linear-gradient(135deg,#f0e2c6,#c5a36a)}
+.project-info{padding:25px}
+.project-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:11px}
+.project-top h3{font-size:1.2rem;color:var(--navy)}
+.project-tag{font-size:.67rem;font-weight:800;color:#0873ca;background:#eaf4ff;padding:5px 9px;border-radius:30px;white-space:nowrap}
+.project-info p{font-size:.89rem;color:var(--muted);margin-bottom:18px}
+.project-link{display:inline-flex;align-items:center;gap:8px;color:#0876d5;font-weight:850;font-size:.88rem}
+.project-link span{transition:transform .2s}
+.project-link:hover span{transform:translateX(5px)}
+/* CTA */
+.cta-section{padding:30px 0 95px;background:#edf3fa}
+.cta-panel{position:relative;overflow:hidden;border-radius:22px;padding:48px;background:radial-gradient(circle at 90% 10%,rgba(76,185,255,.25),transparent 25%),linear-gradient(120deg,#061329,#0d3970);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.cta-panel h2{font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.15;margin:10px 0}
+.cta-panel p{color:#c4d7ef;max-width:570px;font-size:.92rem}
+/* contact */
+.contact-section{background:#fff}
+.contact-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;background:#f5f8fc;border:1px solid #e8eef6;border-radius:20px;padding:35px}
+.contact-intro h3{font-size:1.55rem;color:var(--navy);margin-bottom:10px}
+.contact-intro p{color:var(--muted);font-size:.9rem}
+.contact-details{display:grid;gap:14px}
+.contact-row{display:flex;align-items:flex-start;gap:13px;padding:14px;background:#fff;border:1px solid #e9eff7;border-radius:12px}
+.contact-row .contact-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;background:#eaf4ff;border-radius:10px;color:#0876d5}
+.contact-row small{display:block;color:#8794a8;font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.8px}
+.contact-row a,.contact-row strong{color:#20324d;font-size:.9rem;font-weight:750;overflow-wrap:anywhere}
+.contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.contact-actions .btn{font-size:.82rem;padding:12px 15px}
+.btn-whatsapp{background:#168a50;color:#fff}
+.btn-email{background:#0e3970;color:#fff}
+/* footer */
+footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
+.footer-main{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer-brand{max-width:390px}
+.footer-brand .brand{margin-bottom:14px}
+.footer-brand p{font-size:.85rem;color:#94a9c5}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:.82rem;color:#c6d5e8}
+.footer-links a:hover{color:#65c8ff}
+.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:20px;font-size:.75rem;color:#8499b5}
+.footer-credit{color:#a9c8e9}
+.footer-credit a{color:#6bc7ff;font-weight:800}
+.whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:900;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#19a65b;color:#fff;font-size:1.5rem;box-shadow:0 10px 28px rgba(25,166,91,.35);transition:transform .2s}
+.whatsapp-float:hover{transform:translateY(-4px) scale(1.04)}
+/* reveal animations */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;gap:25px}.hero-copy{text-align:center}.hero-copy>p{margin:auto}.hero-actions{justify-content:center}.hero-visual{min-height:320px}
+ .services-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr;gap:35px}.about-art{min-height:260px}
+ .nav-links{gap:15px}.nav-links a{font-size:.82rem}
 }
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f7fc;
-    color: #18243a;
-    line-height: 1.7;
-    overflow-x: hidden;
+@media(max-width:700px){
+ .topbar-inner{justify-content:center;text-align:center}
+ .navbar{min-height:68px}.menu-toggle{display:block}
+ .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#081a35;padding:12px 20px 18px;border-top:1px solid var(--line);box-shadow:0 15px 25px rgba(0,0,0,.18)}
+ .nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .nav-links a{padding:12px 5px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.9rem}
+ .nav-links .nav-cta{text-align:center;margin-top:10px;border:0}
+ .hero{padding:75px 0 65px}.hero h1{letter-spacing:-1.5px}.hero-visual{min-height:290px}
+ .floating-chip{font-size:.68rem;padding:9px 11px}.chip-one{left:0}.chip-two{right:0}
+ .proof-grid{grid-template-columns:1fr;gap:13px;padding:20px 0}.proof-item{justify-content:flex-start}
+ .section{padding:72px 0}.section-heading{margin-bottom:32px}
+ .portfolio-grid{grid-template-columns:1fr}.project-visual{height:185px}
+ .cta-panel{padding:32px 24px;align-items:flex-start;flex-direction:column}
+ .contact-panel{grid-template-columns:1fr;padding:22px}
+ .footer-main{flex-direction:column}.footer-bottom{flex-direction:column}
+ .whatsapp-float{width:51px;height:51px;right:14px;bottom:14px}
 }
-
-a {
-    overflow-wrap: anywhere;
+@media(max-width:430px){
+ .container{width:min(100% - 30px,1120px)}
+ .brand-name{font-size:.9rem}.brand-name small{font-size:.51rem}
+ .services-grid{grid-template-columns:1fr}
+ .hero-actions{flex-direction:column;align-items:stretch}
+ .hero-actions .btn{width:100%}
+ .orbit-card{padding:21px}.visual-main{font-size:1.65rem}
+ .project-top{align-items:flex-start;flex-direction:column}
 }
-
-/* EN-TETE */
-
-header {
-    background: #07152e;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-}
-
-.logo {
-    font-size: 32px;
-    font-weight: bold;
-    color: #38a0ff;
-    letter-spacing: 3px;
-}
-
-header h1 {
-    font-size: 19px;
-    letter-spacing: 1px;
-}
-
-header p {
-    color: #c9d9ef;
-    font-size: 13px;
-}
-
-/* MENU */
-
-.navbar {
-    background: #10264b;
-    min-height: 65px;
-    padding: 12px 18px;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.menu-toggle {
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 29px;
-    cursor: pointer;
-    padding: 0 5px;
-}
-
-.nav-logo {
-    color: #38a0ff;
-    font-weight: bold;
-    font-size: 21px;
-    letter-spacing: 2px;
-}
-
-.nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 230px;
-    background: #10264b;
-    padding: 12px;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
-    border-radius: 0 0 10px 0;
-}
-
-.nav-links.active {
-    display: flex;
-    flex-direction: column;
-}
-
-.nav-links a {
-    color: white;
-    text-decoration: none;
-    padding: 13px 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.12);
-}
-
-.nav-links a:hover {
-    color: #38a0ff;
-    background: #183966;
-}
-
-/* ACCUEIL */
-
-.hero {
-    background: linear-gradient(135deg, #07152e, #164b8b);
-    color: white;
-    text-align: center;
-    padding: 85px 20px;
-}
-
-.hero h2 {
-    font-size: clamp(27px, 5vw, 42px);
-    line-height: 1.25;
-    max-width: 750px;
-    margin: 0 auto 20px;
-}
-
-.hero p {
-    max-width: 650px;
-    margin: auto;
-    color: #dceaff;
-}
-
-.status {
-    display: inline-block;
-    margin-top: 22px;
-    padding: 6px 14px;
-    border: 1px solid #8fc7ff;
-    border-radius: 30px;
-    color: #dceaff;
-    font-size: 12px;
-}
-
-.btn {
-    display: inline-block;
-    background: #1685ed;
-    color: white;
-    padding: 13px 22px;
-    border-radius: 7px;
-    text-decoration: none;
-    margin-top: 22px;
-    font-weight: bold;
-}
-
-/* SECTIONS */
-
-section {
-    max-width: 1100px;
-    margin: auto;
-    padding: 65px 20px;
-    scroll-margin-top: 80px;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.section-title h2 {
-    color: #0b2b59;
-    font-size: 29px;
-    margin-bottom: 8px;
-}
-
-.section-title p {
-    color: #68778e;
-}
-
-/* SERVICES */
-
-.services {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100%, 230px), 1fr)
-    );
-    gap: 20px;
-}
-
-.service-card,
-.portfolio-card,
-.about {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-}
-
-.service-card h3,
-.portfolio-card h3 {
-    color: #126ac0;
-    margin-bottom: 12px;
-}
-
-.service-card p,
-.portfolio-card p {
-    color: #536176;
-}
-
-/* A PROPOS */
-
-.about p {
-    margin-bottom: 14px;
-}
-
-.founder {
-    margin-top: 25px;
-    padding: 20px;
-    background: #edf5ff;
-    border-left: 4px solid #1685ed;
-    border-radius: 7px;
-}
-
-.founder h3 {
-    color: #0b2b59;
-    margin-bottom: 8px;
-}
-
-/* CONTACT */
-
-.contact {
-    background: white;
-    padding: 30px 20px;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    text-align: center;
-}
-
-.contact p {
-    margin: 13px 0;
-}
-
-.contact-detail {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-}
-
-.contact-detail a {
-    color: #126ac0;
-    text-decoration: underline;
-    font-weight: bold;
-}
-
-.contact-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.contact-buttons .btn {
-    margin-top: 0;
-}
-
-.whatsapp-btn {
-    background: #168a50;
-}
-
-.whatsapp-btn:hover {
-    background: #106c3e;
-}
-
-.email-btn {
-    background: #126ac0;
-}
-
-.email-btn:hover {
-    background: #0b4f92;
-}
-
-/* FOOTER */
-
-footer {
-    background: #07152e;
-    color: white;
-    text-align: center;
-    padding: 28px 15px;
-    font-size: 13px;
-}
-
-footer p {
-    margin: 5px 0;
-}
-
-/* ORDINATEUR */
-
-@media (min-width: 900px) {
-    .nav-links {
-        display: flex;
-        position: static;
-        width: auto;
-        background: transparent;
-        padding: 0;
-        box-shadow: none;
-        flex-direction: row;
-        margin-left: auto;
-    }
-
-    .nav-links a {
-        border: none;
-        padding: 8px;
-    }
-
-    .menu-toggle {
-        display: none;
-    }
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-    header h1 {
-        font-size: 16px;
-    }
-
-    .hero {
-        padding: 65px 18px;
-    }
-
-    section {
-        padding: 45px 16px;
-    }
-
-    .section-title h2 {
-        font-size: 25px;
-    }
-
-    .contact {
-        padding: 25px 15px;
-    }
-
-    .contact-buttons {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .contact-buttons .btn {
-        text-align: center;
-    }
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
-
-<header>
-    <div class="logo">AMSSS</div>
-    <h1>TECHNOLOGICAL INNOVATION</h1>
-    <p>La technologie au service de vos ambitions.</p>
-</header>
-
-<!-- MENU DE NAVIGATION -->
-
-<nav class="navbar">
-
-    <button class="menu-toggle"
-            id="menuToggle"
-            type="button"
-            aria-label="Ouvrir le menu"
-            aria-expanded="false">
-        ☰
-    </button>
-
-    <div class="nav-logo">AMSSS</div>
-
-    <div class="nav-links" id="navLinks">
-        <a href="#accueil">Accueil</a>
-        <a href="#services">Services</a>
-        <a href="#apropos">À propos</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#contact">Contact</a>
-    </div>
-
-</nav>
-
-<main>
-
-<!-- ACCUEIL -->
-
-<div class="hero" id="accueil">
-
-    <h2>Construisons ensemble votre avenir numérique.</h2>
-
-    <p>
-        Nous accompagnons les particuliers,
-        les entrepreneurs et les organisations
-        dans leurs projets numériques et leur développement.
-    </p>
-
-    <a class="btn"
-       href="https://wa.me/22788576676?text=Bonjour%20AMSSS%20TECHNOLOGICAL%20INNOVATION%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20vos%20services."
-       target="_blank"
-       rel="noopener noreferrer">
-        Parlons de votre projet
-    </a>
-
-    <br>
-
-    <span class="status">
-        Entreprise en phase de lancement
-    </span>
-
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span><strong>AMSSS</strong> · Niamey, Niger</span>
+    <span>La technologie au service de vos ambitions.</span>
+  </div>
 </div>
 
-<!-- SERVICES -->
-
-<section id="services">
-
-    <div class="section-title">
-        <h2>Nos services</h2>
-        <p>Des solutions numériques adaptées à vos ambitions.</p>
+<header class="site-header">
+  <nav class="navbar container" aria-label="Navigation principale">
+    <a class="brand" href="#accueil" aria-label="AMSSS, accueil">
+      <span class="brand-mark">A</span>
+      <span class="brand-name">AMSSS<small>TECHNOLOGICAL INNOVATION</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#apropos">À propos</a>
+      <a href="#portfolio">Portfolio</a>
+      <a class="nav-cta" href="#contact">Contactez-nous</a>
     </div>
+  </nav>
+</header>
 
-    <div class="services">
-
-        <div class="service-card">
-            <h3>Solutions numériques</h3>
-            <p>
-                Création de sites web, catalogues numériques,
-                solutions digitales et accompagnement technologique.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <h3>Marketing digital</h3>
-            <p>
-                Création de contenus visuels, gestion des réseaux
-                sociaux et stratégies de communication numérique.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <h3>Développement commercial</h3>
-            <p>
-                Accompagnement des entrepreneurs et entreprises
-                dans leur visibilité et leur présence numérique.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <h3>Innovation et intelligence artificielle</h3>
-            <p>
-                Étude et conception progressive de solutions
-                intelligentes et d'automatisation.
-            </p>
-        </div>
-
+<main>
+<section class="hero" id="accueil">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Votre partenaire numérique</span>
+      <h1>Construisons ensemble votre <span>avenir numérique.</span></h1>
+      <p>Nous accompagnons les particuliers, les entrepreneurs et les organisations dans leurs projets numériques, leur visibilité et leur développement.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%20TECHNOLOGICAL%20INNOVATION%2C%20je%20souhaite%20discuter%20de%20mon%20projet." target="_blank" rel="noopener noreferrer">Parlons de votre projet <span>↗</span></a>
+        <a class="btn btn-outline" href="#portfolio">Voir nos réalisations <span>↓</span></a>
+      </div>
+      <span class="launch-status">Entreprise en phase de lancement</span>
     </div>
-
+    <div class="hero-visual" aria-label="Présentation graphique d'AMSSS">
+      <div class="floating-chip chip-one">✦ Innovation</div>
+      <div class="orbit-card">
+        <div class="visual-top"><span>VOTRE VISION</span><span>01 / AMSSS</span></div>
+        <div class="visual-line"></div>
+        <div class="visual-logo">AMSSS<span style="color:#6dcaff">.</span></div>
+        <div class="visual-main">Le numérique<br><span>au service</span><br>de vos ambitions.</div>
+        <p class="visual-sub">Des idées. Des solutions. De nouvelles possibilités.</p>
+        <div class="visual-pills"><span>Web & digital</span><span>Communication</span><span>Innovation</span></div>
+      </div>
+      <div class="floating-chip chip-two">✧ Créativité & technologie</div>
+    </div>
+  </div>
 </section>
 
-<!-- A PROPOS -->
+<div class="proof-strip">
+  <div class="container proof-grid">
+    <div class="proof-item"><span class="proof-icon">⌘</span><span>Solutions adaptées à vos besoins</span></div>
+    <div class="proof-item"><span class="proof-icon">◇</span><span>Approche centrée sur le client</span></div>
+    <div class="proof-item"><span class="proof-icon">↗</span><span>Une ambition tournée vers l'avenir</span></div>
+  </div>
+</div>
 
-<section id="apropos">
-
-    <div class="section-title">
-        <h2>À propos de AMSSS</h2>
-        <p>Une vision tournée vers l'innovation.</p>
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Ce que nous faisons</span>
+      <h2>Nos services</h2>
+      <p>Des solutions numériques pensées pour accompagner vos projets et donner de la visibilité à vos activités.</p>
     </div>
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <div class="service-icon">⌘</div>
+        <h3>Solutions numériques</h3>
+        <p>Création de sites web, catalogues numériques et accompagnement dans la mise en place de votre présence en ligne.</p>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon">✳</div>
+        <h3>Marketing digital</h3>
+        <p>Création de contenus visuels, accompagnement des réseaux sociaux et réflexion autour de votre communication numérique.</p>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon">↗</div>
+        <h3>Développement commercial</h3>
+        <p>Accompagnement des entrepreneurs et entreprises pour améliorer leur visibilité et présenter leurs activités.</p>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon">✧</div>
+        <h3>Innovation & intelligence artificielle</h3>
+        <p>Exploration et conception progressive de solutions numériques intelligentes et de possibilités d'automatisation.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <div class="about">
+<section class="section about-section" id="apropos">
+  <div class="container about-grid">
+    <div class="about-art reveal">
+      <div class="about-art-logo"><strong>AMSSS</strong><span>TECHNOLOGICAL INNOVATION</span></div>
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">Qui sommes-nous ?</span>
+      <h2>Une vision ambitieuse, une progression concrète.</h2>
+      <p>AMSSS TECHNOLOGICAL INNOVATION est un projet entrepreneurial porté par une ambition : rendre les technologies numériques plus accessibles et accompagner la transformation digitale des particuliers et des organisations.</p>
+      <p>Notre approche repose sur l'innovation, la créativité, la qualité du service et la recherche de solutions concrètes adaptées aux besoins de chaque client.</p>
+      <p>Notre priorité est le marché nigérien, avec une ambition de développement progressif vers d'autres marchés africains et internationaux.</p>
+      <div class="founder-box">
+        <div class="founder-avatar">AM</div>
+        <div><strong>Abdourahamane Mahamadou</strong><span>Fondateur et Directeur général</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <p>
-            AMSSS TECHNOLOGICAL INNOVATION est un projet
-            entrepreneurial porté par une ambition :
-            rendre les technologies numériques plus accessibles
-            et accompagner la transformation digitale
-            des particuliers et des organisations.
-        </p>
-
-        <p>
-            Notre approche repose sur l'innovation,
-            la créativité, la qualité du service
-            et la recherche de solutions concrètes.
-        </p>
-
-        <p>
-            Notre priorité est le marché nigérien,
-            avec une ambition de développement progressif
-            vers d'autres marchés africains et internationaux.
-        </p>
-
-        <div class="founder">
-            <h3>Direction</h3>
-            <p><strong>Abdourahamane Mahamadou</strong></p>
-            <p>Fondateur et Directeur général</p>
+<section class="section portfolio-section" id="portfolio">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Quelques projets</span>
+      <h2>Nos réalisations</h2>
+      <p>Découvrez des projets numériques réalisés dans le cadre de notre activité.</p>
+    </div>
+    <div class="portfolio-grid">
+      <article class="project-card reveal">
+        <div class="project-visual germany">
+          <div class="browser-window">
+            <div class="browser-bar"><i></i><i></i><i></i></div>
+            <div class="browser-content">
+              <small>BOUTIQUE EN LIGNE · NIAMEY</small>
+              <strong>GERMANY SHOP</strong>
+              <span>Découvrez une sélection de produits importés d'Allemagne.</span>
+              <div class="browser-blocks"><b></b><b></b><b></b></div>
+            </div>
+          </div>
         </div>
-
-    </div>
-
-</section>
-
-<!-- PORTFOLIO -->
-
-<section id="portfolio">
-
-    <div class="section-title">
-        <h2>Portfolio</h2>
-        <p>Découvrez un projet numérique réalisé.</p>
-    </div>
-
-    <div class="portfolio-card">
-
-        <h3>GERMANY SHOP</h3>
-
-        <p>
-            Projet de vitrine commerciale numérique consacré
-            à la présentation de produits importés d'Allemagne
-            et proposés à Niamey.
-        </p>
-
-        <a class="btn"
-           href="https://abdouramanemahamadou618-maker.github.io/germany-shop/"
-           target="_blank"
-           rel="noopener noreferrer">
-            Découvrir le projet
-        </a>
-
-    </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-
-    <div class="section-title">
-        <h2>Contactez-nous</h2>
-        <p>Parlons de votre prochain projet.</p>
-    </div>
-
-    <div class="contact">
-
-        <p>
-            Vous avez un projet ou souhaitez développer
-            votre présence numérique ? Contactez-nous.
-        </p>
-
-        <p><strong>AMSSS TECHNOLOGICAL INNOVATION</strong></p>
-
-        <p>📍 Niamey, Niger</p>
-
-        <p class="contact-detail">
-            📱 WhatsApp :
-            <a href="https://wa.me/22788576676"
-               target="_blank"
-               rel="noopener noreferrer">
-                +227 88 57 66 76
-            </a>
-        </p>
-
-        <p class="contact-detail">
-            📧 E-mail :
-            <a href="mailto:abdouramanemahamadou618@gmail.com?subject=Demande%20de%20renseignements%20-%20AMSSS&body=Bonjour%20AMSSS%2C%0A%0AJe%20souhaite%20obtenir%20des%20informations%20sur%20vos%20services.%0A%0ACordialement.">
-                abdouramanemahamadou618@gmail.com
-            </a>
-        </p>
-
-        <div class="contact-buttons">
-
-            <a class="btn whatsapp-btn"
-               href="https://wa.me/22788576676?text=Bonjour%20AMSSS%20TECHNOLOGICAL%20INNOVATION%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20vos%20services."
-               target="_blank"
-               rel="noopener noreferrer">
-                Contacter sur WhatsApp
-            </a>
-
-            <a class="btn email-btn"
-               href="mailto:abdouramanemahamadou618@gmail.com?subject=Demande%20de%20renseignements%20-%20AMSSS">
-                Envoyer un e-mail
-            </a>
-
+        <div class="project-info">
+          <div class="project-top"><h3>GERMANY SHOP</h3><span class="project-tag">Site vitrine</span></div>
+          <p>Vitrine commerciale numérique consacrée à la présentation de produits importés d'Allemagne et proposés à Niamey.</p>
+          <a class="project-link" href="https://abdouramanemahamadou618-maker.github.io/germany-shop/" target="_blank" rel="noopener noreferrer">Découvrir le projet <span>→</span></a>
         </div>
+      </article>
 
+      <article class="project-card reveal">
+        <div class="project-visual dubai">
+          <div class="browser-window">
+            <div class="browser-bar"><i></i><i></i><i></i></div>
+            <div class="browser-content">
+              <small>CATALOGUE & SERVICES · NIAMEY</small>
+              <strong>DUBAÏ HOUSE</strong>
+              <span>Votre satisfaction, notre priorité.</span>
+              <div class="browser-blocks"><b></b><b></b><b></b></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-top"><h3>DUBAÏ HOUSE</h3><span class="project-tag">Site vitrine</span></div>
+          <p>Site vitrine avec catalogue numérique, présentation des catégories de produits et convertisseur de devises indicatives.</p>
+          <a class="project-link" href="https://abdouramanemahamadou618-maker.github.io/dubai-house/" target="_blank" rel="noopener noreferrer">Découvrir le projet <span>→</span></a>
+        </div>
+      </article>
     </div>
-
+  </div>
 </section>
 
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-panel reveal">
+      <div>
+        <span class="eyebrow">Votre prochain projet commence ici</span>
+        <h2>Vous avez une idée ?<br>Construisons-la ensemble.</h2>
+        <p>Présentez-nous votre besoin. Nous prendrons le temps de comprendre votre projet et d'étudier une solution adaptée.</p>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%2C%20j'aimerais%20vous%20parler%20d'un%20projet." target="_blank" rel="noopener noreferrer">Discuter sur WhatsApp ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Restons en contact</span>
+      <h2>Parlons de votre projet</h2>
+      <p>Une question, une idée ou un besoin ? Nous sommes à votre écoute.</p>
+    </div>
+    <div class="contact-panel reveal">
+      <div class="contact-intro">
+        <h3>Entrons en contact.</h3>
+        <p>Contactez AMSSS TECHNOLOGICAL INNOVATION pour présenter votre projet ou obtenir des renseignements sur nos services.</p>
+        <div class="contact-actions">
+          <a class="btn btn-whatsapp" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%20TECHNOLOGICAL%20INNOVATION%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20vos%20services." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a class="btn btn-email" href="mailto:abdouramanemahamadou618@gmail.com?subject=Demande%20de%20renseignements%20-%20AMSSS">Envoyer un e-mail ↗</a>
+        </div>
+      </div>
+      <div class="contact-details">
+        <div class="contact-row"><span class="contact-icon">⌖</span><div><small>Localisation</small><strong>Niamey, Niger</strong></div></div>
+        <div class="contact-row"><span class="contact-icon">◉</span><div><small>WhatsApp</small><a href="https://wa.me/22788576676" target="_blank" rel="noopener noreferrer">+227 88 57 66 76</a></div></div>
+        <div class="contact-row"><span class="contact-icon">✉</span><div><small>Adresse e-mail</small><a href="mailto:abdouramanemahamadou618@gmail.com">abdouramanemahamadou618@gmail.com</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-
-    <p><strong>AMSSS TECHNOLOGICAL INNOVATION</strong></p>
-
-    <p>La technologie au service de vos ambitions.</p>
-
-    <p>Niamey, Niger</p>
-
-    <p>
-        © 2026 AMSSS TECHNOLOGICAL INNOVATION.
-        Tous droits réservés.
-    </p>
-
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#accueil"><span class="brand-mark">A</span><span class="brand-name">AMSSS<small>TECHNOLOGICAL INNOVATION</small></span></a>
+        <p>La technologie au service de vos ambitions. Des solutions numériques pensées pour accompagner vos projets.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AMSSS TECHNOLOGICAL INNOVATION. Tous droits réservés.</span>
+      <span class="footer-credit">Site conçu et développé par <a href="https://abdouramanemahamadou618-maker.github.io/amsss-technological-innovation/">AMSSS TECHNOLOGICAL INNOVATION</a>.</span>
+    </div>
+  </div>
 </footer>
 
+<a class="whatsapp-float" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%2C%20je%20viens%20de%20visiter%20votre%20site." target="_blank" rel="noopener noreferrer" aria-label="Contacter AMSSS sur WhatsApp">◉</a>
+
 <script>
-
-/* MENU HAMBURGER */
-
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", function () {
-
-    const isOpen = navLinks.classList.toggle("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-    menuToggle.innerHTML = isOpen ? "✕" : "☰";
-
+menuToggle.addEventListener("click", () => {
+  const opened = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(opened));
+  menuToggle.setAttribute("aria-label", opened ? "Fermer le menu" : "Ouvrir le menu");
+  menuToggle.textContent = opened ? "✕" : "☰";
 });
 
-/* FERMETURE DU MENU APRES SELECTION */
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+    menuToggle.textContent = "☰";
+  });
+});
 
-navLinks.querySelectorAll("a").forEach(function (link) {
-
-    link.addEventListener("click", function () {
-
-        navLinks.classList.remove("active");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        menuToggle.innerHTML = "☰";
-
+/* Apparition progressive au défilement */
+const revealItems = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
+      }
     });
-
-});
-
+  }, { threshold: 0.12 });
+  revealItems.forEach(item => observer.observe(item));
+} else {
+  revealItems.forEach(item => item.classList.add("visible"));
+}
 </script>
-
 </body>
 </html>
-
-
