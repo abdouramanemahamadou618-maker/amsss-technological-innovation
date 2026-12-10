@@ -31,6 +31,15 @@ table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left
 <div class="card"><h3>Transactions</h3><div class="metric" id="transactionsCount">—</div><div class="metric-sub">Tentatives de paiement</div></div>
 <div class="card"><h3>Statut du compte</h3><div class="metric" id="statusMetric">—</div><div class="metric-sub">Activation après vérification du dossier</div></div>
 </div>
+<div class="card section">
+<div class="section-head"><h2>Tester une commande</h2><span class="pill">Mode test uniquement</span></div>
+<p class="muted">Créez une commande fictive pour vérifier le parcours technique. Aucun client ne sera débité et aucun paiement réel ne sera déclenché.</p>
+<form id="testOrderForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end">
+<label style="font-size:.85rem;font-weight:750">Montant (FCFA)<input id="testAmount" type="number" min="1" max="5000000" step="1" required placeholder="Ex. 1000" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin-top:6px"></label>
+<label style="font-size:.85rem;font-weight:750">Nom du client (facultatif)<input id="testCustomer" maxlength="120" placeholder="Client de test" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin-top:6px"></label>
+<label style="font-size:.85rem;font-weight:750">Description<input id="testDescription" maxlength="240" value="Commande de démonstration" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin-top:6px"></label>
+<button class="btn" id="testOrderBtn" type="submit">Créer une commande test</button>
+</form></div>
 <div class="card section"><div class="section-head"><h2>Dernières commandes</h2><span class="muted">Montants en FCFA</span></div><div class="tablewrap"><table><thead><tr><th>Référence</th><th>Client</th><th>Montant</th><th>Statut</th><th>Date</th></tr></thead><tbody id="ordersBody"><tr><td colspan="5" class="empty">Chargement…</td></tr></tbody></table></div></div>
 <div class="card section"><div class="section-head"><h2>Dernières transactions</h2><span class="muted">Prestataire : iFUTUR (préparation)</span></div><div class="tablewrap"><table><thead><tr><th>Commande</th><th>Montant</th><th>Méthode</th><th>Statut</th><th>Date</th></tr></thead><tbody id="transactionsBody"><tr><td colspan="5" class="empty">Chargement…</td></tr></tbody></table></div></div>
 <p class="security">Sécurité : les paiements réels ne sont pas encore activés. Aucun encaissement ne sera lancé tant que l'accès marchand iFUTUR, les clés officielles et la validation technique ne seront pas obtenus. Ne communiquez jamais votre mot de passe ou vos clés secrètes.</p>
