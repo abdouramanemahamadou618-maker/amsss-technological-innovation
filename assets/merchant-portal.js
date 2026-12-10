@@ -6,6 +6,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
 });
 
+let currentMerchantId = null;
 const $ = (id) => document.getElementById(id);
 const authForm = $("authForm");
 if (authForm) initAuth();
@@ -87,6 +88,8 @@ function initAuth() {
 
 async function initDashboard() {
   const notice = $("notice");
+  const testOrderForm = $("testOrderForm");
+  if (testOrderForm) testOrderForm.addEventListener("submit", createTestOrder);
   $("logoutBtn").addEventListener("click", async () => {
     await supabase.auth.signOut();
     window.location.href = "connexion-marchand.html";
@@ -118,6 +121,7 @@ async function loadMerchant(userId) {
     $("merchantForm").addEventListener("submit", createMerchant, { once: true });
     return;
   }
+  currentMerchantId = merchant.id;
   $("merchantStatus").textContent = merchant.status === "active" ? "Compte actif" : "Dossier en attente";
   $("welcome").textContent = merchant.display_name;
   $("dashboard").classList.remove("hidden");
@@ -152,9 +156,40 @@ async function createMerchant(event) {
   }
 }
 
+async function createTestOrder(event) {
+  event.preventDefault();
+  if (!currentMerchantId) return;
+  const button = $("testOrderBtn");
+  button.disabled = true;
+  button.textContent = "Création du test…";
+  try {
+    const payload = {
+      amount_xof: Number($("testAmount").value),
+      customer_name: $("testCustomer").value.trim(),
+      description: $("testDescription").value.trim() || "Commande de démonstration"
+    };
+    const { data: created, error: createError } = await supabase.functions.invoke("create-test-order", { body: payload });
+    if (createError) throw createError;
+    if (created?.error) throw new Error(created.error);
+    const { data: prepared, error: prepareError } = await supabase.functions.invoke("prepare-payment", {
+      body: { order_id: created.order.id }
+    });
+    if (prepareError) throw prepareError;
+    if (prepared?.error) throw new Error(prepared.error);
+    showNotice($("notice"), "Commande de test créée et vérifiée. Référence : " + created.order.order_reference + ". Aucun paiement réel n'a été lancé.", "ok");
+    $("testOrderForm").reset();
+    await loadActivity(currentMerchantId);
+  } catch (error) {
+    showNotice($("notice"), "Test non terminé : " + friendlyError(error), "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Créer une commande test";
+  }
+}
+
 async function loadActivity(merchantId) {
   const [ordersResult, transactionsResult] = await Promise.all([
-    supabase.from("orders").select("id, order_reference, customer_name, amount_xof, order_status, created_at").eq("merchant_id", merchantId).order("created_at", { ascending: false }).limit(10),
+    supabase.from("orders").select("id, order_reference, customer_name, amount_xof, order_status, created_at, metadata").eq("merchant_id", merchantId).order("created_at", { ascending: false }).limit(10),
     supabase.from("payment_transactions").select("id, order_id, amount_xof, payment_method, payment_status, created_at").eq("merchant_id", merchantId).order("created_at", { ascending: false }).limit(10)
   ]);
   if (ordersResult.error) showNotice($("notice"), "Lecture des commandes impossible : " + friendlyError(ordersResult.error), "error");
@@ -163,7 +198,7 @@ async function loadActivity(merchantId) {
   const transactions = transactionsResult.data || [];
   $("ordersCount").textContent = orders.length;
   $("transactionsCount").textContent = transactions.length;
-  $("ordersBody").innerHTML = orders.length ? orders.map(o => `<tr><td>${escapeHtml(o.order_reference)}</td><td>${escapeHtml(o.customer_name || "—")}</td><td>${formatMoney(o.amount_xof)}</td><td>${escapeHtml(o.order_status)}</td><td>${formatDate(o.created_at)}</td></tr>`).join("") : '<tr><td colspan="5" class="empty">Aucune commande pour le moment.</td></tr>';
+  $("ordersBody").innerHTML = orders.length ? orders.map(o => `<tr><td>${escapeHtml(o.order_reference)}${o.metadata?.test_only ? " <strong>(TEST)</strong>" : ""}</td><td>${escapeHtml(o.customer_name || "—")}</td><td>${formatMoney(o.amount_xof)}</td><td>${escapeHtml(o.order_status)}</td><td>${formatDate(o.created_at)}</td></tr>`).join("") : '<tr><td colspan="5" class="empty">Aucune commande pour le moment.</td></tr>';
   const orderMap = new Map(orders.map(o => [o.id, o.order_reference]));
   $("transactionsBody").innerHTML = transactions.length ? transactions.map(t => `<tr><td>${escapeHtml(orderMap.get(t.order_id) || "—")}</td><td>${formatMoney(t.amount_xof)}</td><td>${escapeHtml(t.payment_method || "À définir")}</td><td>${escapeHtml(t.payment_status)}</td><td>${formatDate(t.created_at)}</td></tr>`).join("") : '<tr><td colspan="5" class="empty">Aucune transaction pour le moment.</td></tr>';
 }
