@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07152e">
-<meta name="description" content="AMSSS TECHNOLOGICAL INNOVATION accompagne les entrepreneurs et organisations dans leurs projets numériques à Niamey, Niger.">
+<meta name="description" content="AMSSS TECHNOLOGICAL INNOVATION crée des sites web professionnels, catalogues et boutiques numériques pour les entreprises et commerces à Niamey et au Niger.">
 <title>AMSSS TECHNOLOGICAL INNOVATION | Solutions numériques</title>
 
 <style>
@@ -198,6 +198,31 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* valeur client */
+.value-section{background:#f4f7fc}
+.value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.value-card{background:#fff;border:1px solid #e5edf7;border-radius:16px;padding:24px 21px;box-shadow:0 8px 25px rgba(11,37,75,.04)}
+.value-card>span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#eaf4ff;color:#0876d5;font-weight:900;font-size:.8rem;margin-bottom:18px}
+.value-card h3{font-size:1.02rem;line-height:1.35;color:var(--navy);margin-bottom:9px}
+.value-card p{font-size:.85rem;color:var(--muted)}
+/* méthode et engagements */
+.process-section{background:#fff}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.process-step{padding:23px 20px;border:1px solid #e5edf7;border-radius:15px;background:#fff}
+.step-number{display:block;color:#1685ed;font-size:1.7rem;font-weight:900;letter-spacing:-1px;margin-bottom:17px}
+.process-step h3{font-size:1rem;color:var(--navy);line-height:1.35;margin-bottom:9px}
+.process-step p{font-size:.84rem;color:var(--muted)}
+.commitment-panel{margin-top:25px;padding:30px;border-radius:17px;background:linear-gradient(120deg,#071832,#104477);color:#fff;display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:center}
+.commitment-panel .eyebrow{color:#72caff}
+.commitment-panel h3{font-size:1.5rem;line-height:1.2;margin-top:10px}
+.commitment-panel ul{list-style:none;display:grid;gap:9px}
+.commitment-panel li{position:relative;padding-left:22px;color:#d6e7f8;font-size:.88rem}
+.commitment-panel li:before{content:"✓";position:absolute;left:0;color:#73d6a8;font-weight:900}
+@media(max-width:1000px){.value-grid,.process-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.commitment-panel{grid-template-columns:1fr;padding:24px}}
+@media(max-width:520px){.value-grid,.process-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -232,12 +257,13 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
   <div class="container hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">Agence de solutions numériques · Niamey</span>
-      <h1>Votre activité mérite une <span>présence en ligne professionnelle.</span></h1>
-      <p>AMSSS conçoit des sites web et des catalogues numériques pour aider les commerces, entrepreneurs et organisations au Niger à présenter leurs offres, gagner en visibilité et recevoir des demandes de clients.</p>
+      <h1>Faites de votre présence en ligne un <span>outil pour développer votre activité.</span></h1>
+      <p>AMSSS accompagne les commerces, entrepreneurs et organisations dans la création de sites web et de boutiques numériques clairs, adaptés au mobile et conçus pour présenter leurs offres et faciliter les prises de contact.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%20TECHNOLOGICAL%20INNOVATION%2C%20je%20souhaite%20discuter%20de%20mon%20projet." target="_blank" rel="noopener noreferrer">Parlons de votre projet <span>↗</span></a>
+        <a class="btn btn-primary" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%20TECHNOLOGICAL%20INNOVATION%2C%20je%20souhaite%20obtenir%20un%20devis%20pour%20mon%20projet." target="_blank" rel="noopener noreferrer">Demander un devis <span>↗</span></a>
+        <a class="btn btn-outline" href="#tarifs">Découvrir nos offres <span>↓</span></a>
       </div>
-      <span class="launch-status">Entreprise en phase de lancement</span>
+      <span class="launch-status">Une équipe à l’écoute de votre projet</span>
     </div>
     <div class="hero-visual" aria-label="Présentation graphique d'AMSSS">
       <div class="floating-chip chip-one">✦ Innovation</div>
@@ -256,8 +282,8 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
 
 <div class="proof-strip">
   <div class="container proof-grid">
-    <div class="proof-item"><span class="proof-icon">⌘</span><span>Solutions adaptées à vos besoins</span></div>
-    <div class="proof-item"><span class="proof-icon">◇</span><span>Approche centrée sur le client</span></div>
+    <div class="proof-item"><span class="proof-icon">⌘</span><span>Un projet défini selon vos besoins</span></div>
+    <div class="proof-item"><span class="proof-icon">◇</span><span>Un interlocuteur à votre écoute</span></div>
     <div class="proof-item"><span class="proof-icon">↗</span><span>Une ambition tournée vers l'avenir</span></div>
   </div>
 </div>
@@ -267,13 +293,13 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
     <div class="section-heading reveal">
       <span class="eyebrow">Ce que nous faisons</span>
       <h2>Nos services</h2>
-      <p>Des solutions numériques pensées pour accompagner vos projets et donner de la visibilité à vos activités.</p>
+      <p>Des outils concrets pour présenter votre activité, mieux organiser vos informations et faciliter les échanges avec vos clients.</p>
     </div>
     <div class="services-grid">
       <article class="service-card reveal">
         <div class="service-icon">⌘</div>
         <h3>Sites web professionnels</h3>
-        <p>Sites vitrines adaptés aux téléphones pour présenter votre activité, vos services, vos coordonnées et faciliter les prises de contact.</p>
+        <p>Présentez votre entreprise, vos prestations et vos coordonnées sur un site accessible depuis les téléphones et les ordinateurs.</p>
       </article>
       <article class="service-card reveal">
         <div class="service-icon">✳</div>
@@ -283,13 +309,30 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
       <article class="service-card reveal">
         <div class="service-icon">↗</div>
         <h3>Commandes et contact client</h3>
-        <p>Parcours de commande, demandes de devis et contact direct par WhatsApp pour simplifier les échanges avec vos clients.</p>
+        <p>Facilitez les demandes de renseignements, les devis et les commandes grâce à des parcours simples et au contact WhatsApp.</p>
       </article>
       <article class="service-card reveal">
         <div class="service-icon">✧</div>
         <h3>Accompagnement numérique</h3>
-        <p>Conseils, évolutions et maintenance pour faire progresser votre présence numérique selon vos besoins.</p>
+        <p>Faites évoluer votre site après sa livraison grâce à un accompagnement et à des prestations de maintenance définis selon vos besoins.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section value-section" id="avantages">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Ce que votre entreprise y gagne</span>
+      <h2>Un site utile, pas seulement une belle vitrine.</h2>
+      <p>Votre présence numérique doit répondre à des objectifs concrets et simplifier le parcours de vos futurs clients.</p>
+    </div>
+    <div class="value-grid">
+      <article class="value-card reveal"><span>01</span><h3>Présentez votre activité à tout moment</h3><p>Vos visiteurs peuvent découvrir vos services, vos produits et vos coordonnées même lorsque votre boutique est fermée.</p></article>
+      <article class="value-card reveal"><span>02</span><h3>Renforcez votre crédibilité</h3><p>Une présentation structurée aide vos prospects à mieux comprendre votre offre et à vous contacter avec confiance.</p></article>
+      <article class="value-card reveal"><span>03</span><h3>Facilitez les demandes</h3><p>Des boutons de contact et des parcours simples permettent à vos clients de poser leurs questions ou de demander un devis.</p></article>
+      <article class="value-card reveal"><span>04</span><h3>Faites évoluer votre présence</h3><p>Votre site peut être enrichi progressivement selon le développement de votre activité et vos nouveaux besoins.</p></article>
     </div>
   </div>
 </section>
@@ -298,8 +341,8 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
   <div class="container">
     <div class="section-heading reveal">
       <span class="eyebrow">Des offres claires</span>
-      <h2>Des tarifs adaptés à votre projet</h2>
-      <p>Choisissez une formule de départ. Chaque projet est cadré avant le lancement afin de préciser les fonctionnalités, les délais et les livrables.</p>
+      <h2>Choisissez la formule adaptée à votre activité</h2>
+      <p>Des offres de départ clairement présentées. Nous échangeons avec vous avant toute commande pour confirmer le périmètre, les délais et le coût final du projet.</p>
     </div>
     <div class="pricing-grid">
       <article class="price-card reveal">
@@ -342,7 +385,7 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
     </div>
     <div class="about-copy reveal">
       <span class="eyebrow">Qui sommes-nous ?</span>
-      <h2>Une vision ambitieuse, une progression concrète.</h2>
+      <h2>Votre projet mérite une attention sérieuse.</h2>
       <p>AMSSS TECHNOLOGICAL INNOVATION est un projet entrepreneurial porté par une ambition : rendre les technologies numériques plus accessibles et accompagner la transformation digitale des particuliers et des organisations.</p>
       <p>Notre approche repose sur l'innovation, la créativité, la qualité du service et la recherche de solutions concrètes adaptées aux besoins de chaque client.</p>
       <p>Notre priorité est le marché nigérien, avec une ambition de développement progressif vers d'autres marchés africains et internationaux.</p>
@@ -350,6 +393,27 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
         <div class="founder-avatar">AM</div>
         <div><strong>Abdourahamane Mahamadou</strong><span>Fondateur et Directeur général</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section process-section" id="methode">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Une démarche claire</span>
+      <h2>Comment se déroule votre projet ?</h2>
+      <p>Vous savez où vous en êtes à chaque étape, de la première discussion à la mise en ligne.</p>
+    </div>
+    <div class="process-grid">
+      <article class="process-step reveal"><span class="step-number">01</span><h3>Échange et compréhension</h3><p>Vous nous expliquez votre activité, vos objectifs et les fonctionnalités souhaitées.</p></article>
+      <article class="process-step reveal"><span class="step-number">02</span><h3>Proposition et validation</h3><p>Nous définissons ensemble la formule, le périmètre, les éléments à fournir, le prix et le calendrier.</p></article>
+      <article class="process-step reveal"><span class="step-number">03</span><h3>Conception et ajustements</h3><p>Nous réalisons votre solution, vous la présentons et intégrons les corrections prévues.</p></article>
+      <article class="process-step reveal"><span class="step-number">04</span><h3>Livraison et accompagnement</h3><p>Après validation et règlement du solde, nous procédons à la livraison selon les modalités convenues.</p></article>
+    </div>
+    <div class="commitment-panel reveal">
+      <div><span class="eyebrow">Nos engagements</span><h3>Clarté, dialogue et travail bien défini.</h3></div>
+      <ul><li>Un devis précisant les prestations et les coûts.</li><li>Un calendrier discuté et validé avant le démarrage.</li><li>Des échanges réguliers pendant la réalisation.</li><li>Les conditions de maintenance et les frais tiers annoncés clairement.</li></ul>
     </div>
   </div>
 </section>
@@ -371,8 +435,8 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
   <div class="container">
     <div class="section-heading reveal">
       <span class="eyebrow">Restons en contact</span>
-      <h2>Parlons de votre projet</h2>
-      <p>Une question, une idée ou un besoin ? Nous sommes à votre écoute.</p>
+      <h2>Recevez une première orientation pour votre projet</h2>
+      <p>Décrivez-nous votre besoin par WhatsApp ou par e-mail. Nous pourrons échanger sur les fonctionnalités, le budget et les prochaines étapes.</p>
     </div>
     <div class="contact-panel reveal">
       <div class="contact-intro">
