@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07152e"><title>Tableau de bord marchand — AMSSS PAYMENTS</title>
+<style>
+:root{--navy:#07152e;--blue:#1685ed;--cyan:#55c7ff;--ink:#17243b;--muted:#64748b;--line:#e4eaf2;--bg:#f3f6fb;--green:#16804a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}button,input{font:inherit}.top{background:var(--navy);color:#fff;padding:17px 24px}.topin{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--cyan)}.topright{display:flex;align-items:center;gap:15px;color:#c8d7ea;font-size:.85rem}.logout{border:1px solid #ffffff40;background:transparent;color:#fff;padding:9px 13px;border-radius:8px;cursor:pointer}
+main{max-width:1180px;margin:38px auto;padding:0 22px}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}.eyebrow{color:var(--blue);font-size:.72rem;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}h1{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--navy);margin:8px 0}.muted{color:var(--muted);line-height:1.6}.pill{display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;background:#fff4db;color:#93600b;font-size:.76rem;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 7px 25px #10294b08}.card h3{margin:0 0 8px;color:var(--navy);font-size:1rem}.metric{font-size:1.8rem;font-weight:900;color:var(--navy)}.metric-sub{color:var(--muted);font-size:.8rem;margin-top:4px}
+.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-head h2{font-size:1.2rem;color:var(--navy);margin:0}
+.btn{border:0;background:var(--blue);color:#fff;padding:12px 16px;border-radius:9px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.6}.secondary{background:#edf5ff;color:#125da7}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.7px}td{color:#334155}.empty{padding:24px;text-align:center;color:var(--muted)}
+.setup{max-width:620px;margin:20px auto}.setup form{display:grid;gap:12px}.setup label{font-size:.85rem;font-weight:750}.setup input{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;margin-top:6px}.notice{display:none;margin:16px 0;padding:13px;border-radius:10px;font-size:.88rem;line-height:1.5}.notice.show{display:block}.notice.error{background:#fff0f0;color:#a52222}.notice.ok{background:#eaf8f0;color:#17643b}.hidden{display:none!important}.security{font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.topin{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.card{padding:18px}table{min-width:600px}.tablewrap{overflow:auto}}
+</style></head>
+<body>
+<header class="top"><div class="topin"><div class="brand">AMSSS<span>.</span> PAYMENTS</div><div class="topright"><span id="userEmail">Chargement…</span><button class="logout" id="logoutBtn">Déconnexion</button></div></div></header>
+<main>
+<section class="heading"><div><div class="eyebrow">Espace marchand</div><h1 id="welcome">Tableau de bord</h1><p class="muted">Suivez votre activité commerciale et vos transactions.</p></div><span class="pill" id="merchantStatus">Vérification du compte…</span></section>
+<div class="notice" id="notice" role="status" aria-live="polite"></div>
+<section id="setup" class="card setup hidden"><div class="eyebrow">Première étape</div><h2>Créez votre espace marchand</h2><p class="muted">Renseignez les informations principales de votre commerce. Votre dossier sera créé avec le statut « en attente de validation ».</p>
+<form id="merchantForm">
+<label>Nom commercial *<input id="displayName" required minlength="2" maxlength="120" placeholder="Ex. Dubaï House"></label>
+<label>Nom légal (facultatif)<input id="legalName" maxlength="180" placeholder="Nom enregistré, si disponible"></label>
+<label>Téléphone de contact<input id="phone" maxlength="40" placeholder="+227…"></label>
+<label>E-mail professionnel<input id="contactEmail" type="email" maxlength="254" placeholder="contact@commerce.ne"></label>
+<label>Site web (facultatif)<input id="website" type="url" placeholder="https://…"></label>
+<button class="btn" id="createBtn" type="submit">Créer mon espace marchand</button>
+</form></section>
+<section id="dashboard" class="hidden">
+<div class="grid">
+<div class="card"><h3>Commandes</h3><div class="metric" id="ordersCount">—</div><div class="metric-sub">Commandes enregistrées</div></div>
+<div class="card"><h3>Transactions</h3><div class="metric" id="transactionsCount">—</div><div class="metric-sub">Tentatives de paiement</div></div>
+<div class="card"><h3>Statut du compte</h3><div class="metric" id="statusMetric">—</div><div class="metric-sub">Activation après vérification du dossier</div></div>
+</div>
+<div class="card section"><div class="section-head"><h2>Dernières commandes</h2><span class="muted">Montants en FCFA</span></div><div class="tablewrap"><table><thead><tr><th>Référence</th><th>Client</th><th>Montant</th><th>Statut</th><th>Date</th></tr></thead><tbody id="ordersBody"><tr><td colspan="5" class="empty">Chargement…</td></tr></tbody></table></div></div>
+<div class="card section"><div class="section-head"><h2>Dernières transactions</h2><span class="muted">Prestataire : iFUTUR (préparation)</span></div><div class="tablewrap"><table><thead><tr><th>Commande</th><th>Montant</th><th>Méthode</th><th>Statut</th><th>Date</th></tr></thead><tbody id="transactionsBody"><tr><td colspan="5" class="empty">Chargement…</td></tr></tbody></table></div></div>
+<p class="security">Sécurité : les paiements réels ne sont pas encore activés. Aucun encaissement ne sera lancé tant que l'accès marchand iFUTUR, les clés officielles et la validation technique ne seront pas obtenus. Ne communiquez jamais votre mot de passe ou vos clés secrètes.</p>
+</section>
+</main>
+<script type="module" src="assets/merchant-portal.js"></script>
+</body></html>
