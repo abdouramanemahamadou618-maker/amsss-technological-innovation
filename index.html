@@ -124,34 +124,6 @@ button{font:inherit}
 .founder-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0d3970;color:#fff;font-weight:900}
 .founder-box strong{display:block;color:var(--navy)}
 .founder-box span{color:var(--muted);font-size:.82rem}
-/* portfolio */
-.portfolio-section{background:linear-gradient(180deg,#f4f7fc,#edf3fa)}
-.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.project-card{background:#fff;border:1px solid #e5edf7;border-radius:19px;overflow:hidden;box-shadow:0 10px 30px rgba(8,30,65,.06);transition:transform .3s,box-shadow .3s}
-.project-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
-.project-visual{height:205px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:25px}
-.project-visual.germany{background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.24),transparent 24%),linear-gradient(130deg,#092344,#1474b8)}
-.project-visual.dubai{background:radial-gradient(circle at 75% 20%,rgba(255,221,151,.22),transparent 24%),linear-gradient(130deg,#101d32,#71532b)}
-.browser-window{width:min(100%,360px);border-radius:12px;background:rgba(255,255,255,.96);box-shadow:0 18px 40px rgba(0,0,0,.22);overflow:hidden;transform:rotate(-2deg);transition:transform .35s}
-.project-card:hover .browser-window{transform:rotate(0) scale(1.035)}
-.browser-bar{height:19px;background:#e9eef5;display:flex;align-items:center;gap:4px;padding:0 9px}
-.browser-bar i{width:5px;height:5px;border-radius:50%;background:#a8b5c5}
-.browser-content{padding:19px;color:#102342;text-align:left}
-.browser-content small{font-size:.55rem;letter-spacing:2px;color:#1477c9;font-weight:900}
-.browser-content strong{display:block;font-size:1.2rem;line-height:1.15;margin:7px 0}
-.browser-content span{font-size:.62rem;color:#63738a}
-.browser-blocks{display:flex;gap:7px;margin-top:13px}
-.browser-blocks b{height:35px;flex:1;border-radius:5px;background:linear-gradient(135deg,#dcecff,#a8d4ff)}
-.dubai .browser-content small{color:#98713b}
-.dubai .browser-blocks b{background:linear-gradient(135deg,#f0e2c6,#c5a36a)}
-.project-info{padding:25px}
-.project-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:11px}
-.project-top h3{font-size:1.2rem;color:var(--navy)}
-.project-tag{font-size:.67rem;font-weight:800;color:#0873ca;background:#eaf4ff;padding:5px 9px;border-radius:30px;white-space:nowrap}
-.project-info p{font-size:.89rem;color:var(--muted);margin-bottom:18px}
-.project-link{display:inline-flex;align-items:center;gap:8px;color:#0876d5;font-weight:850;font-size:.88rem}
-.project-link span{transition:transform .2s}
-.project-link:hover span{transform:translateX(5px)}
 /* CTA */
 .cta-section{padding:30px 0 95px;background:#edf3fa}
 .cta-panel{position:relative;overflow:hidden;border-radius:22px;padding:48px;background:radial-gradient(circle at 90% 10%,rgba(76,185,255,.25),transparent 25%),linear-gradient(120deg,#061329,#0d3970);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px}
@@ -249,7 +221,6 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
       <a href="#services">Services</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#apropos">À propos</a>
-      <a href="#portfolio">Portfolio</a>
       <a href="connexion-marchand.html">Espace marchand</a>
       <a class="nav-cta" href="#contact">Contactez-nous</a>
     </div>
@@ -265,7 +236,6 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
       <p>AMSSS conçoit des sites web et des catalogues numériques pour aider les commerces, entrepreneurs et organisations au Niger à présenter leurs offres, gagner en visibilité et recevoir des demandes de clients.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%20TECHNOLOGICAL%20INNOVATION%2C%20je%20souhaite%20discuter%20de%20mon%20projet." target="_blank" rel="noopener noreferrer">Parlons de votre projet <span>↗</span></a>
-        <a class="btn btn-outline" href="#portfolio">Voir nos réalisations <span>↓</span></a>
       </div>
       <span class="launch-status">Entreprise en phase de lancement</span>
     </div>
@@ -384,55 +354,6 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
   </div>
 </section>
 
-<section class="section portfolio-section" id="portfolio">
-  <div class="container">
-    <div class="section-heading reveal">
-      <span class="eyebrow">Quelques projets</span>
-      <h2>Nos réalisations</h2>
-      <p>Découvrez des projets numériques réalisés dans le cadre de notre activité.</p>
-    </div>
-    <div class="portfolio-grid">
-      <article class="project-card reveal">
-        <div class="project-visual germany">
-          <div class="browser-window">
-            <div class="browser-bar"><i></i><i></i><i></i></div>
-            <div class="browser-content">
-              <small>BOUTIQUE EN LIGNE · NIAMEY</small>
-              <strong>GERMANY SHOP</strong>
-              <span>Découvrez une sélection de produits importés d'Allemagne.</span>
-              <div class="browser-blocks"><b></b><b></b><b></b></div>
-            </div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-top"><h3>GERMANY SHOP</h3><span class="project-tag">Site vitrine</span></div>
-          <p>Vitrine commerciale numérique consacrée à la présentation de produits importés d'Allemagne et proposés à Niamey.</p>
-          <a class="project-link" href="https://abdouramanemahamadou618-maker.github.io/germany-shop/" target="_blank" rel="noopener noreferrer">Découvrir le projet <span>→</span></a>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-visual dubai">
-          <div class="browser-window">
-            <div class="browser-bar"><i></i><i></i><i></i></div>
-            <div class="browser-content">
-              <small>CATALOGUE & SERVICES · NIAMEY</small>
-              <strong>DUBAÏ HOUSE</strong>
-              <span>Votre satisfaction, notre priorité.</span>
-              <div class="browser-blocks"><b></b><b></b><b></b></div>
-            </div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-top"><h3>DUBAÏ HOUSE</h3><span class="project-tag">Site vitrine</span></div>
-          <p>Site vitrine avec catalogue numérique, présentation des catégories de produits et convertisseur de devises indicatives.</p>
-          <a class="project-link" href="https://abdouramanemahamadou618-maker.github.io/dubai-house/" target="_blank" rel="noopener noreferrer">Découvrir le projet <span>→</span></a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="cta-section">
   <div class="container">
     <div class="cta-panel reveal">
@@ -480,7 +401,7 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
         <p>La technologie au service de vos ambitions. Des solutions numériques pensées pour accompagner vos projets.</p>
       </div>
       <div class="footer-links">
-        <a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#apropos">À propos</a><a href="#portfolio">Portfolio</a><a href="connexion-marchand.html">Espace marchand</a><a href="#contact">Contact</a>
+        <a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#apropos">À propos</a><a href="connexion-marchand.html">Espace marchand</a><a href="#contact">Contact</a>
       </div>
     </div>
     <div class="footer-bottom">
