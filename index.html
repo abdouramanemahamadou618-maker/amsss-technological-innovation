@@ -543,18 +543,17 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
   <button class="help-launcher support" type="button" id="supportOpen">Centre de support</button>
 </div>
 
-<section class="help-panel" id="assistantPanel" aria-label="Assistant AMSSS" aria-live="polite">
+<section class="help-panel" id="assistantPanel" aria-label="Assistant IA AMSSS">
   <button class="help-close" type="button" data-close="assistantPanel" aria-label="Fermer">×</button>
-  <h3>Bonjour ! Comment pouvons-nous vous orienter ?</h3>
-  <p>Choisissez un sujet pour obtenir rapidement une information sur AMSSS.</p>
-  <div class="assistant-choices">
-    <button type="button" data-answer="services">Quels services propose AMSSS ?</button>
-    <button type="button" data-answer="prices">Quels sont vos tarifs ?</button>
-    <button type="button" data-answer="order">Comment demander un devis ?</button>
-    <button type="button" data-answer="payment">Proposez-vous le paiement en ligne ?</button>
-    <button type="button" data-answer="human">Je souhaite parler à une personne.</button>
-  </div>
-  <div class="assistant-answer" id="assistantAnswer">Sélectionnez une question ci-dessus. Pour une réponse personnalisée, contactez notre équipe.</div>
+  <h3>Assistant IA AMSSS</h3>
+  <p>Posez librement vos questions sur nos services, tarifs ou démarches.</p>
+  <div class="assistant-answer" id="assistantChat" role="log" aria-live="polite">Bonjour ! Je suis l'assistant virtuel d'AMSSS. Comment puis-je vous aider aujourd'hui ?</div>
+  <form id="assistantForm" class="support-form" style="margin-top:12px">
+    <label for="assistantMessage">Votre question</label>
+    <textarea id="assistantMessage" required maxlength="1500" minlength="2" rows="2" placeholder="Écrivez votre question ici…"></textarea>
+    <button type="submit" id="assistantSend">Envoyer</button>
+    <div class="support-status" id="assistantStatus" role="status"></div>
+  </form>
 </section>
 
 <section class="help-panel" id="supportPanel" aria-label="Centre de support">
@@ -615,17 +614,34 @@ const supportPanel=document.getElementById("supportPanel");
 document.getElementById("assistantOpen").addEventListener("click",()=>{assistantPanel.classList.toggle("open");supportPanel.classList.remove("open");});
 document.getElementById("supportOpen").addEventListener("click",()=>{supportPanel.classList.toggle("open");assistantPanel.classList.remove("open");});
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.close).classList.remove("open")));
-const assistantAnswers={
- services:"AMSSS accompagne les entreprises et entrepreneurs en développement web, boutiques et solutions commerciales, marketing & communication et solutions technologiques. Consultez la rubrique « Services » pour les détails.",
- prices:"Nos tarifs de départ : Pack Vitrine 75 000 FCFA, Pack Professionnel 120 000 FCFA, Pack Boutique 200 000 FCFA et Pack E-commerce 350 000 FCFA. Les besoins spécifiques font l'objet d'un devis.",
- order:"Pour demander un devis, écrivez-nous sur WhatsApp au +227 88 57 66 76 ou par e-mail à abdouramanemahamadou618@gmail.com. Décrivez votre activité, vos objectifs et les fonctionnalités souhaitées.",
- payment:"Le paiement en ligne est à l'étude et dépend de l'intégration et de la validation des prestataires. Nous ne présentons pas encore cette fonctionnalité comme disponible.",
- human:"Notre équipe est joignable sur WhatsApp au +227 88 57 66 76 ou par e-mail à abdouramanemahamadou618@gmail.com."
-};
-document.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{
- const key=b.dataset.answer;
- document.getElementById("assistantAnswer").textContent=assistantAnswers[key];
-}));
+
+const assistantHistory=[];
+const chat=document.getElementById("assistantChat");
+const assistantForm=document.getElementById("assistantForm");
+assistantForm.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const field=document.getElementById("assistantMessage");
+ const button=document.getElementById("assistantSend");
+ const status=document.getElementById("assistantStatus");
+ const question=field.value.trim();
+ if(!question)return;
+ assistantHistory.push({role:"user",content:question});
+ chat.textContent+="\n\nVous : "+question+"\n\nAssistant : réflexion en cours…";
+ field.value="";button.disabled=true;button.textContent="Réponse…";status.textContent="";
+ try{
+  const response=await fetch("https://fixxklyuuawcbzakvdoj.supabase.co/functions/v1/amsss-ai-assistant",{
+   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:assistantHistory})
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Assistant momentanément indisponible.");
+  assistantHistory.push({role:"assistant",content:result.answer});
+  chat.textContent=chat.textContent.replace("réflexion en cours…",result.answer);
+ }catch(err){
+  assistantHistory.pop();
+  chat.textContent=chat.textContent.replace("réflexion en cours…","Je n'arrive pas à répondre pour le moment. Vous pouvez utiliser le Centre de support ou WhatsApp.");
+  status.textContent=err.message;
+ }finally{button.disabled=false;button.textContent="Envoyer";chat.scrollTop=chat.scrollHeight;}
+});
 document.getElementById("supportForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const form=e.currentTarget, button=document.getElementById("supportSubmit"), status=document.getElementById("supportStatus");
