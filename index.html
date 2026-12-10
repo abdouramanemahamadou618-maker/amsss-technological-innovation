@@ -204,6 +204,13 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
 .solutions-note p strong{color:var(--navy)}
 .solutions-note p span{color:#0876d5;font-weight:750}
 .solutions-note small{display:block;color:var(--muted);font-size:.77rem;margin-top:5px}
+/* solutions : présentation éditoriale simple, sans panneaux */
+.solution-list{max-width:900px;margin:0 auto}
+.solution-item{padding:24px 0;border-bottom:1px solid #dfe8f2}
+.solution-item:first-child{border-top:1px solid #dfe8f2}
+.solution-item h3{font-size:1.12rem;line-height:1.4;color:var(--navy);margin-bottom:8px}
+.solution-item p{color:var(--muted);font-size:.92rem;max-width:820px}
+.solutions-disclaimer{max-width:900px;margin:24px auto 0;color:var(--muted);font-size:.8rem}
 /* valeur client */
 .value-section{background:#f4f7fc}
 .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -249,6 +256,7 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
     <div class="nav-links" id="navLinks">
       <a href="#accueil">Accueil</a>
       <a href="#services">Services</a>
+      <a href="#solutions">Solutions</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#apropos">À propos</a>
       <a class="nav-cta" href="#contact">Contactez-nous</a>
@@ -313,7 +321,7 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
       <article class="service-card reveal">
         <div class="service-icon">↗</div>
         <h3>Marketing &amp; communication</h3>
-        <p>Accompagnement en stratégie de visibilité, gestion de présence sur les réseaux sociaux, création de contenus et supports de communication, selon un périmètre défini avec vous.</p>
+        <p>Stratégie de communication, animation de pages professionnelles, planification de publications, rédaction de textes commerciaux, création de visuels et conception de campagnes adaptées à votre public et à votre budget.</p>
       </article>
       <article class="service-card reveal">
         <div class="service-icon">✧</div>
@@ -321,12 +329,35 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
         <p>Outils numériques personnalisés, automatisation et intégration de fonctionnalités pour simplifier certaines tâches de votre activité.</p>
       </article>
     </div>
-    <div class="solutions-note reveal" aria-label="Outils numériques en préparation">
-      <p><strong>Outils complémentaires en préparation :</strong>
-        <span>AMSSS QR Studio</span> · <span>Assistant IA</span> · <span>Centre de support</span> · <span>Estimateur de projets</span>
-      </p>
-      <small>Ces outils seront annoncés comme disponibles uniquement après leur développement et leurs tests.</small>
+</section>
+
+<section class="section" id="solutions">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Des outils pensés pour les entreprises</span>
+      <h2>Des solutions numériques utiles au quotidien</h2>
+      <p>Au-delà des sites web, AMSSS imagine et développe des outils qui facilitent la relation client, la communication et le suivi des activités.</p>
     </div>
+    <div class="solution-list">
+      <article class="solution-item reveal">
+        <h3>AMSSS QR Studio — Des QR codes à l'image de votre activité</h3>
+        <p>Créer des QR codes qui dirigent vos clients vers votre catalogue, votre site, votre fiche de contact, votre localisation ou votre conversation WhatsApp. Une solution pratique pour les menus, affiches, cartes de visite, emballages et supports publicitaires.</p>
+      </article>
+      <article class="solution-item reveal">
+        <h3>Assistant IA — Une première orientation pour vos visiteurs</h3>
+        <p>Un assistant intégré à votre site pour répondre aux questions fréquentes sur vos produits, vos horaires, vos services et vos conditions, guider les visiteurs vers la bonne information et recueillir leurs demandes lorsqu'une intervention humaine est nécessaire.</p>
+      </article>
+      <article class="solution-item reveal">
+        <h3>AMSSS Support — Un suivi clair des demandes clients</h3>
+        <p>Un espace d'assistance permettant de transmettre un problème, choisir son sujet, recevoir une référence de suivi et retrouver les échanges liés à une demande technique ou commerciale.</p>
+      </article>
+      <article class="solution-item reveal">
+        <h3>Estimateur de projets — Mieux préparer son devis</h3>
+        <p>Un outil guidé pour préciser le type de site ou de service souhaité, sélectionner les fonctionnalités utiles et transmettre un brief structuré afin de recevoir une proposition adaptée. L'estimation affichée ne remplace pas un devis confirmé.</p>
+      </article>
+    </div>
+    <p class="solutions-disclaimer reveal">Ces concepts constituent notre offre de solutions en développement progressif. Leur disponibilité, leur périmètre et leurs conditions seront confirmés avant toute commande.</p>
+  </div>
   </div>
 </section>
 
@@ -475,7 +506,7 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
         <p>La technologie au service de vos ambitions. Des solutions numériques pensées pour accompagner vos projets.</p>
       </div>
       <div class="footer-links">
-        <a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#apropos">À propos</a><a href="#contact">Contact</a>
+        <a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#solutions">Solutions</a><a href="#tarifs">Tarifs</a><a href="#apropos">À propos</a><a href="#contact">Contact</a>
       </div>
     </div>
     <div class="footer-bottom">
