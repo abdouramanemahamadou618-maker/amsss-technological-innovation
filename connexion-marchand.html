@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152e">
+<title>Espace marchand — AMSSS PAYMENTS</title>
+<style>
+:root{--navy:#07152e;--blue:#1685ed;--cyan:#55c7ff;--ink:#17243b;--muted:#64748b;--line:#e4eaf2;--bg:#f3f6fb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at 10% 10%,#173b70 0,transparent 35%),var(--navy);min-height:100vh;color:var(--ink);display:grid;place-items:center;padding:24px}
+a{color:inherit}.shell{width:min(100%,980px);display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 90px #0005}
+.hero{padding:52px 42px;background:linear-gradient(145deg,#0a1d3b,#07152e);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:620px}
+.brand{font-weight:900;letter-spacing:2px;font-size:1.15rem}.brand span{color:var(--cyan)}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:#70caff;font-size:.72rem;font-weight:800;margin-top:60px}
+h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;margin:14px 0}.hero p{color:#c3d2e8;line-height:1.8}.feature{border-top:1px solid #ffffff25;padding-top:22px;color:#b9cbe2;font-size:.9rem}
+.panel{padding:48px 42px}.tabs{display:flex;gap:8px;background:var(--bg);padding:5px;border-radius:12px;margin:20px 0 28px}.tabs button{flex:1;border:0;background:transparent;padding:12px;border-radius:9px;font-weight:800;color:var(--muted);cursor:pointer}.tabs button.active{background:#fff;color:var(--navy);box-shadow:0 2px 9px #0a1d3b12}
+h2{margin:0 0 8px;color:var(--navy);font-size:1.7rem}.sub{color:var(--muted);margin:0 0 24px;line-height:1.6}
+label{display:block;font-weight:750;font-size:.86rem;margin:16px 0 7px}input{width:100%;padding:14px;border:1px solid var(--line);border-radius:10px;font:inherit;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1685ed18}
+.submit{width:100%;margin-top:22px;border:0;border-radius:10px;padding:15px;background:linear-gradient(110deg,#1685ed,#36b7ff);color:#fff;font-weight:850;font-size:.95rem;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}
+.notice{display:none;margin-top:16px;padding:13px;border-radius:10px;font-size:.88rem;line-height:1.5}.notice.show{display:block}.notice.error{background:#fff0f0;color:#a52222}.notice.ok{background:#eaf8f0;color:#17643b}
+.small{font-size:.8rem;color:var(--muted);line-height:1.6;margin-top:18px}.back{display:inline-block;margin-top:18px;color:var(--blue);font-weight:750;text-decoration:none}
+@media(max-width:760px){body{padding:12px}.shell{grid-template-columns:1fr;border-radius:18px}.hero{min-height:auto;padding:28px}.eyebrow{margin-top:34px}.feature{margin-top:30px}.panel{padding:30px 24px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<section class="hero">
+<div><div class="brand">AMSSS<span>.</span> PAYMENTS</div><div class="eyebrow">Espace professionnel</div><h1>Vos encaissements, sous contrôle.</h1><p>Un espace conçu pour permettre aux commerçants de suivre leurs commandes et leurs paiements depuis une interface simple et sécurisée.</p></div>
+<div class="feature">Une infrastructure développée par AMSSS TECHNOLOGICAL INNOVATION · Niger</div>
+</section>
+<section class="panel">
+<h2>Bienvenue</h2><p class="sub">Connectez-vous ou créez votre accès marchand.</p>
+<div class="tabs"><button id="loginTab" class="active" type="button">Connexion</button><button id="signupTab" type="button">Créer un compte</button></div>
+<form id="authForm">
+<div id="nameWrap" hidden><label for="fullName">Nom du commerce ou de l'organisation</label><input id="fullName" autocomplete="organization" maxlength="120" placeholder="Ex. Boutique Amina"></div>
+<label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required placeholder="vous@exemple.com">
+<label for="password">Mot de passe</label><input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="8 caractères minimum">
+<button class="submit" id="submitBtn" type="submit">Se connecter</button>
+</form>
+<div class="notice" id="notice" role="status" aria-live="polite"></div>
+<p class="small">En créant un compte, vous acceptez que votre adresse e-mail soit utilisée pour gérer votre accès marchand. L'activation des paiements réels reste soumise aux validations nécessaires.</p>
+<a class="back" href="index.html">← Retour au site AMSSS</a>
+</section>
+</main>
+<script type="module" src="assets/merchant-portal.js"></script>
+</body></html>
