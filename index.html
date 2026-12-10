@@ -92,6 +92,22 @@ button{font:inherit}
 .service-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#e9f5ff,#d8ebff);color:#0874d1;font-size:1.45rem;margin-bottom:20px}
 .service-card h3{font-size:1.08rem;color:var(--navy);margin-bottom:10px;line-height:1.3}
 .service-card p{color:var(--muted);font-size:.88rem}
+/* pricing */
+.pricing-section{background:#fff}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.price-card{background:#fff;border:1px solid #e3ebf5;border-radius:17px;padding:25px 21px;box-shadow:0 8px 25px rgba(11,37,75,.045);display:flex;flex-direction:column}
+.price-card.featured{border:2px solid #1685ed;box-shadow:0 15px 35px rgba(22,133,237,.12)}
+.price-card h3{color:var(--navy);font-size:1.08rem}
+.price-card .price{font-size:1.85rem;font-weight:900;color:#0876d5;letter-spacing:-1px;margin:12px 0 4px}
+.price-card .price-note{font-size:.75rem;color:#8794a8;margin-bottom:16px}
+.price-card p{font-size:.84rem;color:var(--muted);min-height:58px}
+.price-card ul{list-style:none;margin:17px 0 22px;display:grid;gap:9px;flex:1}
+.price-card li{font-size:.81rem;color:#40516a;padding-left:20px;position:relative}
+.price-card li:before{content:"✓";position:absolute;left:0;color:#0b9a61;font-weight:900}
+.price-card .btn{width:100%;font-size:.8rem;padding:12px 10px}
+.pricing-footnote{max-width:850px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:.8rem}
+@media(max-width:1000px){.pricing-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pricing-grid{grid-template-columns:1fr}.price-card p{min-height:0}}
 /* about */
 .about-section{background:#fff}
 .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
@@ -231,6 +247,7 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
     <div class="nav-links" id="navLinks">
       <a href="#accueil">Accueil</a>
       <a href="#services">Services</a>
+      <a href="#tarifs">Tarifs</a>
       <a href="#apropos">À propos</a>
       <a href="#portfolio">Portfolio</a>
       <a class="nav-cta" href="#contact">Contactez-nous</a>
@@ -242,9 +259,9 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
 <section class="hero" id="accueil">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Votre partenaire numérique</span>
-      <h1>Construisons ensemble votre <span>avenir numérique.</span></h1>
-      <p>Nous accompagnons les particuliers, les entrepreneurs et les organisations dans leurs projets numériques, leur visibilité et leur développement.</p>
+      <span class="eyebrow">Agence de solutions numériques · Niamey</span>
+      <h1>Votre activité mérite une <span>présence en ligne professionnelle.</span></h1>
+      <p>AMSSS conçoit des sites web et des catalogues numériques pour aider les commerces, entrepreneurs et organisations au Niger à présenter leurs offres, gagner en visibilité et recevoir des demandes de clients.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%20TECHNOLOGICAL%20INNOVATION%2C%20je%20souhaite%20discuter%20de%20mon%20projet." target="_blank" rel="noopener noreferrer">Parlons de votre projet <span>↗</span></a>
         <a class="btn btn-outline" href="#portfolio">Voir nos réalisations <span>↓</span></a>
@@ -284,25 +301,66 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
     <div class="services-grid">
       <article class="service-card reveal">
         <div class="service-icon">⌘</div>
-        <h3>Solutions numériques</h3>
-        <p>Création de sites web, catalogues numériques et accompagnement dans la mise en place de votre présence en ligne.</p>
+        <h3>Sites web professionnels</h3>
+        <p>Sites vitrines adaptés aux téléphones pour présenter votre activité, vos services, vos coordonnées et faciliter les prises de contact.</p>
       </article>
       <article class="service-card reveal">
         <div class="service-icon">✳</div>
-        <h3>Marketing digital</h3>
-        <p>Création de contenus visuels, accompagnement des réseaux sociaux et réflexion autour de votre communication numérique.</p>
+        <h3>Catalogues et boutiques</h3>
+        <p>Catalogues de produits, catégories, fiches détaillées et espaces d'administration pour gérer votre contenu en ligne.</p>
       </article>
       <article class="service-card reveal">
         <div class="service-icon">↗</div>
-        <h3>Développement commercial</h3>
-        <p>Accompagnement des entrepreneurs et entreprises pour améliorer leur visibilité et présenter leurs activités.</p>
+        <h3>Commandes et contact client</h3>
+        <p>Parcours de commande, demandes de devis et contact direct par WhatsApp pour simplifier les échanges avec vos clients.</p>
       </article>
       <article class="service-card reveal">
         <div class="service-icon">✧</div>
-        <h3>Innovation & intelligence artificielle</h3>
-        <p>Exploration et conception progressive de solutions numériques intelligentes et de possibilités d'automatisation.</p>
+        <h3>Accompagnement numérique</h3>
+        <p>Conseils, évolutions et maintenance pour faire progresser votre présence numérique selon vos besoins.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="section pricing-section" id="tarifs">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Des offres claires</span>
+      <h2>Des tarifs adaptés à votre projet</h2>
+      <p>Choisissez une formule de départ. Chaque projet est cadré avant le lancement afin de préciser les fonctionnalités, les délais et les livrables.</p>
+    </div>
+    <div class="pricing-grid">
+      <article class="price-card reveal">
+        <h3>Pack Vitrine</h3>
+        <div class="price">75 000 F</div><div class="price-note">FCFA · prix de lancement</div>
+        <p>Pour présenter clairement une activité et permettre aux clients de vous contacter.</p>
+        <ul><li>Jusqu'à 3 pages simples</li><li>Présentation de l'activité</li><li>Contact et bouton WhatsApp</li><li>Adaptation mobile</li><li>Référencement de base</li></ul>
+        <a class="btn btn-primary" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%2C%20je%20souhaite%20commander%20le%20Pack%20Vitrine." target="_blank" rel="noopener noreferrer">Choisir cette formule</a>
+      </article>
+      <article class="price-card reveal">
+        <h3>Pack Professionnel</h3>
+        <div class="price">120 000 F</div><div class="price-note">FCFA · prix de lancement</div>
+        <p>Pour une entreprise qui souhaite détailler ses services et renforcer sa présence en ligne.</p>
+        <ul><li>Jusqu'à 5 pages</li><li>Pages de services détaillées</li><li>Galerie de présentation</li><li>Formulaire de contact</li><li>Adaptation mobile et SEO de base</li></ul>
+        <a class="btn btn-primary" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%2C%20je%20souhaite%20commander%20le%20Pack%20Professionnel." target="_blank" rel="noopener noreferrer">Choisir cette formule</a>
+      </article>
+      <article class="price-card featured reveal">
+        <h3>Pack Boutique</h3>
+        <div class="price">200 000 F</div><div class="price-note">FCFA · prix de lancement</div>
+        <p>Pour présenter des produits et gérer un catalogue depuis un espace d'administration.</p>
+        <ul><li>Catalogue avec catégories</li><li>Fiches produits et images</li><li>Espace d'administration sécurisé</li><li>Ajout, modification et suppression</li><li>Demandes de commande par WhatsApp</li></ul>
+        <a class="btn btn-primary" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%2C%20je%20souhaite%20commander%20le%20Pack%20Boutique." target="_blank" rel="noopener noreferrer">Choisir cette formule</a>
+      </article>
+      <article class="price-card reveal">
+        <h3>Pack E-commerce</h3>
+        <div class="price">350 000 F</div><div class="price-note">FCFA · prix de lancement</div>
+        <p>Pour structurer les ventes en ligne avec panier, commandes et suivi des stocks.</p>
+        <ul><li>Catalogue et panier</li><li>Gestion des commandes</li><li>Suivi des stocks</li><li>Tableau de bord administrateur</li><li>Paiement en ligne selon éligibilité et validation du prestataire</li></ul>
+        <a class="btn btn-primary" href="https://wa.me/22788576676?text=Bonjour%20AMSSS%2C%20je%20souhaite%20discuter%20du%20Pack%20E-commerce." target="_blank" rel="noopener noreferrer">Discuter du projet</a>
+      </article>
+    </div>
+    <p class="pricing-footnote">Modalités : 50 % à la commande et 50 % à la livraison. Nom de domaine, hébergement, abonnements et services tiers éventuels sont chiffrés séparément. Deux séries de corrections raisonnables sont incluses. Les fonctionnalités supplémentaires font l'objet d'un devis.</p>
   </div>
 </section>
 
@@ -421,7 +479,7 @@ footer{background:#040d1d;color:#b9c8dc;padding:42px 0 22px}
         <p>La technologie au service de vos ambitions. Des solutions numériques pensées pour accompagner vos projets.</p>
       </div>
       <div class="footer-links">
-        <a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+        <a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#apropos">À propos</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
       </div>
     </div>
     <div class="footer-bottom">
