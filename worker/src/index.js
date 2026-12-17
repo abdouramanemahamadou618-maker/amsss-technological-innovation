@@ -61,13 +61,19 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function requestGemini(model, prompt, apiKey, timeoutMs = 60000) {
   let response;
   try {
-    response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    // Gemini Developer API (AI Studio API key): use GenerateContent.
+    // The Interactions endpoint on this host is not the documented API-key route.
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    response = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "x-goog-api-key": apiKey
       },
-      body: JSON.stringify({ model, input: prompt, store: false, generation_config: { max_output_tokens: 2048 } }),
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { maxOutputTokens: 2048 }
+      }),
       signal: AbortSignal.timeout(timeoutMs)
     });
   } catch (error) {
@@ -85,16 +91,17 @@ async function requestGemini(model, prompt, apiKey, timeoutMs = 60000) {
     throw error;
   }
 
-  const output = [];
-  for (const step of (payload.steps || [])) {
-    for (const part of (step.content || [])) {
-      if (part.type === "text" && part.text) output.push(part.text);
-    }
-    if (step.type === "model_output" && step.text) output.push(step.text);
+  const result = (payload.candidates || [])
+    .flatMap((candidate) => candidate.content?.parts || [])
+    .filter((part) => typeof part.text === "string")
+    .map((part) => part.text)
+    .join("\\n")
+    .trim();
+  if (!result) {
+    const reason = payload.promptFeedback?.blockReason || payload.candidates?.[0]?.finishReason;
+    throw new Error(reason ? `AI_PROVIDER_EMPTY_RESPONSE: ${reason}` : "AI_PROVIDER_EMPTY_RESPONSE");
   }
-  const result = output.join("\n").trim() || payload.output_text || "";
-  if (!result) throw new Error("AI_PROVIDER_EMPTY_RESPONSE");
-  return { result, model, usage: payload.usage || null };
+  return { result, model, usage: payload.usageMetadata || null };
 }
 
 async function runWithGemini(task, agent, env) {
