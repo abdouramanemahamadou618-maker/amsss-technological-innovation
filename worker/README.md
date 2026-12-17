@@ -9,7 +9,8 @@ Le tableau de bord sera servi sur `/dashboard` après déploiement du Worker.
 - Liste des six agents.
 - Création et consultation des tâches dans D1.
 - Génération de brouillons via Gemini API lorsque `GEMINI_API_KEY` est configurée.
-- Passage systématique en statut `review` après génération.
+- Passage systématique en statut `review` après génération
+- .
 - Décision humaine `approved` ou `rejected`, journalisée dans D1.
 - Aucun endpoint de publication ou d'envoi de messages : les validations n'exécutent aucune action externe.
 
