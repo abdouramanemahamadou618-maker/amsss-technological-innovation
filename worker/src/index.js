@@ -32,7 +32,7 @@ function corsHeaders(request, env) {
   if (allowed && origin === allowed) {
     headers["Access-Control-Allow-Origin"] = origin;
     headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type";
-    headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+    headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS";
   }
   return headers;
 }
@@ -163,7 +163,7 @@ export default {
       return json({ id, saved: true }, 201, cors);
     }
 
-    const memoryDeleteMatch = url.pathname.match(/^\\/api\\/memory\\/([0-9a-f-]+)$/i);
+    const memoryDeleteMatch = url.pathname.match(/^\/api\/memory\/([0-9a-f-]+)$/i);
     if (memoryDeleteMatch && request.method === "DELETE") {
       const result = await env.DB.prepare("DELETE FROM memory_entries WHERE id = ?").bind(memoryDeleteMatch[1]).run();
       if (!result.meta?.changes) return json({ error: "MEMORY_ENTRY_NOT_FOUND" }, 404, cors);
