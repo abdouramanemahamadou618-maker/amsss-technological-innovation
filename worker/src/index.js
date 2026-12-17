@@ -61,10 +61,16 @@ async function runWithGemini(task, agent, env) {
     throw new Error("AI_PROVIDER_NOT_CONFIGURED: configure GEMINI_API_KEY as a Worker secret; do not put it in source control.");
   }
   const model = env.GEMINI_MODEL || "gemini-3.8-flash";
-  const memoryRows = await env.DB.prepare(
-    "SELECT title, category, content, updated_at FROM memory_entries ORDER BY updated_at DESC LIMIT 20"
-  ).all();
-  const memoryItems = memoryRows.results || [];
+  let memoryItems = [];
+  try {
+    const memoryRows = await env.DB.prepare(
+      "SELECT title, category, content, updated_at FROM memory_entries ORDER BY updated_at DESC LIMIT 20"
+    ).all();
+    memoryItems = memoryRows.results || [];
+  } catch {
+    // Keep task generation available while migration 0002 is still pending.
+    memoryItems = [];
+  }
   let memoryChars = 0;
   const memoryContext = [];
   for (const item of memoryItems) {
@@ -140,10 +146,14 @@ export default {
     }
 
     if (url.pathname === "/api/memory" && request.method === "GET") {
-      const rows = await env.DB.prepare(
-        "SELECT id, title, category, content, created_at, updated_at FROM memory_entries ORDER BY updated_at DESC LIMIT 100"
-      ).all();
-      return json({ entries: rows.results || [] }, 200, cors);
+      try {
+        const rows = await env.DB.prepare(
+          "SELECT id, title, category, content, created_at, updated_at FROM memory_entries ORDER BY updated_at DESC LIMIT 100"
+        ).all();
+        return json({ entries: rows.results || [] }, 200, cors);
+      } catch {
+        return json({ entries: [], migrationRequired: true }, 200, cors);
+      }
     }
 
     if (url.pathname === "/api/memory" && request.method === "POST") {
@@ -157,9 +167,13 @@ export default {
       const category = typeof body.category === "string" ? body.category.trim().slice(0, 40) : "Décision";
       const id = makeId();
       const now = new Date().toISOString();
-      await env.DB.prepare(
-        "INSERT INTO memory_entries (id, title, category, content, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)"
-      ).bind(id, body.title.trim(), category || "Décision", body.content.trim(), now, now).run();
+      try {
+        await env.DB.prepare(
+          "INSERT INTO memory_entries (id, title, category, content, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)"
+        ).bind(id, body.title.trim(), category || "Décision", body.content.trim(), now, now).run();
+      } catch {
+        return json({ error: "MEMORY_MIGRATION_REQUIRED" }, 503, cors);
+      }
       return json({ id, saved: true }, 201, cors);
     }
 
