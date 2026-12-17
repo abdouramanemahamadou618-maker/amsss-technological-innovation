@@ -213,7 +213,7 @@ export default {
       return json({ id, saved: true }, 201, cors);
     }
 
-    const memoryDeleteMatch = url.pathname.match(/^\\/api\\/memory\\/([0-9a-f-]+)$/i);
+    const memoryDeleteMatch = url.pathname.match(/^\/api\/memory\/([0-9a-f-]+)$/i);
     if (memoryDeleteMatch && request.method === "DELETE") {
       const result = await env.DB.prepare("DELETE FROM memory_entries WHERE id = ?").bind(memoryDeleteMatch[1]).run();
       if (!result.meta?.changes) return json({ error: "MEMORY_ENTRY_NOT_FOUND" }, 404, cors);
@@ -258,7 +258,7 @@ export default {
       return json({ id, status: "queued", agentId }, 201, cors);
     }
 
-    const runMatch = url.pathname.match(/^\\/api\\/tasks\\/([0-9a-f-]+)\\/run$/i);
+    const runMatch = url.pathname.match(/^\/api\/tasks\/([0-9a-f-]+)\/run$/i);
     if (runMatch && request.method === "POST") {
       const id = runMatch[1];
       const task = await env.DB.prepare("SELECT * FROM tasks WHERE id = ?").bind(id).first();
@@ -302,7 +302,7 @@ export default {
       }
     }
 
-    const decisionMatch = url.pathname.match(/^\\/api\\/tasks\\/([0-9a-f-]+)\\/decision$/i);
+    const decisionMatch = url.pathname.match(/^\/api\/tasks\/([0-9a-f-]+)\/decision$/i);
     if (decisionMatch && request.method === "POST") {
       const id = decisionMatch[1];
       const body = await readJson(request);
