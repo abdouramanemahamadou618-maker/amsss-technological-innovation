@@ -1,10 +1,10 @@
 # Runtime AMSSS AI MANAGEMENT — Cloudflare Workers + D1
 
-Cette version prépare un backend léger, une interface de pilotage, le stockage des tâches et la validation humaine. **Elle n'est pas encore déployée** : aucun accès Cloudflare n'a été utilisé et aucun secret n'est enregistré dans le dépôt.
+Cette version prépare un backend léger, une interface de pilotage, le stockage des tâches et la validation humaine. **Elle n'est pas déployée en production.** La base D1 `amsss-ai-agents-db` a été créée sur le forfait Cloudflare Free ; aucun Worker n'a encore été déployé et aucun secret n'est enregistré dans le dépôt.
 
-## Fonctionnalités implémentées
+## Fonctionnalités préparées
 
-Le tableau de bord est servi sur `/dashboard` après déploiement du Worker.
+Le tableau de bord sera servi sur `/dashboard` après déploiement du Worker.
 - Authentification par jeton Bearer `ADMIN_TOKEN`.
 - Liste des six agents.
 - Création et consultation des tâches dans D1.
@@ -13,28 +13,35 @@ Le tableau de bord est servi sur `/dashboard` après déploiement du Worker.
 - Décision humaine `approved` ou `rejected`, journalisée dans D1.
 - Aucun endpoint de publication ou d'envoi de messages : les validations n'exécutent aucune action externe.
 
-## Configuration à prévoir sur Cloudflare
-1. Créer une base D1 nommée `amsss-ai-management`.
-2. Remplacer le `database_id` dans `wrangler.jsonc` par l'identifiant retourné.
-3. Appliquer la migration : `npx wrangler d1 migrations apply amsss-ai-management --remote`.
-4. Définir les secrets Worker depuis le terminal :
+## État de l'infrastructure
+
+- Base D1 : `amsss-ai-agents-db` (forfait Free).
+- Identifiant D1 configuré dans `wrangler.jsonc`.
+- Binding applicatif prévu : `DB`.
+- Migration SQL présente dans `migrations/0001_init.sql`, mais **pas encore appliquée**.
+- Worker non créé/configuré dans Cloudflare et non déployé.
+- Secrets `ADMIN_TOKEN` et `GEMINI_API_KEY` non configurés.
+
+## Étapes restantes avant tout déploiement
+
+1. Vérifier/appliquer la migration D1 : `npx wrangler d1 migrations apply amsss-ai-agents-db --remote`.
+2. Créer/configurer le Worker `amsss-ai-management` et son binding D1 `DB`.
+3. Définir les secrets Worker depuis un terminal sécurisé :
    - `npx wrangler secret put ADMIN_TOKEN`
    - `npx wrangler secret put GEMINI_API_KEY`
-5. Déployer : `npx wrangler deploy`.
+4. Vérifier l'éligibilité et les quotas gratuits Gemini. Ne pas associer de moyen de paiement ni activer de facturation.
+5. Tester en environnement de prévisualisation, faire valider le tableau de bord, puis seulement envisager un déploiement après autorisation explicite.
 
-Ne jamais mettre les valeurs des secrets dans ce dépôt, dans un fichier JSON ou dans un message public. L'URL d'origine autorisée est limitée au site AMSSS de production ; adapter `ALLOWED_ORIGIN` uniquement si une interface officielle est mise en place.
+Ne jamais mettre les valeurs des secrets dans ce dépôt, dans un fichier JSON ou dans un message public. L'URL d'origine autorisée est limitée au site AMSSS ; adapter `ALLOWED_ORIGIN` uniquement si une interface officielle différente est validée.
 
-## IA et coût
-Le modèle par défaut est `gemini-3.8-flash`. Google indique un accès gratuit à certains modèles sous réserve des quotas et de l'éligibilité du projet. Les conditions de gratuité peuvent varier. Ne pas associer de facturation Google Cloud ni activer une offre payante sans autorisation expresse. Si le projet n'est pas éligible au niveau gratuit, laisser la génération désactivée plutôt que d'activer la facturation.
+## IA, coût et confidentialité
 
+Le modèle par défaut est `gemini-3.8-flash`. L'accès gratuit dépend de l'éligibilité et des quotas du projet Google concerné. Si le niveau gratuit n'est pas disponible, laisser la génération désactivée plutôt que d'activer la facturation.
 
-## Confidentialité — important
+Le niveau gratuit de Gemini peut utiliser les prompts et réponses pour améliorer les produits Google. Ne transmettez donc jamais à ce modèle des coordonnées privées, conversations clients identifiables, mots de passe, documents internes confidentiels ou données sensibles. Utilisez uniquement des informations publiques ou des briefs commerciaux non confidentiels. Le paramètre `store: false` ne garantit pas à lui seul que les données ne seront pas utilisées pour l'amélioration des produits.
 
-Le niveau gratuit de Gemini peut utiliser les prompts et réponses pour améliorer les produits Google. Ne transmettez donc jamais à ce modèle des coordonnées privées, conversations clients identifiables, mots de passe, documents internes confidentiels ou données sensibles. Utilisez uniquement des informations publiques ou des briefs commerciaux non confidentiels. Le paramètre `store: false` ne doit pas être interprété comme une garantie contre l'utilisation des données pour l'amélioration des produits.
+## Routes prévues
 
-Le Niger figure dans la liste officielle des régions prises en charge par Google AI Studio et Gemini API, mais l'accès gratuit reste soumis à l'éligibilité et aux quotas du projet Google concerné. Si le niveau gratuit n'est pas disponible, ne liez pas de moyen de paiement et laissez la génération désactivée.
-
-## Routes
 - `GET /health` — état technique minimal.
 - `GET /api/agents` — agents (authentification requise).
 - `GET /api/tasks` — file de tâches.
@@ -44,9 +51,9 @@ Le Niger figure dans la liste officielle des régions prises en charge par Googl
 
 Toute route `/api/*` exige `Authorization: Bearer <ADMIN_TOKEN>`.
 
-## Limites
-- Pas de connexion aux commentaires ou messages privés Facebook/TikTok.
+## Limites actuelles
+
+- Pas de connexion vérifiée aux commentaires ou messages privés Facebook/TikTok.
 - Pas de publication ni de programmation automatique.
-- Une interface de pilotage est disponible dans `worker/public/index.html` et sera servie à `/dashboard` après déploiement. Elle n'est pas encore en ligne.
-- La clé Gemini et le jeton admin doivent être configurés comme secrets Cloudflare avant toute exécution.
-- Les quotas gratuits et l'éligibilité de Google AI Studio doivent être vérifiés sur le compte avant usage réel.
+- Le tableau de bord de `worker/public/index.html` n'est pas encore en ligne.
+- Les quotas gratuits et l'éligibilité de Google AI Studio doivent être vérifiés avant usage réel.
