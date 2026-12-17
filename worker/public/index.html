@@ -145,7 +145,15 @@
       }
       if (task.error_text) { const err=document.createElement("p");err.className="notice";err.textContent="Erreur : "+task.error_text;wrap.append(err); }
       const actions=document.createElement("div");actions.className="row";
-      if (task.status==="queued" || task.status==="failed") actions.append(button("Exécuter l'agent","",async()=>{try{say("Génération en cours…");await api("/api/tasks/"+task.id+"/run",{method:"POST",body:"{}"});say("Brouillon généré.");await load();}catch(e){say(e.message);}}));
+      if (task.status==="queued" || task.status==="failed") actions.append(button(task.status==="failed" ? "Relancer l'agent" : "Exécuter l'agent","",async(event)=>{
+        const runButton=event.currentTarget;runButton.disabled=true;runButton.textContent="Génération en cours…";
+        say("L'agent travaille. Le statut sera actualisé automatiquement.");
+        try {
+          const result=await api("/api/tasks/"+task.id+"/run",{method:"POST",body:"{}"});
+          say(result.status==="review" ? "Brouillon généré et prêt à être vérifié." : "État de la tâche : "+result.status);
+        } catch(e) { say(e.message); }
+        finally { try { await load(); } catch(refreshError) { say("Actualisation impossible : "+refreshError.message); } }
+      }));
       if (task.status==="review") {
         actions.append(button("Approuver le brouillon","good",async()=>{try{await api("/api/tasks/"+task.id+"/decision",{method:"POST",body:JSON.stringify({decision:"approved"})});say("Décision enregistrée. Aucune publication n'a été effectuée.");await load();}catch(e){say(e.message);}}));
         actions.append(button("Rejeter","bad",async()=>{try{await api("/api/tasks/"+task.id+"/decision",{method:"POST",body:JSON.stringify({decision:"rejected"})});say("Brouillon rejeté.");await load();}catch(e){say(e.message);}}));
@@ -166,6 +174,9 @@
   $("disconnect").addEventListener("click",()=>{adminToken="";$("token").value="";$("agents").textContent="Session fermée.";$("tasks").textContent="Session fermée.";say("Jeton effacé de la mémoire de la page.");});
   $("refresh").addEventListener("click",async()=>{try{await load();say("Données actualisées.");}catch(e){say(e.message);}});
   $("taskForm").addEventListener("submit",async(e)=>{e.preventDefault();try{await api("/api/tasks",{method:"POST",body:JSON.stringify({title:$("title").value,agentId:$("agent").value,description:$("description").value})});$("taskForm").reset();say("Tâche créée.");await load();}catch(err){say(err.message);}});
+  // Keep the queue current while the dashboard is open; stale running tasks
+  // are automatically moved to failed by GET /api/tasks after the recovery grace period.
+  window.setInterval(()=>{if(adminToken) load().catch(()=>{});},10000);
 })();
 </script>
 </body>
