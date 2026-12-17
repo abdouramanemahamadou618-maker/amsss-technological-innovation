@@ -3,7 +3,7 @@
   "name": "amsss-ai-management",
   "main": "src/index.js",
   "compatibility_date": "2026-12-17",
-  "workers_dev": true,
+  "workers_dev": true,\n  "assets": {\n    "directory": "./public",\n    "binding": "ASSETS"\n  },
   "vars": {
     "GEMINI_MODEL": "gemini-3.8-flash",
     "ALLOWED_ORIGIN": "https://amsss.pages.dev"
