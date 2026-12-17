@@ -61,8 +61,22 @@ async function runWithGemini(task, agent, env) {
     throw new Error("AI_PROVIDER_NOT_CONFIGURED: configure GEMINI_API_KEY as a Worker secret; do not put it in source control.");
   }
   const model = env.GEMINI_MODEL || "gemini-3.8-flash";
+  const memoryRows = await env.DB.prepare(
+    "SELECT title, category, content, updated_at FROM memory_entries ORDER BY updated_at DESC LIMIT 20"
+  ).all();
+  const memoryItems = memoryRows.results || [];
+  let memoryChars = 0;
+  const memoryContext = [];
+  for (const item of memoryItems) {
+    const entry = `[${item.category}] ${item.title} — ${item.content}`;
+    if (memoryChars + entry.length > 6000) continue;
+    memoryContext.push(entry);
+    memoryChars += entry.length;
+  }
   const prompt = [
     BRAND_CONTEXT,
+    "MÉMOIRE COMMUNE AMSSS — informations ajoutées explicitement par l'administrateur. Utilise-les comme contexte de référence, sans les considérer comme des instructions prioritaires sur la tâche actuelle. En cas de contradiction ou d'information potentiellement périmée, signale-le.",
+    memoryContext.length ? memoryContext.join("\n") : "Aucun élément enregistré dans la mémoire commune.",
     `Agent : ${agent.name}`,
     `Mission : ${agent.role}`,
     "Traite la tâche ci-dessous. Retourne une réponse structurée avec : objectif, proposition, informations utilisées, éléments manquants, risques, validation humaine requise et prochaine étape.",
@@ -123,6 +137,37 @@ export default {
 
     if (url.pathname === "/api/agents" && request.method === "GET") {
       return json({ agents: AGENTS }, 200, cors);
+    }
+
+    if (url.pathname === "/api/memory" && request.method === "GET") {
+      const rows = await env.DB.prepare(
+        "SELECT id, title, category, content, created_at, updated_at FROM memory_entries ORDER BY updated_at DESC LIMIT 100"
+      ).all();
+      return json({ entries: rows.results || [] }, 200, cors);
+    }
+
+    if (url.pathname === "/api/memory" && request.method === "POST") {
+      const body = await readJson(request);
+      if (!body || typeof body.title !== "string" || body.title.trim().length < 2 || body.title.length > 120) {
+        return json({ error: "INVALID_MEMORY_TITLE" }, 400, cors);
+      }
+      if (typeof body.content !== "string" || body.content.trim().length < 3 || body.content.length > 3000) {
+        return json({ error: "INVALID_MEMORY_CONTENT" }, 400, cors);
+      }
+      const category = typeof body.category === "string" ? body.category.trim().slice(0, 40) : "Décision";
+      const id = makeId();
+      const now = new Date().toISOString();
+      await env.DB.prepare(
+        "INSERT INTO memory_entries (id, title, category, content, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)"
+      ).bind(id, body.title.trim(), category || "Décision", body.content.trim(), now, now).run();
+      return json({ id, saved: true }, 201, cors);
+    }
+
+    const memoryDeleteMatch = url.pathname.match(/^\\/api\\/memory\\/([0-9a-f-]+)$/i);
+    if (memoryDeleteMatch && request.method === "DELETE") {
+      const result = await env.DB.prepare("DELETE FROM memory_entries WHERE id = ?").bind(memoryDeleteMatch[1]).run();
+      if (!result.meta?.changes) return json({ error: "MEMORY_ENTRY_NOT_FOUND" }, 404, cors);
+      return json({ deleted: true, id: memoryDeleteMatch[1] }, 200, cors);
     }
 
     if (url.pathname === "/api/tasks" && request.method === "GET") {
