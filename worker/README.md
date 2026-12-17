@@ -25,6 +25,13 @@ Ne jamais mettre les valeurs des secrets dans ce dépôt, dans un fichier JSON o
 ## IA et coût
 Le modèle par défaut est `gemini-3.8-flash`. Google indique un accès gratuit à certains modèles sous réserve des quotas et de l'éligibilité du projet. Les conditions de gratuité peuvent varier. Ne pas associer de facturation Google Cloud ni activer une offre payante sans autorisation expresse. Si le projet n'est pas éligible au niveau gratuit, laisser la génération désactivée plutôt que d'activer la facturation.
 
+
+## Confidentialité — important
+
+Le niveau gratuit de Gemini peut utiliser les prompts et réponses pour améliorer les produits Google. Ne transmettez donc jamais à ce modèle des coordonnées privées, conversations clients identifiables, mots de passe, documents internes confidentiels ou données sensibles. Utilisez uniquement des informations publiques ou des briefs commerciaux non confidentiels. Le paramètre `store: false` ne doit pas être interprété comme une garantie contre l'utilisation des données pour l'amélioration des produits.
+
+Le Niger figure dans la liste officielle des régions prises en charge par Google AI Studio et Gemini API, mais l'accès gratuit reste soumis à l'éligibilité et aux quotas du projet Google concerné. Si le niveau gratuit n'est pas disponible, ne liez pas de moyen de paiement et laissez la génération désactivée.
+
 ## Routes
 - `GET /health` — état technique minimal.
 - `GET /api/agents` — agents (authentification requise).
