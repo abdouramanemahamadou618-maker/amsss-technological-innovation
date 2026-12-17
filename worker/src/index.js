@@ -67,12 +67,12 @@ async function requestGemini(model, prompt, apiKey) {
         "Content-Type": "application/json",
         "x-goog-api-key": apiKey
       },
-      body: JSON.stringify({ model, input: prompt, store: false }),
-      signal: AbortSignal.timeout(16000)
+      body: JSON.stringify({ model, input: prompt, store: false, generation_config: { max_output_tokens: 2048 } }),
+      signal: AbortSignal.timeout(60000)
     });
   } catch (error) {
     if (error?.name === "TimeoutError" || error?.name === "AbortError") {
-      throw new Error("AI_PROVIDER_TIMEOUT: Gemini n'a pas répondu dans le délai de 16 secondes.");
+      throw new Error("AI_PROVIDER_TIMEOUT: Gemini n'a pas répondu dans le délai de 60 secondes.");
     }
     throw new Error("AI_PROVIDER_NETWORK_ERROR: " + String(error?.message || error).slice(0, 300));
   }
