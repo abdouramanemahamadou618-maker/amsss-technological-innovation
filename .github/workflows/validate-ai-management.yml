@@ -1,0 +1,30 @@
+name: Validate AMSSS AI Management
+
+on:
+  push:
+    branches:
+      - ai-agents-foundation
+    paths:
+      - "ai-management/**"
+      - ".github/workflows/validate-ai-management.yml"
+  pull_request:
+    paths:
+      - "ai-management/**"
+      - ".github/workflows/validate-ai-management.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate agent configuration and routing
+        run: node ai-management/validate.mjs
