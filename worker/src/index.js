@@ -1,0 +1,199 @@
+const AGENTS = [
+  { id: "coordinator", name: "AMSSS Coordinator", role: "Orchestre les tâches, répartit le travail et contrôle les validations." },
+  { id: "strategy", name: "AMSSS Strategy & Planning", role: "Conçoit les stratégies, audiences, campagnes et calendriers éditoriaux pour le Niger." },
+  { id: "content", name: "AMSSS Content Studio", role: "Rédige les publications, scripts vidéo, accroches et appels à l'action en français naturel." },
+  { id: "publisher", name: "AMSSS Publishing Planner", role: "Prépare les contenus par réseau et les propositions de programmation, sans publier." },
+  { id: "community", name: "AMSSS Community Assistant", role: "Classe les messages fournis et prépare des réponses utiles, sans les envoyer." },
+  { id: "analytics", name: "AMSSS Performance Analyst", role: "Analyse les statistiques fournies et propose des améliorations mesurables." }
+];
+
+const BRAND_CONTEXT = [
+  "Marque : AMSSS TECHNOLOGICAL INNOVATION.",
+  "Signature : La technologie au service de vos ambitions.",
+  "Marché prioritaire : Niger. Langue : français clair et naturel.",
+  "Réseaux ciblés : Facebook et TikTok.",
+  "Ne jamais inventer de tarifs, clients, témoignages, résultats ou capacités.",
+  "Ne jamais demander ni exposer de mots de passe ou de jetons.",
+  "Tu produis uniquement des analyses et brouillons. Tu ne publies, ne programmes, ne supprimes et n'envoies aucun message.",
+  "Signale toute information manquante et toute validation humaine nécessaire."
+].join("\n");
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", ...headers }
+  });
+}
+
+function corsHeaders(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  const allowed = env.ALLOWED_ORIGIN || "";
+  const headers = { "Vary": "Origin" };
+  if (allowed && origin === allowed) {
+    headers["Access-Control-Allow-Origin"] = origin;
+    headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type";
+    headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+  }
+  return headers;
+}
+
+function authorized(request, env) {
+  const expected = env.ADMIN_TOKEN;
+  if (!expected) return false;
+  return request.headers.get("Authorization") === `Bearer ${expected}`;
+}
+
+function makeId() {
+  return crypto.randomUUID();
+}
+
+async function readJson(request) {
+  try { return await request.json(); }
+  catch { return null; }
+}
+
+function getAgent(id) {
+  return AGENTS.find((agent) => agent.id === id);
+}
+
+async function runWithGemini(task, agent, env) {
+  if (!env.GEMINI_API_KEY) {
+    throw new Error("AI_PROVIDER_NOT_CONFIGURED: configure GEMINI_API_KEY as a Worker secret; do not put it in source control.");
+  }
+  const model = env.GEMINI_MODEL || "gemini-3.8-flash";
+  const prompt = [
+    BRAND_CONTEXT,
+    `Agent : ${agent.name}`,
+    `Mission : ${agent.role}`,
+    "Traite la tâche ci-dessous. Retourne une réponse structurée avec : objectif, proposition, informations utilisées, éléments manquants, risques, validation humaine requise et prochaine étape.",
+    "Si la tâche demande une action externe, fournis seulement un brouillon et indique explicitement qu'une validation est obligatoire.",
+    `Tâche : ${task.title}`,
+    `Contexte fourni : ${task.description || "Aucun contexte supplémentaire."}`
+  ].join("\n\n");
+
+  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": env.GEMINI_API_KEY
+    },
+    body: JSON.stringify({ model, input: prompt, store: false })
+  });
+
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const message = payload?.error?.message || `Gemini API returned HTTP ${response.status}`;
+    throw new Error(`AI_PROVIDER_ERROR: ${message}`);
+  }
+
+  const output = [];
+  for (const step of (payload.steps || [])) {
+    for (const part of (step.content || [])) {
+      if (part.type === "text" && part.text) output.push(part.text);
+    }
+    if (step.type === "model_output" && step.text) output.push(step.text);
+  }
+  const result = output.join("\n").trim() || payload.output_text || "";
+  if (!result) throw new Error("AI_PROVIDER_EMPTY_RESPONSE");
+  return { result, model, usage: payload.usage || null };
+}
+
+async function recordEvent(db, taskId, type, payload = {}) {
+  await db.prepare(
+    "INSERT INTO task_events (id, task_id, event_type, payload_json, created_at) VALUES (?, ?, ?, ?, ?)"
+  ).bind(makeId(), taskId, type, JSON.stringify(payload), new Date().toISOString()).run();
+}
+
+export default {
+  async fetch(request, env) {
+    const cors = corsHeaders(request, env);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+
+    const url = new URL(request.url);
+    if (url.pathname === "/health" && request.method === "GET") {
+      return json({ ok: true, service: "AMSSS AI MANAGEMENT", mode: "approval-first" }, 200, cors);
+    }
+
+    if (!authorized(request, env)) return json({ error: "UNAUTHORIZED" }, 401, cors);
+    if (!env.DB) return json({ error: "DATABASE_NOT_CONFIGURED" }, 503, cors);
+
+    if (url.pathname === "/api/agents" && request.method === "GET") {
+      return json({ agents: AGENTS }, 200, cors);
+    }
+
+    if (url.pathname === "/api/tasks" && request.method === "GET") {
+      const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 30), 1), 100);
+      const rows = await env.DB.prepare(
+        "SELECT id, title, description, agent_id, status, result_text, error_text, created_at, updated_at FROM tasks ORDER BY created_at DESC LIMIT ?"
+      ).bind(limit).all();
+      return json({ tasks: rows.results || [] }, 200, cors);
+    }
+
+    if (url.pathname === "/api/tasks" && request.method === "POST") {
+      const body = await readJson(request);
+      if (!body || typeof body.title !== "string" || body.title.trim().length < 3 || body.title.length > 180) {
+        return json({ error: "INVALID_TITLE" }, 400, cors);
+      }
+      const agentId = typeof body.agentId === "string" ? body.agentId : "coordinator";
+      if (!getAgent(agentId)) return json({ error: "UNKNOWN_AGENT" }, 400, cors);
+      const description = typeof body.description === "string" ? body.description.slice(0, 8000) : "";
+      const id = makeId();
+      const now = new Date().toISOString();
+      await env.DB.prepare(
+        "INSERT INTO tasks (id, title, description, agent_id, status, created_at, updated_at) VALUES (?, ?, ?, ?, 'queued', ?, ?)"
+      ).bind(id, body.title.trim(), description, agentId, now, now).run();
+      await recordEvent(env.DB, id, "task_created", { agentId });
+      return json({ id, status: "queued", agentId }, 201, cors);
+    }
+
+    const runMatch = url.pathname.match(/^\/api\/tasks\/([0-9a-f-]+)\/run$/i);
+    if (runMatch && request.method === "POST") {
+      const id = runMatch[1];
+      const task = await env.DB.prepare("SELECT * FROM tasks WHERE id = ?").bind(id).first();
+      if (!task) return json({ error: "TASK_NOT_FOUND" }, 404, cors);
+      if (!["queued", "failed"].includes(task.status)) {
+        return json({ error: "TASK_NOT_RUNNABLE", status: task.status }, 409, cors);
+      }
+      const agent = getAgent(task.agent_id);
+      await env.DB.prepare("UPDATE tasks SET status = 'running', error_text = NULL, updated_at = ? WHERE id = ?")
+        .bind(new Date().toISOString(), id).run();
+      try {
+        const generated = await runWithGemini(task, agent, env);
+        const now = new Date().toISOString();
+        await env.DB.prepare(
+          "UPDATE tasks SET status = 'review', result_text = ?, error_text = NULL, updated_at = ? WHERE id = ?"
+        ).bind(generated.result, now, id).run();
+        await recordEvent(env.DB, id, "draft_generated", { model: generated.model, usage: generated.usage });
+        return json({ id, status: "review", result: generated.result, model: generated.model }, 200, cors);
+      } catch (error) {
+        const message = String(error.message || error).slice(0, 1000);
+        await env.DB.prepare("UPDATE tasks SET status = 'failed', error_text = ?, updated_at = ? WHERE id = ?")
+          .bind(message, new Date().toISOString(), id).run();
+        await recordEvent(env.DB, id, "generation_failed", { message });
+        return json({ id, status: "failed", error: message }, 502, cors);
+      }
+    }
+
+    const decisionMatch = url.pathname.match(/^\/api\/tasks\/([0-9a-f-]+)\/decision$/i);
+    if (decisionMatch && request.method === "POST") {
+      const id = decisionMatch[1];
+      const body = await readJson(request);
+      if (!body || !["approved", "rejected"].includes(body.decision)) {
+        return json({ error: "DECISION_MUST_BE_APPROVED_OR_REJECTED" }, 400, cors);
+      }
+      const task = await env.DB.prepare("SELECT id, status FROM tasks WHERE id = ?").bind(id).first();
+      if (!task) return json({ error: "TASK_NOT_FOUND" }, 404, cors);
+      if (task.status !== "review") return json({ error: "TASK_NOT_AWAITING_REVIEW" }, 409, cors);
+      const now = new Date().toISOString();
+      await env.DB.prepare("UPDATE tasks SET status = ?, updated_at = ? WHERE id = ?")
+        .bind(body.decision, now, id).run();
+      await env.DB.prepare(
+        "INSERT INTO approvals (id, task_id, decision, note, decided_at) VALUES (?, ?, ?, ?, ?)"
+      ).bind(makeId(), id, body.decision, String(body.note || "").slice(0, 1000), now).run();
+      await recordEvent(env.DB, id, "human_decision", { decision: body.decision });
+      return json({ id, status: body.decision, externalActionExecuted: false }, 200, cors);
+    }
+
+    return json({ error: "NOT_FOUND" }, 404, cors);
+  }
+};
