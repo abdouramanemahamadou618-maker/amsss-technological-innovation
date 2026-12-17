@@ -19,5 +19,12 @@
       "database_id": "58af8eb9-b703-470b-9e6c-9fbd8220d379",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": false
+    }
+  }
 }
