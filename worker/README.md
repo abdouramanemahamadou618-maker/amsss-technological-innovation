@@ -3,6 +3,8 @@
 Cette version prépare un backend léger, une interface de pilotage, le stockage des tâches et la validation humaine. **Elle n'est pas encore déployée** : aucun accès Cloudflare n'a été utilisé et aucun secret n'est enregistré dans le dépôt.
 
 ## Fonctionnalités implémentées
+
+Le tableau de bord est servi sur `/dashboard` après déploiement du Worker.
 - Authentification par jeton Bearer `ADMIN_TOKEN`.
 - Liste des six agents.
 - Création et consultation des tâches dans D1.
