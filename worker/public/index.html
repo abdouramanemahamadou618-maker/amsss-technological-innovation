@@ -89,7 +89,29 @@
       head.append(title,status);wrap.append(head);
       const agent=document.createElement("p");agent.className="notice";agent.textContent="Agent : "+task.agent_id+" · Créée : "+task.created_at;wrap.append(agent);
       if (task.description) { const desc=document.createElement("p");desc.className="muted";desc.textContent=task.description;wrap.append(desc); }
-      if (task.result_text) { const pre=document.createElement("pre");pre.textContent=task.result_text;wrap.append(pre); }
+      if (task.result_text) {
+        const resultLabel=document.createElement("p");resultLabel.className="notice";resultLabel.textContent="Résultat complet de l’agent";wrap.append(resultLabel);
+        const pre=document.createElement("pre");pre.textContent=task.result_text;pre.className="result-text";wrap.append(pre);
+        const exportActions=document.createElement("div");exportActions.className="row";
+        exportActions.append(button("Copier le résultat complet","secondary",async()=>{
+          try {
+            if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(task.result_text);
+            else {
+              const area=document.createElement("textarea");area.value=task.result_text;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();
+              const copied=document.execCommand("copy");area.remove();if(!copied) throw new Error("Copie non disponible sur ce navigateur.");
+            }
+            say("Résultat complet copié.");
+          } catch(e) { say("Impossible de copier automatiquement : "+e.message); }
+        }));
+        exportActions.append(button("Télécharger en TXT","secondary",()=>{
+          const blob=new Blob([task.result_text],{type:"text/plain;charset=utf-8"});
+          const url=URL.createObjectURL(blob);const link=document.createElement("a");
+          link.href=url;link.download="AMSSS-rapport-"+String(task.id).slice(0,8)+".txt";
+          document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+          say("Téléchargement du rapport lancé.");
+        }));
+        wrap.append(exportActions);
+      }
       if (task.error_text) { const err=document.createElement("p");err.className="notice";err.textContent="Erreur : "+task.error_text;wrap.append(err); }
       const actions=document.createElement("div");actions.className="row";
       if (task.status==="queued" || task.status==="failed") actions.append(button("Exécuter l'agent","",async()=>{try{say("Génération en cours…");await api("/api/tasks/"+task.id+"/run",{method:"POST",body:"{}"});say("Brouillon généré.");await load();}catch(e){say(e.message);}}));
