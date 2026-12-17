@@ -14,6 +14,7 @@ Backend de pilotage des six agents AMSSS, interface privée, stockage D1 et vali
 ## Routes API
 Toutes les routes API exigent `Authorization: Bearer <ADMIN_TOKEN>`.
 - `GET /health` — état technique minimal.
+- `POST /api/diagnostics/gemini` — test minimal authentifié (« Réponds uniquement OK »), délai de 20 secondes, sans exposer le secret API.
 - `GET /api/agents` — agents.
 - `GET /api/tasks` — file de tâches.
 - `POST /api/tasks` — créer une tâche : `{ "title": "...", "description": "...", "agentId": "content" }`.
