@@ -110,7 +110,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
 
     const url = new URL(request.url);
-    if (url.pathname === "/health" && request.method === "GET") {
+    if ((url.pathname === "/" || url.pathname === "/dashboard") && request.method === "GET" && env.ASSETS) {\n      return env.ASSETS.fetch(new Request(new URL("/index.html", request.url), request));\n    }\n\n    if (url.pathname === "/health" && request.method === "GET") {
       return json({ ok: true, service: "AMSSS AI MANAGEMENT", mode: "approval-first" }, 200, cors);
     }
 
