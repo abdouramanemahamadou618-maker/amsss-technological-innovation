@@ -56,11 +56,53 @@ function getAgent(id) {
   return AGENTS.find((agent) => agent.id === id);
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function requestGemini(model, prompt, apiKey) {
+  let response;
+  try {
+    response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey
+      },
+      body: JSON.stringify({ model, input: prompt, store: false }),
+      signal: AbortSignal.timeout(16000)
+    });
+  } catch (error) {
+    if (error?.name === "TimeoutError" || error?.name === "AbortError") {
+      throw new Error("AI_PROVIDER_TIMEOUT: Gemini n'a pas répondu dans le délai de 16 secondes.");
+    }
+    throw new Error("AI_PROVIDER_NETWORK_ERROR: " + String(error?.message || error).slice(0, 300));
+  }
+
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const message = payload?.error?.message || `Gemini API returned HTTP ${response.status}`;
+    const error = new Error(`AI_PROVIDER_ERROR: ${message}`);
+    error.status = response.status;
+    throw error;
+  }
+
+  const output = [];
+  for (const step of (payload.steps || [])) {
+    for (const part of (step.content || [])) {
+      if (part.type === "text" && part.text) output.push(part.text);
+    }
+    if (step.type === "model_output" && step.text) output.push(step.text);
+  }
+  const result = output.join("\n").trim() || payload.output_text || "";
+  if (!result) throw new Error("AI_PROVIDER_EMPTY_RESPONSE");
+  return { result, model, usage: payload.usage || null };
+}
+
 async function runWithGemini(task, agent, env) {
   if (!env.GEMINI_API_KEY) {
     throw new Error("AI_PROVIDER_NOT_CONFIGURED: configure GEMINI_API_KEY as a Worker secret; do not put it in source control.");
   }
-  const model = env.GEMINI_MODEL || "gemini-3.8-flash";
+  const primaryModel = env.GEMINI_MODEL || "gemini-3.8-flash";
+  const fallbackModel = env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash-lite";
   let memoryItems = [];
   try {
     const memoryRows = await env.DB.prepare(
@@ -68,7 +110,6 @@ async function runWithGemini(task, agent, env) {
     ).all();
     memoryItems = memoryRows.results || [];
   } catch {
-    // Keep task generation available while migration 0002 is still pending.
     memoryItems = [];
   }
   let memoryChars = 0;
@@ -91,40 +132,26 @@ async function runWithGemini(task, agent, env) {
     `Contexte fourni : ${task.description || "Aucun contexte supplémentaire."}`
   ].join("\n\n");
 
-  let response;
   try {
-    response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": env.GEMINI_API_KEY
-      },
-      body: JSON.stringify({ model, input: prompt, store: false }),
-      signal: AbortSignal.timeout(55000)
-    });
-  } catch (error) {
-    if (error?.name === "TimeoutError" || error?.name === "AbortError") {
-      throw new Error("AI_PROVIDER_TIMEOUT: Gemini n'a pas répondu dans le délai de 55 secondes. La tâche peut être relancée.");
+    return await requestGemini(primaryModel, prompt, env.GEMINI_API_KEY);
+  } catch (firstError) {
+    // Retry only transient overload (503). Quota/auth/configuration errors must
+    // surface immediately rather than creating more traffic or masking the cause.
+    if (firstError.status !== 503) throw firstError;
+    await sleep(1200 + Math.floor(Math.random() * 400));
+    try {
+      return await requestGemini(primaryModel, prompt, env.GEMINI_API_KEY);
+    } catch (retryError) {
+      if (retryError.status !== 503) throw retryError;
+      if (!fallbackModel || fallbackModel === primaryModel) throw retryError;
+      // One bounded Flash-Lite fallback; no recursive retries.
+      try {
+        return await requestGemini(fallbackModel, prompt, env.GEMINI_API_KEY);
+      } catch (fallbackError) {
+        throw new Error(`AI_PROVIDER_FALLBACK_FAILED: modèle principal ${primaryModel} indisponible après une relance; modèle de secours ${fallbackModel} : ${String(fallbackError.message || fallbackError).slice(0, 700)}`);
+      }
     }
-    throw new Error("AI_PROVIDER_NETWORK_ERROR: " + String(error?.message || error).slice(0, 300));
   }
-
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const message = payload?.error?.message || `Gemini API returned HTTP ${response.status}`;
-    throw new Error(`AI_PROVIDER_ERROR: ${message}`);
-  }
-
-  const output = [];
-  for (const step of (payload.steps || [])) {
-    for (const part of (step.content || [])) {
-      if (part.type === "text" && part.text) output.push(part.text);
-    }
-    if (step.type === "model_output" && step.text) output.push(step.text);
-  }
-  const result = output.join("\n").trim() || payload.output_text || "";
-  if (!result) throw new Error("AI_PROVIDER_EMPTY_RESPONSE");
-  return { result, model, usage: payload.usage || null };
 }
 
 async function recordEvent(db, taskId, type, payload = {}) {
@@ -186,7 +213,7 @@ export default {
       return json({ id, saved: true }, 201, cors);
     }
 
-    const memoryDeleteMatch = url.pathname.match(/^\/api\/memory\/([0-9a-f-]+)$/i);
+    const memoryDeleteMatch = url.pathname.match(/^\\/api\\/memory\\/([0-9a-f-]+)$/i);
     if (memoryDeleteMatch && request.method === "DELETE") {
       const result = await env.DB.prepare("DELETE FROM memory_entries WHERE id = ?").bind(memoryDeleteMatch[1]).run();
       if (!result.meta?.changes) return json({ error: "MEMORY_ENTRY_NOT_FOUND" }, 404, cors);
@@ -194,8 +221,6 @@ export default {
     }
 
     if (url.pathname === "/api/tasks" && request.method === "GET") {
-      // Recover abandoned executions after 3 minutes. The run endpoint has a 55-second
-      // provider timeout, so this grace period avoids racing a normal Gemini response.
       const staleBefore = new Date(Date.now() - 3 * 60 * 1000).toISOString();
       const staleRows = await env.DB.prepare(
         "SELECT id FROM tasks WHERE status = 'running' AND updated_at < ?"
@@ -233,7 +258,7 @@ export default {
       return json({ id, status: "queued", agentId }, 201, cors);
     }
 
-    const runMatch = url.pathname.match(/^\/api\/tasks\/([0-9a-f-]+)\/run$/i);
+    const runMatch = url.pathname.match(/^\\/api\\/tasks\\/([0-9a-f-]+)\\/run$/i);
     if (runMatch && request.method === "POST") {
       const id = runMatch[1];
       const task = await env.DB.prepare("SELECT * FROM tasks WHERE id = ?").bind(id).first();
@@ -277,7 +302,7 @@ export default {
       }
     }
 
-    const decisionMatch = url.pathname.match(/^\/api\/tasks\/([0-9a-f-]+)\/decision$/i);
+    const decisionMatch = url.pathname.match(/^\\/api\\/tasks\\/([0-9a-f-]+)\\/decision$/i);
     if (decisionMatch && request.method === "POST") {
       const id = decisionMatch[1];
       const body = await readJson(request);
