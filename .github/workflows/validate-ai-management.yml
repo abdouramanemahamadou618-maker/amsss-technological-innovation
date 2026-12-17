@@ -6,10 +6,12 @@ on:
       - ai-agents-foundation
     paths:
       - "ai-management/**"
+      - "worker/**"
       - ".github/workflows/validate-ai-management.yml"
   pull_request:
     paths:
       - "ai-management/**"
+      - "worker/**"
       - ".github/workflows/validate-ai-management.yml"
   workflow_dispatch:
 
@@ -30,3 +32,4 @@ jobs:
         run: |
           node ai-management/validate.mjs
           node --check worker/src/index.js
+          node -e "JSON.parse(require('node:fs').readFileSync('worker/wrangler.jsonc', 'utf8'))"
