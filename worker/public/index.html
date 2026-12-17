@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>AMSSS AI MANAGEMENT</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071426;--panel:#10233c;--line:#29415e;--text:#edf4ff;--muted:#a9bad0;--accent:#39a0ff;--green:#42c98a;--red:#ff7777}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#071426,#0d2541);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+    main{max-width:980px;margin:auto;padding:28px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    h1{font-size:clamp(24px,5vw,36px);margin:0}.sub{color:var(--muted);margin:5px 0 22px}
+    .card{background:rgba(16,35,60,.95);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 12px 32px #0002}
+    h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#09192c;color:var(--text);padding:11px;font:inherit}
+    textarea{min-height:100px;resize:vertical}.field{margin:10px 0}button{border:0;border-radius:10px;background:var(--accent);color:#041324;font-weight:700;padding:10px 14px;cursor:pointer}
+    button.secondary{background:#29415e;color:var(--text)}button.good{background:var(--green)}button.bad{background:#ff7777}button:disabled{opacity:.5;cursor:not-allowed}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.task{border-top:1px solid var(--line);padding:14px 0}.task:first-child{border:0}
+    .status{font-size:12px;color:#c4d8ef;border:1px solid var(--line);border-radius:999px;padding:3px 9px}.muted{color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#071426;border-radius:10px;padding:12px;color:#e4efff}
+    .notice{font-size:13px;color:var(--muted)}#message{min-height:24px;color:#9bd8ff}.agent{border:1px solid var(--line);border-radius:12px;padding:12px}.agent strong{display:block}.hidden{display:none}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}main{padding-top:20px}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="top"><div><h1>AMSSS AI MANAGEMENT</h1><div class="sub">La technologie au service de vos ambitions.</div></div><span class="status">Espace de travail privé</span></div>
+  <section class="card">
+    <h2>Connexion sécurisée</h2>
+    <div class="field"><label for="token">Jeton administrateur</label><input id="token" type="password" autocomplete="off" placeholder="Saisir le jeton Cloudflare ADMIN_TOKEN"></div>
+    <div class="row"><button id="connect">Se connecter</button><button id="disconnect" class="secondary">Effacer le jeton</button></div>
+    <p class="notice">Le jeton reste uniquement dans la mémoire de cette page et n'est pas enregistré dans le navigateur. Ne le partagez jamais.</p>
+    <div id="message" role="status"></div>
+  </section>
+  <section class="card">
+    <h2>Équipe d'agents</h2><div id="agents" class="grid"><p class="muted">Connectez-vous pour charger les agents.</p></div>
+  </section>
+  <section class="card">
+    <h2>Nouvelle tâche</h2>
+    <form id="taskForm">
+      <div class="field"><label for="title">Objectif de la tâche</label><input id="title" required minlength="3" maxlength="180" placeholder="Ex. Préparer une campagne Facebook pour nos services"></div>
+      <div class="field"><label for="agent">Agent responsable</label><select id="agent"><option value="coordinator">AMSSS Coordinator</option></select></div>
+      <div class="field"><label for="description">Contexte et consignes</label><textarea id="description" maxlength="8000" placeholder="Audience, service à mettre en avant, ton, informations utiles…"></textarea></div>
+      <button type="submit">Créer la tâche</button>
+    </form>
+  </section>
+  <section class="card">
+    <div class="top"><h2>File de travail</h2><button id="refresh" class="secondary">Actualiser</button></div>
+    <div id="tasks"><p class="muted">Connectez-vous pour consulter les tâches.</p></div>
+  </section>
+  <p class="notice">Sécurité : les agents créent des brouillons. L'approbation enregistre une décision humaine mais ne publie rien et n'envoie aucun message. Aucune action externe n'est activée dans cette version.</p>
+</main>
+<script>
+(() => {
+  let adminToken = "";
+  const $ = (id) => document.getElementById(id);
+  const say = (message) => { $("message").textContent = message; };
+  async function api(path, options = {}) {
+    if (!adminToken) throw new Error("Connectez-vous avec le jeton administrateur.");
+    const response = await fetch(path, {
+      ...options,
+      headers: { "Authorization": "Bearer " + adminToken, "Content-Type": "application/json", ...(options.headers || {}) }
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Erreur API " + response.status);
+    return data;
+  }
+  function button(label, className, handler) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+    if (className) b.className = className; b.addEventListener("click", handler); return b;
+  }
+  async function load() {
+    const [agentsData, tasksData] = await Promise.all([api("/api/agents"), api("/api/tasks")]);
+    $("agents").replaceChildren();
+    $("agent").replaceChildren();
+    for (const agent of agentsData.agents) {
+      const card = document.createElement("div"); card.className = "agent";
+      const strong = document.createElement("strong"); strong.textContent = agent.name;
+      const p = document.createElement("p"); p.className = "notice"; p.textContent = agent.role;
+      card.append(strong,p); $("agents").append(card);
+      const option = document.createElement("option"); option.value = agent.id; option.textContent = agent.name; $("agent").append(option);
+    }
+    $("tasks").replaceChildren();
+    if (!tasksData.tasks.length) { const p=document.createElement("p");p.className="muted";p.textContent="Aucune tâche pour le moment."; $("tasks").append(p); }
+    for (const task of tasksData.tasks) {
+      const wrap=document.createElement("article");wrap.className="task";
+      const head=document.createElement("div");head.className="row";
+      const title=document.createElement("strong");title.textContent=task.title;
+      const status=document.createElement("span");status.className="status";status.textContent=task.status;
+      head.append(title,status);wrap.append(head);
+      const agent=document.createElement("p");agent.className="notice";agent.textContent="Agent : "+task.agent_id+" · Créée : "+task.created_at;wrap.append(agent);
+      if (task.description) { const desc=document.createElement("p");desc.className="muted";desc.textContent=task.description;wrap.append(desc); }
+      if (task.result_text) { const pre=document.createElement("pre");pre.textContent=task.result_text;wrap.append(pre); }
+      if (task.error_text) { const err=document.createElement("p");err.className="notice";err.textContent="Erreur : "+task.error_text;wrap.append(err); }
+      const actions=document.createElement("div");actions.className="row";
+      if (task.status==="queued" || task.status==="failed") actions.append(button("Exécuter l'agent","",async()=>{try{say("Génération en cours…");await api("/api/tasks/"+task.id+"/run",{method:"POST",body:"{}"});say("Brouillon généré.");await load();}catch(e){say(e.message);}}));
+      if (task.status==="review") {
+        actions.append(button("Approuver le brouillon","good",async()=>{try{await api("/api/tasks/"+task.id+"/decision",{method:"POST",body:JSON.stringify({decision:"approved"})});say("Décision enregistrée. Aucune publication n'a été effectuée.");await load();}catch(e){say(e.message);}}));
+        actions.append(button("Rejeter","bad",async()=>{try{await api("/api/tasks/"+task.id+"/decision",{method:"POST",body:JSON.stringify({decision:"rejected"})});say("Brouillon rejeté.");await load();}catch(e){say(e.message);}}));
+      }
+      if (actions.childNodes.length) wrap.append(actions);
+      $("tasks").append(wrap);
+    }
+  }
+  $("connect").addEventListener("click",async()=>{adminToken=$("token").value.trim();try{await load();say("Connexion réussie.");}catch(e){adminToken="";say(e.message);}});
+  $("disconnect").addEventListener("click",()=>{adminToken="";$("token").value="";$("agents").textContent="Session fermée.";$("tasks").textContent="Session fermée.";say("Jeton effacé de la mémoire de la page.");});
+  $("refresh").addEventListener("click",async()=>{try{await load();say("Données actualisées.");}catch(e){say(e.message);}});
+  $("taskForm").addEventListener("submit",async(e)=>{e.preventDefault();try{await api("/api/tasks",{method:"POST",body:JSON.stringify({title:$("title").value,agentId:$("agent").value,description:$("description").value})});$("taskForm").reset();say("Tâche créée.");await load();}catch(err){say(err.message);}});
+})();
+</script>
+</body>
+</html>
