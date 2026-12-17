@@ -58,7 +58,7 @@ function getAgent(id) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function requestGemini(model, prompt, apiKey) {
+async function requestGemini(model, prompt, apiKey, timeoutMs = 60000) {
   let response;
   try {
     response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
@@ -68,11 +68,11 @@ async function requestGemini(model, prompt, apiKey) {
         "x-goog-api-key": apiKey
       },
       body: JSON.stringify({ model, input: prompt, store: false, generation_config: { max_output_tokens: 2048 } }),
-      signal: AbortSignal.timeout(60000)
+      signal: AbortSignal.timeout(timeoutMs)
     });
   } catch (error) {
     if (error?.name === "TimeoutError" || error?.name === "AbortError") {
-      throw new Error("AI_PROVIDER_TIMEOUT: Gemini n'a pas répondu dans le délai de 60 secondes.");
+      throw new Error(`AI_PROVIDER_TIMEOUT: Gemini n'a pas répondu dans le délai de ${Math.round(timeoutMs / 1000)} secondes.`);
     }
     throw new Error("AI_PROVIDER_NETWORK_ERROR: " + String(error?.message || error).slice(0, 300));
   }
@@ -175,6 +175,33 @@ export default {
     }
 
     if (!authorized(request, env)) return json({ error: "UNAUTHORIZED" }, 401, cors);
+
+    // Minimal, authenticated provider diagnostic. It never returns or logs secrets.
+    if (url.pathname === "/api/diagnostics/gemini" && request.method === "POST") {
+      const startedAt = Date.now();
+      if (!env.GEMINI_API_KEY) {
+        return json({ ok: false, error: "AI_PROVIDER_NOT_CONFIGURED", elapsedMs: 0 }, 503, cors);
+      }
+      const model = env.GEMINI_MODEL || "gemini-3.8-flash";
+      try {
+        const generated = await requestGemini(model, "Réponds uniquement par le mot OK.", env.GEMINI_API_KEY, 20000);
+        return json({
+          ok: true,
+          model: generated.model,
+          elapsedMs: Date.now() - startedAt,
+          result: generated.result
+        }, 200, cors);
+      } catch (error) {
+        return json({
+          ok: false,
+          model,
+          elapsedMs: Date.now() - startedAt,
+          status: error.status || null,
+          error: String(error.message || error).slice(0, 700)
+        }, 502, cors);
+      }
+    }
+
     if (!env.DB) return json({ error: "DATABASE_NOT_CONFIGURED" }, 503, cors);
 
     if (url.pathname === "/api/agents" && request.method === "GET") {
