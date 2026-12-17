@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "defaultDecision": "require_human_approval",
+  "autoAllowed": [
+    "draft_content",
+    "classify_supplied_message",
+    "suggest_reply",
+    "summarize_analytics",
+    "propose_calendar"
+  ],
+  "approvalRequired": [
+    "publish_or_schedule",
+    "reply_to_customer",
+    "delete_or_edit_published_content",
+    "paid_campaign_or_spend",
+    "quote_or_price_commitment",
+    "refund_or_commercial_commitment",
+    "legal_or_financial_guidance",
+    "change_account_permissions",
+    "share_or_process_sensitive_personal_data"
+  ],
+  "neverAllowed": [
+    "store_passwords_or_access_tokens_in_repository",
+    "invent_customer_testimonials",
+    "invent_results_or_service_capabilities",
+    "impersonate_a_real_person_without_disclosure",
+    "bypass_platform_rate_limits_or_access_controls"
+  ],
+  "approvalRecord": {
+    "requiredFields": ["taskId", "action", "contentPreview", "requestedBy", "approvedBy", "approvedAt"],
+    "approvalMustBeExplicit": true
+  }
+}
