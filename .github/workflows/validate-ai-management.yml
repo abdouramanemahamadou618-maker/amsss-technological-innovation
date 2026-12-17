@@ -29,7 +29,8 @@ jobs:
         with:
           node-version: "20"
       - name: Validate agent configuration and routing
-        run: |
-          node ai-management/validate.mjs
-          node --check worker/src/index.js
-          node -e "JSON.parse(require('node:fs').readFileSync('worker/wrangler.jsonc', 'utf8'))"
+        run: node ai-management/validate.mjs
+      - name: Check Worker JavaScript syntax
+        run: node --check worker/src/index.js
+      - name: Validate Wrangler JSON configuration
+        run: node -e "JSON.parse(require('node:fs').readFileSync('worker/wrangler.jsonc', 'utf8'))"
