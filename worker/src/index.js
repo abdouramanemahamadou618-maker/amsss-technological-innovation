@@ -91,14 +91,23 @@ async function runWithGemini(task, agent, env) {
     `Contexte fourni : ${task.description || "Aucun contexte supplémentaire."}`
   ].join("\n\n");
 
-  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": env.GEMINI_API_KEY
-    },
-    body: JSON.stringify({ model, input: prompt, store: false })
-  });
+  let response;
+  try {
+    response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": env.GEMINI_API_KEY
+      },
+      body: JSON.stringify({ model, input: prompt, store: false }),
+      signal: AbortSignal.timeout(55000)
+    });
+  } catch (error) {
+    if (error?.name === "TimeoutError" || error?.name === "AbortError") {
+      throw new Error("AI_PROVIDER_TIMEOUT: Gemini n'a pas répondu dans le délai de 55 secondes. La tâche peut être relancée.");
+    }
+    throw new Error("AI_PROVIDER_NETWORK_ERROR: " + String(error?.message || error).slice(0, 300));
+  }
 
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -185,6 +194,21 @@ export default {
     }
 
     if (url.pathname === "/api/tasks" && request.method === "GET") {
+      // Recover abandoned executions after 3 minutes. The run endpoint has a 55-second
+      // provider timeout, so this grace period avoids racing a normal Gemini response.
+      const staleBefore = new Date(Date.now() - 3 * 60 * 1000).toISOString();
+      const staleRows = await env.DB.prepare(
+        "SELECT id FROM tasks WHERE status = 'running' AND updated_at < ?"
+      ).bind(staleBefore).all();
+      for (const stale of (staleRows.results || [])) {
+        const now = new Date().toISOString();
+        const recovered = await env.DB.prepare(
+          "UPDATE tasks SET status = 'failed', error_text = ?, updated_at = ? WHERE id = ? AND status = 'running' AND updated_at < ?"
+        ).bind("EXECUTION_STALE: exécution interrompue ou bloquée. Vous pouvez relancer cette tâche.", now, stale.id, staleBefore).run();
+        if (recovered.meta?.changes) {
+          await recordEvent(env.DB, stale.id, "execution_recovered", { reason: "stale_running_task" });
+        }
+      }
       const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 30), 1), 100);
       const rows = await env.DB.prepare(
         "SELECT id, title, description, agent_id, status, result_text, error_text, created_at, updated_at FROM tasks ORDER BY created_at DESC LIMIT ?"
@@ -218,22 +242,38 @@ export default {
         return json({ error: "TASK_NOT_RUNNABLE", status: task.status }, 409, cors);
       }
       const agent = getAgent(task.agent_id);
-      await env.DB.prepare("UPDATE tasks SET status = 'running', error_text = NULL, updated_at = ? WHERE id = ?")
-        .bind(new Date().toISOString(), id).run();
+      const startedAt = new Date().toISOString();
+      const claimed = await env.DB.prepare(
+        "UPDATE tasks SET status = 'running', error_text = NULL, updated_at = ? WHERE id = ? AND status IN ('queued', 'failed')"
+      ).bind(startedAt, id).run();
+      if (!claimed.meta?.changes) {
+        const current = await env.DB.prepare("SELECT status FROM tasks WHERE id = ?").bind(id).first();
+        return json({ error: "TASK_NOT_RUNNABLE", status: current?.status || "unknown" }, 409, cors);
+      }
+      await recordEvent(env.DB, id, "execution_started", { startedAt });
       try {
         const generated = await runWithGemini(task, agent, env);
         const now = new Date().toISOString();
-        await env.DB.prepare(
-          "UPDATE tasks SET status = 'review', result_text = ?, error_text = NULL, updated_at = ? WHERE id = ?"
-        ).bind(generated.result, now, id).run();
+        const completed = await env.DB.prepare(
+          "UPDATE tasks SET status = 'review', result_text = ?, error_text = NULL, updated_at = ? WHERE id = ? AND status = 'running' AND updated_at = ?"
+        ).bind(generated.result, now, id, startedAt).run();
+        if (!completed.meta?.changes) {
+          return json({ id, status: "superseded", message: "Cette exécution a été clôturée par le mécanisme de récupération." }, 409, cors);
+        }
         await recordEvent(env.DB, id, "draft_generated", { model: generated.model, usage: generated.usage });
         return json({ id, status: "review", result: generated.result, model: generated.model }, 200, cors);
       } catch (error) {
         const message = String(error.message || error).slice(0, 1000);
-        await env.DB.prepare("UPDATE tasks SET status = 'failed', error_text = ?, updated_at = ? WHERE id = ?")
-          .bind(message, new Date().toISOString(), id).run();
-        await recordEvent(env.DB, id, "generation_failed", { message });
-        return json({ id, status: "failed", error: message }, 502, cors);
+        const failedAt = new Date().toISOString();
+        const failed = await env.DB.prepare(
+          "UPDATE tasks SET status = 'failed', error_text = ?, updated_at = ? WHERE id = ? AND status = 'running' AND updated_at = ?"
+        ).bind(message, failedAt, id, startedAt).run();
+        if (failed.meta?.changes) {
+          await recordEvent(env.DB, id, "generation_failed", { message });
+          return json({ id, status: "failed", error: message }, 502, cors);
+        }
+        const current = await env.DB.prepare("SELECT status FROM tasks WHERE id = ?").bind(id).first();
+        return json({ id, status: current?.status || "unknown", message: "L'exécution a été clôturée entre-temps." }, 409, cors);
       }
     }
 
