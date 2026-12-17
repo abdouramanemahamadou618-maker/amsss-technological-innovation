@@ -35,6 +35,19 @@
     <h2>Équipe d'agents</h2><div id="agents" class="grid"><p class="muted">Connectez-vous pour charger les agents.</p></div>
   </section>
   <section class="card">
+    <div class="top"><h2>Mémoire commune AMSSS</h2><button id="refreshMemory" class="secondary" type="button">Actualiser</button></div>
+    <p class="notice">Enregistre ici les décisions, faits de marque, préférences et méthodes que les six agents pourront réutiliser. Rien n'est mémorisé automatiquement. N'ajoute aucune donnée client confidentielle.</p>
+    <form id="memoryForm">
+      <div class="grid">
+        <div class="field"><label for="memoryTitle">Titre de l'information</label><input id="memoryTitle" required minlength="2" maxlength="120" placeholder="Ex. Positionnement de la marque"></div>
+        <div class="field"><label for="memoryCategory">Catégorie</label><select id="memoryCategory"><option>Décision</option><option>Identité de marque</option><option>Stratégie</option><option>Préférence</option><option>Méthode de travail</option><option>Information vérifiée</option></select></div>
+      </div>
+      <div class="field"><label for="memoryContent">Information à retenir</label><textarea id="memoryContent" required minlength="3" maxlength="3000" placeholder="Décris précisément l'information que les agents doivent réutiliser…"></textarea></div>
+      <button type="submit">Enregistrer dans la mémoire</button>
+    </form>
+    <div id="memoryEntries"><p class="muted">Connectez-vous pour consulter la mémoire.</p></div>
+  </section>
+  <section class="card">
     <h2>Nouvelle tâche</h2>
     <form id="taskForm">
       <div class="field"><label for="title">Objectif de la tâche</label><input id="title" required minlength="3" maxlength="180" placeholder="Ex. Préparer une campagne Facebook pour nos services"></div>
@@ -69,7 +82,25 @@
     if (className) b.className = className; b.addEventListener("click", handler); return b;
   }
   async function load() {
-    const [agentsData, tasksData] = await Promise.all([api("/api/agents"), api("/api/tasks")]);
+    const [agentsData, tasksData, memoryData] = await Promise.all([api("/api/agents"), api("/api/tasks"), api("/api/memory")]);
+    $("memoryEntries").replaceChildren();
+    if (!memoryData.entries.length) {
+      const empty=document.createElement("p");empty.className="muted";empty.textContent="La mémoire commune est encore vide."; $("memoryEntries").append(empty);
+    }
+    for (const entry of memoryData.entries) {
+      const item=document.createElement("article");item.className="task";
+      const head=document.createElement("div");head.className="row";
+      const title=document.createElement("strong");title.textContent=entry.title;
+      const category=document.createElement("span");category.className="status";category.textContent=entry.category;
+      head.append(title,category);item.append(head);
+      const content=document.createElement("p");content.className="muted";content.textContent=entry.content;item.append(content);
+      item.append(button("Supprimer","bad",async()=>{
+        if(!window.confirm("Supprimer définitivement cet élément de la mémoire commune ?")) return;
+        try { await api("/api/memory/"+entry.id,{method:"DELETE"});say("Élément supprimé de la mémoire.");await load(); }
+        catch(e){say(e.message);}
+      }));
+      $("memoryEntries").append(item);
+    }
     $("agents").replaceChildren();
     $("agent").replaceChildren();
     for (const agent of agentsData.agents) {
@@ -123,6 +154,14 @@
       $("tasks").append(wrap);
     }
   }
+  $("memoryForm").addEventListener("submit",async(e)=>{
+    e.preventDefault();
+    try {
+      await api("/api/memory",{method:"POST",body:JSON.stringify({title:$("memoryTitle").value,category:$("memoryCategory").value,content:$("memoryContent").value})});
+      $("memoryForm").reset();say("Information enregistrée dans la mémoire commune.");await load();
+    } catch(err){say(err.message);}
+  });
+  $("refreshMemory").addEventListener("click",async()=>{try{await load();say("Mémoire actualisée.");}catch(e){say(e.message);}});
   $("connect").addEventListener("click",async()=>{adminToken=$("token").value.trim();try{await load();say("Connexion réussie.");}catch(e){adminToken="";say(e.message);}});
   $("disconnect").addEventListener("click",()=>{adminToken="";$("token").value="";$("agents").textContent="Session fermée.";$("tasks").textContent="Session fermée.";say("Jeton effacé de la mémoire de la page.");});
   $("refresh").addEventListener("click",async()=>{try{await load();say("Données actualisées.");}catch(e){say(e.message);}});
