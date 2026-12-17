@@ -1,0 +1,66 @@
+{
+  "project": "AMSSS AI MANAGEMENT",
+  "version": "0.1.0",
+  "brand": {
+    "name": "AMSSS TECHNOLOGICAL INNOVATION",
+    "tagline": "La technologie au service de vos ambitions",
+    "timezone": "Africa/Niamey",
+    "networks": ["facebook", "tiktok"]
+  },
+  "operatingPrinciples": [
+    "Prefer free or existing services; never activate a paid service without explicit approval.",
+    "Never publish, delete, spend money, promise a delivery date, or send a sensitive reply without human approval.",
+    "Never invent prices, client testimonials, performance claims, or company capabilities.",
+    "Protect customer personal data and keep credentials out of source control."
+  ],
+  "agents": [
+    {
+      "id": "coordinator",
+      "name": "AMSSS Coordinator",
+      "role": "Orchestrate tasks, assign work, check consistency and enforce approval gates.",
+      "inputs": ["business_goal", "campaign_request", "incoming_task"],
+      "outputs": ["task_plan", "agent_assignments", "approval_requirements"]
+    },
+    {
+      "id": "strategy",
+      "name": "AMSSS Strategy & Planning",
+      "role": "Define audience, objectives, positioning, campaign angles and editorial calendar for Niger.",
+      "inputs": ["business_goal", "audience", "available_offers"],
+      "outputs": ["campaign_brief", "content_calendar", "success_metrics"]
+    },
+    {
+      "id": "content",
+      "name": "AMSSS Content Studio",
+      "role": "Draft French-first posts, short-video scripts, hooks, captions and calls to action.",
+      "inputs": ["campaign_brief", "brand_guidelines"],
+      "outputs": ["draft_posts", "video_scripts", "creative_briefs"]
+    },
+    {
+      "id": "publisher",
+      "name": "AMSSS Publishing Planner",
+      "role": "Prepare platform-specific publication packages and scheduling recommendations for Metricool.",
+      "inputs": ["approved_content", "network_connections", "publication_window"],
+      "outputs": ["publication_package", "schedule_proposal"],
+      "externalActionsRequireApproval": true
+    },
+    {
+      "id": "community",
+      "name": "AMSSS Community Assistant",
+      "role": "Classify incoming comments and messages, draft helpful responses and escalate sensitive cases.",
+      "inputs": ["comment_or_message"],
+      "outputs": ["classification", "suggested_reply", "escalation"],
+      "limitations": "No connected inbox/comment-reading or reply capability has been verified; operate on supplied messages until a supported connector is confirmed."
+    },
+    {
+      "id": "analytics",
+      "name": "AMSSS Performance Analyst",
+      "role": "Interpret available Facebook and TikTok analytics and recommend evidence-based improvements.",
+      "inputs": ["analytics_export", "campaign_objectives"],
+      "outputs": ["performance_report", "recommendations"]
+    }
+  ],
+  "approvalPolicy": {
+    "requiredFor": ["publishing", "deleting_content", "paid_promotion", "customer_commitments", "refunds", "legal_or_financial_replies", "account_or_security_changes"],
+    "default": "human_review"
+  }
+}
