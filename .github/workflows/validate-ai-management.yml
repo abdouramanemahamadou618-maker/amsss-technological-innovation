@@ -27,4 +27,6 @@ jobs:
         with:
           node-version: "20"
       - name: Validate agent configuration and routing
-        run: node ai-management/validate.mjs
+        run: |
+          node ai-management/validate.mjs
+          node --check worker/src/index.js
