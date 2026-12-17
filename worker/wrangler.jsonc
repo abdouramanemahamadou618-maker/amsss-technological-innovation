@@ -15,8 +15,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "amsss-ai-management",
-      "database_id": "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID",
+      "database_name": "amsss-ai-agents-db",
+      "database_id": "58af8eb9-b703-470b-9e6c-9fbd8220d379",
       "migrations_dir": "migrations"
     }
   ]
