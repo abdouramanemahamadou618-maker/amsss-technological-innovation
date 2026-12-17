@@ -1,6 +1,6 @@
 # Runtime AMSSS AI MANAGEMENT — Cloudflare Workers + D1
 
-Cette version prépare un backend léger, avec stockage des tâches et validation humaine. **Elle n'est pas encore déployée** : aucun accès Cloudflare n'a été utilisé et aucun secret n'est enregistré dans le dépôt.
+Cette version prépare un backend léger, une interface de pilotage, le stockage des tâches et la validation humaine. **Elle n'est pas encore déployée** : aucun accès Cloudflare n'a été utilisé et aucun secret n'est enregistré dans le dépôt.
 
 ## Fonctionnalités implémentées
 - Authentification par jeton Bearer `ADMIN_TOKEN`.
@@ -38,6 +38,6 @@ Toute route `/api/*` exige `Authorization: Bearer <ADMIN_TOKEN>`.
 ## Limites
 - Pas de connexion aux commentaires ou messages privés Facebook/TikTok.
 - Pas de publication ni de programmation automatique.
-- Pas d'interface d'administration encore déployée.
+- Une interface de pilotage est disponible dans `worker/public/index.html` et sera servie à `/dashboard` après déploiement. Elle n'est pas encore en ligne.
 - La clé Gemini et le jeton admin doivent être configurés comme secrets Cloudflare avant toute exécution.
 - Les quotas gratuits et l'éligibilité de Google AI Studio doivent être vérifiés sur le compte avant usage réel.
