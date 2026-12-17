@@ -16,7 +16,8 @@ const BRAND_CONTEXT = [
   "Ne jamais demander ni exposer de mots de passe ou de jetons.",
   "Tu produis uniquement des analyses et brouillons. Tu ne publies, ne programmes, ne supprimes et n'envoies aucun message.",
   "Signale toute information manquante et toute validation humaine nécessaire."
-].join("\n");
+].join("
+");
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -69,7 +70,9 @@ async function runWithGemini(task, agent, env) {
     "Si la tâche demande une action externe, fournis seulement un brouillon et indique explicitement qu'une validation est obligatoire.",
     `Tâche : ${task.title}`,
     `Contexte fourni : ${task.description || "Aucun contexte supplémentaire."}`
-  ].join("\n\n");
+  ].join("
+
+");
 
   const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
     method: "POST",
@@ -93,7 +96,8 @@ async function runWithGemini(task, agent, env) {
     }
     if (step.type === "model_output" && step.text) output.push(step.text);
   }
-  const result = output.join("\n").trim() || payload.output_text || "";
+  const result = output.join("
+").trim() || payload.output_text || "";
   if (!result) throw new Error("AI_PROVIDER_EMPTY_RESPONSE");
   return { result, model, usage: payload.usage || null };
 }
@@ -110,7 +114,11 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
 
     const url = new URL(request.url);
-    if ((url.pathname === "/" || url.pathname === "/dashboard") && request.method === "GET" && env.ASSETS) {\n      return env.ASSETS.fetch(new Request(new URL("/index.html", request.url), request));\n    }\n\n    if (url.pathname === "/health" && request.method === "GET") {
+    if ((url.pathname === "/" || url.pathname === "/dashboard") && request.method === "GET" && env.ASSETS) {
+      return env.ASSETS.fetch(new Request(new URL("/index.html", request.url), request));
+    }
+
+    if (url.pathname === "/health" && request.method === "GET") {
       return json({ ok: true, service: "AMSSS AI MANAGEMENT", mode: "approval-first" }, 200, cors);
     }
 
