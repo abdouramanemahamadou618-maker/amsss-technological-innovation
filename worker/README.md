@@ -6,7 +6,7 @@ Backend de pilotage des six agents AMSSS, interface privée, stockage D1 et vali
 - Authentification par jeton Bearer `ADMIN_TOKEN`.
 - Tableau de bord privé servi par le Worker.
 - Six agents spécialisés et création/exécution de tâches.
-- Génération de brouillons via Gemini ; résultat placé en statut `review`.
+- Génération de brouillons via l'API Gemini GenerateContent (clé API Gemini) ; résultat placé en statut `review`.
 - Décisions humaines `approved` ou `rejected), journalisées sans publication ni envoi.
 - **Mémoire commune contrôlée** : l'administrateur ajoute explicitement les décisions, faits et méthodes à retenir ; les agents reçoivent les 20 entrées les plus récentes (maximum 6 000 caractères injectés dans le contexte).
 - Consultation et suppression des éléments de mémoire depuis le tableau de bord.
@@ -14,7 +14,7 @@ Backend de pilotage des six agents AMSSS, interface privée, stockage D1 et vali
 ## Routes API
 Toutes les routes API exigent `Authorization: Bearer <ADMIN_TOKEN>`.
 - `GET /health` — état technique minimal.
-- `POST /api/diagnostics/gemini` — test minimal authentifié (« Réponds uniquement OK »), délai de 20 secondes, sans exposer le secret API.
+- `POST /api/diagnostics/gemini` — test minimal authentifié (« Réponds uniquement OK ») via GenerateContent, délai de 20 secondes, sans exposer le secret API.
 - `GET /api/agents` — agents.
 - `GET /api/tasks` — file de tâches.
 - `POST /api/tasks` — créer une tâche : `{ "title": "...", "description": "...", "agentId": "content" }`.
