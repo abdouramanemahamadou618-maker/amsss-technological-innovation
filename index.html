@@ -161,6 +161,38 @@ body.room-open{overflow:hidden}
 .room-disclaimer{color:#9db8ce;font-size:11px;line-height:1.6;margin:12px 0}
 @media(max-width:680px){.room-journey-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.room-stage{grid-template-columns:1fr}.room-preview{min-height:220px}.room-stage-copy,.room-preview{padding:16px}}
 
+
+/* Hands-on mini website preview */
+.live-demo{margin:24px 0;border:1px solid rgba(104,184,231,.22);border-radius:20px;padding:clamp(14px,2.5vw,22px);background:linear-gradient(145deg,rgba(12,37,64,.9),rgba(5,19,36,.95))}
+.live-demo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.live-demo-head h3{margin:5px 0;font-size:20px}
+.live-demo-head p{margin:0;color:#a9bfd2;font-size:12px;line-height:1.5}
+.live-demo-tools{display:flex;gap:7px;flex-wrap:wrap}
+.live-demo-tools button,.live-demo-tabs button{border:1px solid rgba(104,184,231,.25);border-radius:10px;padding:9px 12px;background:#102b48;color:#c9dbea;font-size:11px;font-weight:800;cursor:pointer}
+.live-demo-tools button.active,.live-demo-tabs button.active{background:#0c6690;border-color:#38bdf8;color:white}
+.live-demo-frame{margin:auto;max-width:100%;transition:max-width .25s ease}
+.live-demo-frame.phone{max-width:340px}
+.live-demo-screen{overflow:hidden;border:1px solid #7994ad;border-radius:15px;background:#f3f7fb;color:#16314b;box-shadow:0 18px 45px #0006}
+.live-demo-browser{height:27px;background:#dce6f0;display:flex;align-items:center;gap:6px;padding:0 10px;color:#60758a;font-size:9px}
+.live-demo-browser i{width:7px;height:7px;border-radius:50%;background:#91a5b8}
+.live-demo-site-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;background:white;border-bottom:1px solid #e2eaf1}
+.live-demo-brand{font-size:12px;font-weight:950;color:#12395c;letter-spacing:.4px}
+.live-demo-tabs{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.live-demo-tabs button{padding:7px 9px;background:#f0f5f9;color:#24435f;border-color:#dbe5ed}
+.live-demo-tabs button.active{background:#0c527f;color:white;border-color:#0c527f}
+.live-demo-content{min-height:240px;padding:16px;background:#f3f7fb}
+.live-demo-hero{padding:clamp(18px,4vw,32px);border-radius:12px;background:linear-gradient(125deg,#0c3157,#1679a8);color:white}
+.live-demo-hero small{font-size:9px;letter-spacing:1.3px;font-weight:850}
+.live-demo-hero h4{font-size:clamp(21px,4vw,34px);line-height:1.12;margin:10px 0}
+.live-demo-hero p{font-size:12px;line-height:1.65;max-width:520px;color:#e1f2ff}
+.live-demo-action{display:inline-block;border:0;border-radius:7px;padding:10px 13px;background:white;color:#12395c;font-size:11px;font-weight:900;cursor:pointer}
+.live-demo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.live-demo-card{padding:13px;border:1px solid #dce6ef;border-radius:9px;background:white}
+.live-demo-card b{display:block;font-size:11px;color:#173b5b;margin-bottom:5px}
+.live-demo-card span{display:block;font-size:9px;line-height:1.5;color:#62778b}
+.live-demo-feedback{min-height:18px;margin:9px 2px 0;color:#b8dff4;font-size:11px}
+@media(max-width:520px){.live-demo-site-nav{align-items:flex-start;flex-direction:column}.live-demo-tabs{justify-content:flex-start}.live-demo-cards{grid-template-columns:1fr}.live-demo-content{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -241,7 +273,26 @@ function detail(i){
   {tag:"04 · RÉALISER",title:"On teste, on ajuste et on livre",text:"La solution est construite puis vérifiée sur les usages prévus. Après validation, elle est publiée ou remise avec les explications nécessaires à sa prise en main.",list:["Développement et intégration","Tests sur téléphone et ordinateur","Corrections, publication et accompagnement"]}
  ];
  let active=0;
- scene.innerHTML='<div class="room-kicker">'+s.cat+' · EXPÉRIENCE AMSSS</div><h2 class="room-title">'+s.title+'</h2><p class="room-description">'+s.detail+'</p><div class="room-journey"><div class="room-journey-nav" id="roomJourneyNav"></div><div class="room-stage"><section class="room-stage-copy" id="roomStageCopy"></section><section class="room-preview" id="roomPreview"></section></div><div class="room-journey-controls"><button class="secondary" id="roomPrev">← Étape précédente</button><button class="primary" id="roomNext">Étape suivante →</button></div><p class="room-disclaimer">Aperçu pédagogique et illustratif. Le résultat réel est personnalisé selon votre activité, vos contenus et les fonctionnalités validées dans le devis.</p></div><div class="room-details"><div class="room-detail"><b>Ce que comprend le service</b><span>'+points.map((p,n)=>("0"+(n+1)+" · "+p)).join("<br>")+'</span></div><div class="room-detail"><b>Notre engagement</b><span>Un périmètre clair, des étapes expliquées, une validation avant livraison et un accompagnement adapté au projet.</span></div></div><div class="room-actions"><button class="primary" id="roomAdd">Ajouter au devis ↗</button><a class="secondary" href="https://wa.me/22788576676?text='+encodeURIComponent("Bonjour AMSSS, je souhaite en savoir plus sur : "+s.title)+'" target="_blank" rel="noopener">Discuter de cette solution</a></div>';
+ scene.innerHTML='<div class="room-kicker">'+s.cat+' · EXPÉRIENCE AMSSS</div><h2 class="room-title">'+s.title+'</h2><p class="room-description">'+s.detail+'</p><div class="room-journey"><div class="room-journey-nav" id="roomJourneyNav"></div><div class="room-stage"><section class="room-stage-copy" id="roomStageCopy"></section><section class="room-preview" id="roomPreview"></section></div><div class="room-journey-controls"><button class="secondary" id="roomPrev">← Étape précédente</button><button class="primary" id="roomNext">Étape suivante →</button></div><p class="room-disclaimer">Aperçu pédagogique et illustratif. Le résultat réel est personnalisé selon votre activité, vos contenus et les fonctionnalités validées dans le devis.</p></div><section class="live-demo" id="liveDemo" style="display:none"><div class="live-demo-head"><div><span class="preview-label">À VOUS DE TESTER</span><h3>Explorez un mini site vitrine</h3><p>Changez de rubrique, testez les boutons et réduisez l'écran comme sur un téléphone.</p></div><div class="live-demo-tools"><button type="button" class="active" data-demo-device="desktop">Ordinateur</button><button type="button" data-demo-device="phone">Téléphone</button></div></div><div class="live-demo-frame" id="liveDemoFrame"><div class="live-demo-screen"><div class="live-demo-browser"><i></i><i></i><i></i><span>aperçu.local</span></div><div class="live-demo-site-nav"><div class="live-demo-brand">MAISON EXEMPLE</div><nav class="live-demo-tabs" aria-label="Navigation de démonstration"><button type="button" class="active" data-demo-page="home">Accueil</button><button type="button" data-demo-page="services">Services</button><button type="button" data-demo-page="contact">Contact</button></nav></div><div class="live-demo-content" id="liveDemoContent"></div></div></div><p class="live-demo-feedback" id="liveDemoFeedback" aria-live="polite">Démo interactive : aucun renseignement n'est envoyé ni enregistré.</p></section><div class="room-details"><div class="room-detail"><b>Ce que comprend le service</b><span>'+points.map((p,n)=>("0"+(n+1)+" · "+p)).join("<br>")+'</span></div><div class="room-detail"><b>Notre engagement</b><span>Un périmètre clair, des étapes expliquées, une validation avant livraison et un accompagnement adapté au projet.</span></div></div><div class="room-actions"><button class="primary" id="roomAdd">Ajouter au devis ↗</button><a class="secondary" href="https://wa.me/22788576676?text='+encodeURIComponent("Bonjour AMSSS, je souhaite en savoir plus sur : "+s.title)+'" target="_blank" rel="noopener">Discuter de cette solution</a></div>';
+ const liveDemo=document.getElementById("liveDemo");
+ if(i===0){
+  liveDemo.style.display="block";
+  const frame=document.getElementById("liveDemoFrame"),content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");
+  let demoPage="home";
+  const pages={
+   home:'<div class="live-demo-hero"><small>BIENVENUE CHEZ MAISON EXEMPLE</small><h4>Votre activité mérite une belle vitrine.</h4><p>Présentez votre entreprise, vos services et vos coordonnées dans un espace clair, accessible sur tous les écrans.</p><button type="button" class="live-demo-action" data-demo-go="services">Découvrir nos services</button></div><div class="live-demo-cards"><div class="live-demo-card"><b>Présentation</b><span>Racontez votre activité et vos valeurs.</span></div><div class="live-demo-card"><b>Services</b><span>Expliquez ce que vous proposez.</span></div><div class="live-demo-card"><b>Contact</b><span>Facilitez la prise de contact.</span></div></div>',
+   services:'<div class="live-demo-hero"><small>NOS PRESTATIONS</small><h4>Des solutions pensées pour vous.</h4><p>Cette page peut présenter vos offres, leurs avantages et les informations utiles à vos clients.</p></div><div class="live-demo-cards"><div class="live-demo-card"><b>Service essentiel</b><span>Description claire de votre première offre.</span></div><div class="live-demo-card"><b>Service premium</b><span>Une présentation de votre offre avancée.</span></div><div class="live-demo-card"><b>Accompagnement</b><span>Expliquez comment vous accompagnez vos clients.</span></div></div><p style="font-size:11px;color:#526b82;margin:12px 2px 0">Les offres, textes et visuels seront adaptés à votre entreprise.</p>',
+   contact:'<div class="live-demo-hero"><small>RESTONS EN CONTACT</small><h4>Parlons de votre projet.</h4><p>Sur le vrai site, cette rubrique peut afficher vos coordonnées, horaires, adresse et un moyen direct de vous joindre.</p><a class="live-demo-action" href="https://wa.me/22788576676?text='+encodeURIComponent("Bonjour, je découvre la démonstration AMSSS et souhaite en savoir plus.")+'" target="_blank" rel="noopener">Tester le contact WhatsApp ↗</a></div><div class="live-demo-cards"><div class="live-demo-card"><b>Téléphone</b><span>Votre numéro professionnel</span></div><div class="live-demo-card"><b>Adresse</b><span>Votre localisation</span></div><div class="live-demo-card"><b>Horaires</b><span>Vos heures d'ouverture</span></div></div>'
+  };
+  function renderDemo(){
+   content.innerHTML=pages[demoPage];
+   document.querySelectorAll("[data-demo-page]").forEach(b=>b.classList.toggle("active",b.dataset.demoPage===demoPage));
+   content.querySelectorAll("[data-demo-go]").forEach(b=>b.onclick=()=>{demoPage=b.dataset.demoGo;renderDemo();feedback.textContent="Vous avez ouvert la rubrique Services."});
+  }
+  document.querySelectorAll("[data-demo-page]").forEach(b=>b.onclick=()=>{demoPage=b.dataset.demoPage;renderDemo();feedback.textContent="Rubrique affichée : "+b.textContent+"."});
+  document.querySelectorAll("[data-demo-device]").forEach(b=>b.onclick=()=>{frame.classList.toggle("phone",b.dataset.demoDevice==="phone");document.querySelectorAll("[data-demo-device]").forEach(x=>x.classList.toggle("active",x===b));feedback.textContent=b.dataset.demoDevice==="phone"?"Aperçu en largeur téléphone.":"Aperçu en largeur ordinateur."});
+  renderDemo();
+ }
  const nav=document.getElementById("roomJourneyNav"),copy=document.getElementById("roomStageCopy"),preview=document.getElementById("roomPreview");
  function renderPhase(){
   nav.innerHTML=phases.map((p,n)=>'<button class="'+(n===active?"active":"")+'" data-phase="'+n+'"><span>ÉTAPE 0'+(n+1)+'</span>'+p.tag.split(" · ")[1]+'</button>').join("");
