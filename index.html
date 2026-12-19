@@ -53,13 +53,155 @@ header{background:rgba(5,16,30,.86);border-bottom-color:rgba(130,181,219,.12)}.h
 @media(max-width:850px){.hero{padding:55px 0 45px;grid-template-columns:1fr;gap:34px}.hero-visual{min-height:360px}.hero-photo{height:390px}.audience-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.hero{padding:40px 0 32px;gap:28px}.hero h1{font-size:43px;letter-spacing:-2.3px}.hero p{font-size:14px}.hero-visual{min-height:310px}.hero-photo{height:310px}.visual-chip{right:-6px;top:12px}.visual-label{left:12px;bottom:12px}.hero-proof{gap:12px}.section{padding:43px 0}.audience-grid{grid-template-columns:1fr}.audience-card{min-height:245px}.float-wa{right:12px;bottom:108px;padding:12px 14px}.marquee{padding:14px 0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.lab-card{background:linear-gradient(145deg,#112b46,#0a1a30);border:1px solid var(--line);border-radius:18px;padding:16px}.lab-card h3{margin:15px 0 7px}.lab-card p{font-size:13px;line-height:1.65;color:var(--muted)}.lab-browser{height:210px;border-radius:12px;overflow:hidden;background:#f4f7fb;color:#12263d;margin-bottom:15px;border:1px solid #b7c9d8}.lab-top{height:25px;background:#dce5ed;display:flex;align-items:center;gap:5px;padding:0 9px;color:#516b80;font-size:8px}.lab-top i{width:6px;height:6px;border-radius:50%;background:#8ca6b8}.lab-top span{margin-left:5px}.lab-shop{padding:12px}.lab-shop-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#153451}.lab-shop-head small{font-size:7px;color:#58738a}.lab-product{display:flex;align-items:center;gap:10px;padding:10px;margin-top:9px;background:#fff;border-radius:8px}.lab-product-visual{width:52px;height:47px;display:grid;place-items:center;border-radius:7px;background:linear-gradient(135deg,#d6effa,#7ac4e7);font-size:23px;color:#075985}.lab-product-visual.alt{background:linear-gradient(135deg,#f8e8d0,#d5b17e)}.lab-product b,.lab-product small,.lab-product strong{display:block}.lab-product b{font-size:9px}.lab-product small{font-size:7px;color:#647b8d;margin:4px 0}.lab-product strong{font-size:7px;color:#087eb5}.qr-poster{height:185px;background:linear-gradient(135deg,#09203a,#14517a);color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}.fake-qr{width:83px;height:83px;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0/12px 12px;border:7px solid white}.qr-poster b{font-size:10px;letter-spacing:1px}.qr-poster small{font-size:8px;color:#c6e7fa}.qr-brand{font-size:8px;color:#70d5ff;letter-spacing:2px}.dash-body{padding:13px;color:#18334d}.dash-body>b,.dash-body>small{display:block}.dash-body>b{font-size:11px}.dash-body>small{font-size:8px;color:#698197;margin-top:4px}.dash-stats{display:flex;gap:9px;margin-top:12px}.dash-stats div{flex:1;background:#fff;border:1px solid #dce6ed;border-radius:7px;padding:8px}.dash-stats small,.dash-stats b{display:block}.dash-stats small{font-size:7px;color:#698197}.dash-stats b{font-size:17px;margin-top:4px}.dash-bars{height:47px;display:flex;align-items:end;gap:7px;padding:5px 15px;margin-top:8px;background:#fff;border-radius:7px}.dash-bars i{flex:1;background:#28a8dc;border-radius:3px 3px 0 0;height:35%}.dash-bars i:nth-child(2){height:65%}.dash-bars i:nth-child(3){height:48%}.dash-bars i:nth-child(4){height:80%}.dash-bars i:nth-child(5){height:55%}.dash-bars i:nth-child(6){height:92%}.dash-bars i:nth-child(7){height:72%}.audience-art{height:100%;min-height:270px;position:absolute;inset:0;display:grid;place-items:center;font-size:76px;color:#7bd8ff;background:radial-gradient(circle at 65% 30%,#1b6992,#0a1c32 65%)}.art-cabinet{background:radial-gradient(circle at 30% 25%,#32647c,#101f38 70%);color:#a8d7ee}.art-org{background:radial-gradient(circle at 70% 30%,#3a6c6b,#102c3b 70%);color:#8de0c8}#services,#portfolio{scroll-margin-top:100px}.pricevalue{display:block!important}.pack .price:before{content:"Dès ";font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:3px}@media(max-width:850px){.lab-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.lab-grid{grid-template-columns:1fr}.audience-art{min-height:245px}}</style>
+.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.lab-card{background:linear-gradient(145deg,#112b46,#0a1a30);border:1px solid var(--line);border-radius:18px;padding:16px}.lab-card h3{margin:15px 0 7px}.lab-card p{font-size:13px;line-height:1.65;color:var(--muted)}.lab-browser{height:210px;border-radius:12px;overflow:hidden;background:#f4f7fb;color:#12263d;margin-bottom:15px;border:1px solid #b7c9d8}.lab-top{height:25px;background:#dce5ed;display:flex;align-items:center;gap:5px;padding:0 9px;color:#516b80;font-size:8px}.lab-top i{width:6px;height:6px;border-radius:50%;background:#8ca6b8}.lab-top span{margin-left:5px}.lab-shop{padding:12px}.lab-shop-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#153451}.lab-shop-head small{font-size:7px;color:#58738a}.lab-product{display:flex;align-items:center;gap:10px;padding:10px;margin-top:9px;background:#fff;border-radius:8px}.lab-product-visual{width:52px;height:47px;display:grid;place-items:center;border-radius:7px;background:linear-gradient(135deg,#d6effa,#7ac4e7);font-size:23px;color:#075985}.lab-product-visual.alt{background:linear-gradient(135deg,#f8e8d0,#d5b17e)}.lab-product b,.lab-product small,.lab-product strong{display:block}.lab-product b{font-size:9px}.lab-product small{font-size:7px;color:#647b8d;margin:4px 0}.lab-product strong{font-size:7px;color:#087eb5}.qr-poster{height:185px;background:linear-gradient(135deg,#09203a,#14517a);color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}.fake-qr{width:83px;height:83px;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0/12px 12px;border:7px solid white}.qr-poster b{font-size:10px;letter-spacing:1px}.qr-poster small{font-size:8px;color:#c6e7fa}.qr-brand{font-size:8px;color:#70d5ff;letter-spacing:2px}.dash-body{padding:13px;color:#18334d}.dash-body>b,.dash-body>small{display:block}.dash-body>b{font-size:11px}.dash-body>small{font-size:8px;color:#698197;margin-top:4px}.dash-stats{display:flex;gap:9px;margin-top:12px}.dash-stats div{flex:1;background:#fff;border:1px solid #dce6ed;border-radius:7px;padding:8px}.dash-stats small,.dash-stats b{display:block}.dash-stats small{font-size:7px;color:#698197}.dash-stats b{font-size:17px;margin-top:4px}.dash-bars{height:47px;display:flex;align-items:end;gap:7px;padding:5px 15px;margin-top:8px;background:#fff;border-radius:7px}.dash-bars i{flex:1;background:#28a8dc;border-radius:3px 3px 0 0;height:35%}.dash-bars i:nth-child(2){height:65%}.dash-bars i:nth-child(3){height:48%}.dash-bars i:nth-child(4){height:80%}.dash-bars i:nth-child(5){height:55%}.dash-bars i:nth-child(6){height:92%}.dash-bars i:nth-child(7){height:72%}.audience-art{height:100%;min-height:270px;position:absolute;inset:0;display:grid;place-items:center;font-size:76px;color:#7bd8ff;background:radial-gradient(circle at 65% 30%,#1b6992,#0a1c32 65%)}.art-cabinet{background:radial-gradient(circle at 30% 25%,#32647c,#101f38 70%);color:#a8d7ee}.art-org{background:radial-gradient(circle at 70% 30%,#3a6c6b,#102c3b 70%);color:#8de0c8}#services,#portfolio{scroll-margin-top:100px}.pricevalue{display:block!important}.pack .price:before{content:"Dès ";font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:3px}@media(max-width:850px){.lab-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.lab-grid{grid-template-columns:1fr}.audience-art{min-height:245px}}
+/* AMSSS LIVING INTERFACE V2 */
+#amsss-motion{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.48}
+header,main,footer,.bottomnav,.float-wa,.intro{isolation:isolate}
+.amsss-live-clock{position:fixed;right:18px;top:96px;z-index:19;display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid rgba(103,211,255,.2);border-radius:30px;background:rgba(6,20,37,.76);backdrop-filter:blur(14px);color:#b8d5e8;font-size:10px;font-weight:800;letter-spacing:.5px;box-shadow:0 8px 26px rgba(0,0,0,.16)}
+.amsss-live-clock .live-dot{animation:amsssBeat 2s ease-in-out infinite}
+@keyframes amsssBeat{0%,100%{box-shadow:0 0 0 4px rgba(89,214,174,.12)}50%{box-shadow:0 0 0 8px rgba(89,214,174,.025)}}
+.hero-visual{transform-style:preserve-3d;transition:transform .22s ease-out}
+.hero-visual:before{animation:amsssOrbit 16s linear infinite}
+@keyframes amsssOrbit{to{transform:rotate(363deg)}}
+.service,.pack,.portfolio,.step,.contactitem,.lab-card{position:relative;overflow:hidden;isolation:isolate}
+.service:before,.pack:before,.portfolio:before,.step:before,.contactitem:before,.lab-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(103,211,255,.14),transparent 70%);transition:opacity .25s;z-index:-1}
+.service:hover:before,.pack:hover:before,.portfolio:hover:before,.step:hover:before,.contactitem:hover:before,.lab-card:hover:before{opacity:1}
+@media(max-width:560px){.amsss-live-clock{top:116px;right:12px;padding:7px 10px;font-size:9px}.hero-visual{transform:none!important}}
+@media(prefers-reduced-motion:reduce){#amsss-motion{display:none}.amsss-live-clock .live-dot{animation:none}.hero-visual:before{animation:none}}
+
+
+/* CINEMATIC MOTION — immersive camera-like transitions */
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+.view.active{animation:amsssSceneEnter .9s cubic-bezier(.16,1,.3,1) both;transform-origin:50% 35%}
+@keyframes amsssSceneEnter{0%{opacity:.35;filter:blur(9px);transform:scale(1.035)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
+.reveal{opacity:0!important;filter:blur(9px);transform:perspective(1100px) translate3d(0,58px,0) scale(.91) rotateX(3deg)!important;transform-origin:50% 60%;transition:opacity .95s cubic-bezier(.16,1,.3,1),transform 1.15s cubic-bezier(.16,1,.3,1),filter .95s ease!important;will-change:opacity,transform,filter}
+.reveal.in-view{opacity:1!important;filter:blur(0);transform:perspective(1100px) translate3d(0,0,0) scale(1) rotateX(0)!important}
+.hero-copy.reveal{transform:perspective(1100px) translate3d(-34px,30px,0) scale(.94)!important}
+.hero-copy.reveal.in-view{transform:perspective(1100px) translate3d(0,0,0) scale(1)!important}
+.hero-visual.reveal{transform:perspective(1100px) translate3d(35px,45px,0) scale(.88) rotateY(-5deg)!important}
+.hero-visual.reveal.in-view{transform:perspective(1100px) translate3d(0,0,0) scale(1) rotateY(0)!important}
+.section-head.reveal{transition-delay:.06s!important}
+.service.reveal,.pack.reveal,.portfolio.reveal,.step.reveal,.contactitem.reveal,.lab-card.reveal{transition-delay:var(--cin-delay,0ms)!important}
+.hero h1{animation:amsssTitleIn 1.25s .22s both cubic-bezier(.16,1,.3,1)}
+@keyframes amsssTitleIn{0%{opacity:0;filter:blur(12px);transform:translateY(26px) scale(.94);letter-spacing:-1px}100%{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+.hero-kicker{animation:amsssSoftIn .85s .08s both}
+.hero p{animation:amsssSoftIn 1s .38s both}
+.hero .actions{animation:amsssSoftIn 1s .52s both}
+.hero-proof{animation:amsssSoftIn 1s .66s both}
+@keyframes amsssSoftIn{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.hero-photo{animation:amsssCameraPush 18s ease-in-out infinite alternate!important}
+@keyframes amsssCameraPush{0%{transform:scale(1.015) translate3d(0,0,0)}100%{transform:scale(1.105) translate3d(-1.2%,-.7%,0)}}
+#splash:not(.hide) .splashlogo{animation:amsssLogoReveal 1.25s cubic-bezier(.16,1,.3,1) both}
+#splash:not(.hide) h2,#splash:not(.hide) .splashmessage{animation:amsssSoftIn .9s .32s both}
+@keyframes amsssLogoReveal{0%{opacity:0;transform:scale(.55) rotate(-9deg);filter:blur(12px)}65%{opacity:1;transform:scale(1.07) rotate(2deg);filter:blur(0)}100%{transform:scale(1) rotate(0)}}
+@media(max-width:560px){
+ .reveal{transform:translate3d(0,38px,0) scale(.95)!important;filter:blur(6px)}
+ .hero-copy.reveal,.hero-visual.reveal{transform:translate3d(0,35px,0) scale(.94)!important}
+ .hero-photo{animation-duration:24s!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .view.active,.hero h1,.hero-kicker,.hero p,.hero .actions,.hero-proof,#splash:not(.hide) .splashlogo,#splash:not(.hide) h2,#splash:not(.hide) .splashmessage{animation:none!important}
+ .reveal,.hero-copy.reveal,.hero-visual.reveal,.reveal.in-view{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
+ .hero-photo{animation:none!important}
+}
+
+
+/* IMMERSIVE SERVICE ROOMS — enter the selected experience */
+#amsss-room{position:fixed;inset:0;z-index:120;display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;background:#030b18;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+#amsss-room.open{opacity:1;visibility:visible;pointer-events:auto}
+#amsss-room .room-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(16,111,174,.27),transparent 44%),linear-gradient(135deg,#06152a,#081d35 48%,#030a15);transform:scale(1.18);transition:transform 1.15s cubic-bezier(.16,1,.3,1)}
+#amsss-room.open .room-backdrop{transform:scale(1)}
+#amsss-room .room-door{position:absolute;width:min(70vw,560px);height:min(76vh,680px);border:1px solid rgba(81,196,255,.28);border-radius:48% 48% 12px 12px;box-shadow:0 0 0 18px rgba(62,173,231,.035),0 0 0 42px rgba(62,173,231,.022),inset 0 0 70px rgba(50,164,230,.1),0 0 100px rgba(0,146,220,.13);transform:perspective(900px) translateZ(-260px) scale(.55);opacity:0;transition:transform 1.15s cubic-bezier(.16,1,.3,1),opacity .7s}
+#amsss-room.open .room-door{transform:perspective(900px) translateZ(0) scale(1);opacity:1}
+#amsss-room .room-content{position:relative;z-index:2;width:min(850px,calc(100% - 36px));max-height:calc(100dvh - 42px);overflow:auto;padding:clamp(22px,5vw,54px);margin:22px 0;border:1px solid rgba(111,198,241,.2);border-radius:28px;background:linear-gradient(145deg,rgba(9,29,52,.92),rgba(5,17,33,.91));box-shadow:0 30px 120px #0009, inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(22px);transform:perspective(1200px) translateZ(-220px) scale(.82);opacity:0;transition:transform 1s .12s cubic-bezier(.16,1,.3,1),opacity .7s .12s}
+#amsss-room.open .room-content{transform:perspective(1200px) translateZ(0) scale(1);opacity:1}
+.room-close{position:sticky;top:0;float:right;z-index:3;border:1px solid rgba(112,190,231,.25);border-radius:30px;background:#102d4b;color:#e9f7ff;padding:10px 15px;font-weight:800}
+.room-kicker{color:#61cafa;font-size:11px;font-weight:850;letter-spacing:2px;text-transform:uppercase;opacity:0;transform:translateY(18px);transition:all .6s .45s}
+.room-title{font-size:clamp(30px,6vw,54px);line-height:1.04;letter-spacing:-1.8px;margin:16px 0;opacity:0;filter:blur(10px);transform:translateY(24px) scale(.96);transition:all .8s .58s cubic-bezier(.16,1,.3,1)}
+.room-description{color:#bfd1e2;font-size:clamp(15px,2vw,18px);line-height:1.8;max-width:680px;opacity:0;transform:translateY(20px);transition:all .7s .78s}
+.room-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0}
+.room-detail{padding:17px;border:1px solid rgba(104,184,231,.17);border-radius:16px;background:linear-gradient(145deg,rgba(20,54,83,.7),rgba(8,26,47,.68));opacity:0;transform:translateY(25px) scale(.96);transition:opacity .65s,transform .7s cubic-bezier(.16,1,.3,1)}
+.room-detail b{display:block;color:#eaf7ff;margin-bottom:7px}.room-detail span{color:#a9bfd2;font-size:13px;line-height:1.6}
+#amsss-room.open .room-kicker,#amsss-room.open .room-title,#amsss-room.open .room-description{opacity:1;transform:none;filter:none}
+#amsss-room.open .room-detail{opacity:1;transform:none}
+#amsss-room.open .room-detail:nth-child(1){transition-delay:.95s}
+#amsss-room.open .room-detail:nth-child(2){transition-delay:1.12s}
+#amsss-room.open .room-detail:nth-child(3){transition-delay:1.29s}
+#amsss-room.open .room-detail:nth-child(4){transition-delay:1.46s}
+#amsss-room.open .room-detail:nth-child(5){transition-delay:1.63s}
+#amsss-room.open .room-detail:nth-child(6){transition-delay:1.8s}
+.room-actions{display:flex;gap:12px;flex-wrap:wrap;opacity:0;transform:translateY(18px);transition:all .7s 1.85s}
+#amsss-room.open .room-actions{opacity:1;transform:none}
+body.room-open{overflow:hidden}
+@media(max-width:560px){#amsss-room .room-door{width:82vw;height:70vh}#amsss-room .room-content{padding:22px 18px;border-radius:22px}.room-details{grid-template-columns:1fr;gap:9px}.room-detail{padding:14px}.room-title{font-size:34px}}
+@media(prefers-reduced-motion:reduce){#amsss-room *,#amsss-room *:before{transition:none!important;animation:none!important}.room-kicker,.room-title,.room-description,.room-detail,.room-actions{opacity:1!important;transform:none!important;filter:none!important}}
+
+
+/* Service journey: detailed process and final illustrative preview */
+.room-journey{margin:26px 0 18px}
+.room-journey-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+.room-journey-nav button{border:1px solid rgba(104,184,231,.2);background:rgba(8,26,47,.72);color:#b9cee0;border-radius:13px;padding:12px 9px;text-align:left;font-size:12px;font-weight:800;cursor:pointer}
+.room-journey-nav button span{display:block;color:#61cafa;font-size:10px;margin-bottom:5px;letter-spacing:1px}
+.room-journey-nav button.active{border-color:#38bdf8;background:rgba(14,165,233,.16);color:#fff;box-shadow:0 0 25px #0ea5e91c}
+.room-stage{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:stretch}
+.room-stage-copy,.room-preview{border:1px solid rgba(104,184,231,.2);border-radius:18px;padding:20px;background:linear-gradient(145deg,rgba(20,54,83,.76),rgba(8,26,47,.78))}
+.room-stage-copy h3{font-size:clamp(20px,3vw,27px);margin:8px 0 12px}.room-stage-copy p{color:#bfd1e2;line-height:1.8;font-size:14px}
+.room-stage-copy ul{color:#c4d7e7;line-height:1.9;font-size:13px;padding-left:20px}
+.room-preview{display:flex;flex-direction:column;justify-content:center;min-height:260px;background:radial-gradient(ellipse at 80% 0%,#0ea5e922,transparent 55%),rgba(8,26,47,.82)}
+.preview-label{font-size:10px;letter-spacing:1.7px;color:#61cafa;font-weight:850;margin-bottom:12px}
+.preview-window{background:#f3f7fb;color:#102b48;border-radius:12px;overflow:hidden;box-shadow:0 15px 38px #0005}
+.preview-top{height:24px;background:#dce6f0;display:flex;align-items:center;gap:5px;padding:0 9px}.preview-top i{width:6px;height:6px;border-radius:50%;background:#8da4ba}
+.preview-page{padding:13px}.preview-nav{display:flex;justify-content:space-between;gap:8px;font-size:9px;font-weight:900;color:#18365b}
+.preview-hero{margin-top:12px;padding:17px 13px;border-radius:8px;background:linear-gradient(125deg,#0c3157,#1679a8);color:#fff}
+.preview-hero small{font-size:7px;letter-spacing:1px}.preview-hero strong{display:block;font-size:18px;line-height:1.15;margin:7px 0}.preview-hero p{font-size:8px;line-height:1.5;opacity:.9;margin:0 0 8px}
+.preview-cta{display:inline-block;background:#fff;color:#12385c;border-radius:5px;padding:6px 8px;font-size:8px;font-weight:900}
+.preview-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.preview-cards span{height:34px;border-radius:5px;background:#e1ebf4;border:1px solid #cbd9e7}
+.room-journey-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}
+.room-journey-controls button:disabled{opacity:.35;cursor:not-allowed}
+.room-disclaimer{color:#9db8ce;font-size:11px;line-height:1.6;margin:12px 0}
+@media(max-width:680px){.room-journey-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.room-stage{grid-template-columns:1fr}.room-preview{min-height:220px}.room-stage-copy,.room-preview{padding:16px}}
+
+
+/* Hands-on mini website preview */
+.live-demo{margin:24px 0;border:1px solid rgba(104,184,231,.22);border-radius:20px;padding:clamp(14px,2.5vw,22px);background:linear-gradient(145deg,rgba(12,37,64,.9),rgba(5,19,36,.95))}
+.live-demo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.live-demo-head h3{margin:5px 0;font-size:20px}
+.live-demo-head p{margin:0;color:#a9bfd2;font-size:12px;line-height:1.5}
+.live-demo-tools{display:flex;gap:7px;flex-wrap:wrap}
+.live-demo-tools button,.live-demo-tabs button{border:1px solid rgba(104,184,231,.25);border-radius:10px;padding:9px 12px;background:#102b48;color:#c9dbea;font-size:11px;font-weight:800;cursor:pointer}
+.live-demo-tools button.active,.live-demo-tabs button.active{background:#0c6690;border-color:#38bdf8;color:white}
+.live-demo-frame{margin:auto;max-width:100%;transition:max-width .25s ease}
+.live-demo-frame.phone{max-width:340px}
+.live-demo-screen{overflow:hidden;border:1px solid #7994ad;border-radius:15px;background:#f3f7fb;color:#16314b;box-shadow:0 18px 45px #0006}
+.live-demo-browser{height:27px;background:#dce6f0;display:flex;align-items:center;gap:6px;padding:0 10px;color:#60758a;font-size:9px}
+.live-demo-browser i{width:7px;height:7px;border-radius:50%;background:#91a5b8}
+.live-demo-site-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;background:white;border-bottom:1px solid #e2eaf1}
+.live-demo-brand{font-size:12px;font-weight:950;color:#12395c;letter-spacing:.4px}
+.live-demo-tabs{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.live-demo-tabs button{padding:7px 9px;background:#f0f5f9;color:#24435f;border-color:#dbe5ed}
+.live-demo-tabs button.active{background:#0c527f;color:white;border-color:#0c527f}
+.live-demo-content{min-height:240px;padding:16px;background:#f3f7fb}
+.live-demo-hero{padding:clamp(18px,4vw,32px);border-radius:12px;background:linear-gradient(125deg,#0c3157,#1679a8);color:white}
+.live-demo-hero small{font-size:9px;letter-spacing:1.3px;font-weight:850}
+.live-demo-hero h4{font-size:clamp(21px,4vw,34px);line-height:1.12;margin:10px 0}
+.live-demo-hero p{font-size:12px;line-height:1.65;max-width:520px;color:#e1f2ff}
+.live-demo-action{display:inline-block;border:0;border-radius:7px;padding:10px 13px;background:white;color:#12395c;font-size:11px;font-weight:900;cursor:pointer}
+.live-demo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.live-demo-card{padding:13px;border:1px solid #dce6ef;border-radius:9px;background:white}
+.live-demo-card b{display:block;font-size:11px;color:#173b5b;margin-bottom:5px}
+.live-demo-card span{display:block;font-size:9px;line-height:1.5;color:#62778b}
+.live-demo-feedback{min-height:18px;margin:9px 2px 0;color:#b8dff4;font-size:11px}
+@media(max-width:520px){.live-demo-site-nav{align-items:flex-start;flex-direction:column}.live-demo-tabs{justify-content:flex-start}.live-demo-cards{grid-template-columns:1fr}.live-demo-content{padding:10px}}
+
+</style>
 </head>
 <body>
+<canvas id="amsss-motion" aria-hidden="true"></canvas>
 <div id="splash" role="status" aria-label="Chargement de AMSSS"><div class="splashinner"><div class="splashlogo"><span class="wave"></span><span class="wave two"></span><img id="splashLogo" src="/logo.svg" width="108" height="108" alt="Logo AMSSS" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='/icon-192.png';"></div><h2>AMSSS Technological Innovation</h2><p class="splashmessage" id="splashMessage" aria-live="polite">Bienvenue chez AMSSS. La technologie au service de vos ambitions.</p><div class="bar"><span></span></div></div></div>
 <div class="scroll-progress" id="scrollProgress"></div><div class="app">
 <header><div class="wrap head"><a class="brand" href="#" data-tab="home"><img src="/logo.svg" alt=""><span>AMSSS Technological Innovation<small>LA TECHNOLOGIE AU SERVICE DE VOS AMBITIONS</small></span></a><nav class="desktop-nav" id="desktopNav"><button class="tabbtn active" data-tab="home">Accueil</button><button class="tabbtn" data-tab="services">Services</button><button class="tabbtn" data-tab="portfolio">Portfolio</button><button class="tabbtn" data-tab="training">Academy</button><button class="tabbtn" data-tab="quote">Devis</button></nav><button class="install" id="installBtn">Installer</button></div></header>
 <button class="intro" id="replay">↻ Intro</button>
+<div class="amsss-live-clock" aria-label="Heure locale en direct"><span class="live-dot"></span><span>AMSSS LIVE</span><time id="amsssClock">--:--:--</time></div>
 <main class="wrap">
 <section class="view active" id="home">
 <div class="hero">
@@ -95,6 +237,7 @@ header{background:rgba(5,16,30,.86);border-bottom-color:rgba(130,181,219,.12)}.h
 <nav class="bottomnav" id="bottomNav"><button class="active" data-tab="home"><span>⌂</span>Accueil</button><button data-tab="services"><span>✧</span>Services</button><button data-tab="portfolio"><span>▦</span>Portfolio</button><button data-tab="training"><span>✦</span>Academy</button><button data-tab="quote"><span>☷</span>Devis</button></nav>
 </div>
 <a class="float-wa" href="https://wa.me/22788576676" target="_blank" rel="noopener" aria-label="Contacter AMSSS sur WhatsApp">◉ WhatsApp</a>
+<div id="amsss-room" aria-hidden="true"><div class="room-backdrop"></div><div class="room-door"></div><article class="room-content"><button class="room-close" id="roomClose" aria-label="Fermer et revenir">← Retour</button><div id="roomScene"></div></article></div>
 <div class="modalback" id="modal"><div class="modal"><button class="close" id="closeModal">✕</button><div id="modalContent"></div></div></div>
 <script>
 const services=[
@@ -113,7 +256,113 @@ function go(tab){if(tab==="services"||tab==="portfolio"){document.querySelectorA
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
 function card(s,i){return '<article class="service" style="animation-delay:'+i*55+'ms"><div class="ico">'+s.icon+'</div><h3>'+s.title+'</h3><p>'+s.desc+'</p><button class="textbtn" data-detail="'+services.indexOf(s)+'">En savoir plus →</button>　<button class="textbtn" data-add="'+services.indexOf(s)+'">+ Ajouter au devis</button></article>'}
 function renderServices(){document.getElementById("filters").innerHTML=["Tous","Web & Plateformes","Commerce & Gestion","IA, Marketing & QR"].map(c=>'<button class="chip '+(currentFilter===c?'active':'')+'" data-filter="'+c+'">'+c+'</button>').join("");document.getElementById("serviceGrid").innerHTML=services.filter(s=>currentFilter==="Tous"||s.cat===currentFilter).map((s,i)=>card(s,i)).join("");document.getElementById("packs").innerHTML=packs.map(p=>'<article class="pack"><h3>'+p[0]+'</h3><div class="price pricevalue">'+money(p[1])+'</div><p>'+p[2]+'</p><ul>'+p[3].map(x=>'<li>'+x+'</li>').join("")+'</ul><button class="textbtn" data-pack="'+p[0]+'">Choisir ce pack →</button></article>').join("");document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;renderServices()});document.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>detail(+b.dataset.detail));document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addTool(+b.dataset.add));document.querySelectorAll("[data-pack]").forEach(b=>b.onclick=()=>{quoteData.pack=b.dataset.pack;go("quote");updateSummary()});}
-function detail(i){let s=services[i];document.getElementById("modalContent").innerHTML='<span class="eyebrow">'+s.cat+'</span><h3>'+s.title+'</h3><p>'+s.detail+'</p><button class="primary" id="modalAdd">+ Ajouter au devis</button>';document.getElementById("modal").classList.add("open");document.getElementById("modalAdd").onclick=()=>{addTool(i);document.getElementById("modal").classList.remove("open")}}
+function detail(i){
+ const s=services[i],room=document.getElementById("amsss-room"),scene=document.getElementById("roomScene");
+ const points={
+  "Développement Web & Plateformes":["Site vitrine et pages professionnelles","Portail ou espace client","Formulaires et demandes en ligne","Design adaptatif pour mobile","Structure claire et navigation intuitive","Mise en ligne et accompagnement"],
+  "E-commerce & Boutiques en Ligne":["Catalogue organisé par catégories","Fiches produits avec visuels","Panier et parcours de commande","Gestion des commandes","Contact et commande WhatsApp","Paiement en ligne selon prestataire disponible"],
+  "Outils de Gestion Sur Mesure":["Tableau de bord d'activité","Suivi des clients et contacts","Gestion de stock et opérations","Formulaires et collecte de données","Rapports et indicateurs","Workflows adaptés à votre organisation"],
+  "Assistant IA & Automatisation":["Assistant de réponses aux questions","Automatisation des tâches répétitives","Orientation des demandes clients","Base de connaissances structurée","Connexion aux outils disponibles","Contrôle humain et suivi des réponses"],
+  "Marketing & Communication Digitale":["Diagnostic de présence numérique","Stratégie de communication","Création de contenus et visuels","Organisation des publications","Campagnes et visibilité digitale","Suivi des résultats et ajustements"],
+  "AMSSS QR Studio":["QR code vers votre site","QR code de catalogue ou menu","Carte de contact numérique","QR code pour réseaux sociaux","Design personnalisé à votre identité","Fichiers prêts à partager et imprimer"]
+ }[s.title]||[s.desc,s.detail];
+ const phases=[
+  {tag:"01 · COMPRENDRE",title:"On part de votre besoin réel",text:"Avant de produire quoi que ce soit, nous échangeons sur votre activité, vos clients et le résultat que vous attendez. Le périmètre et les priorités sont clarifiés avec vous.",list:["Échange et recueil des besoins","Objectifs et public cible","Fonctionnalités prioritaires et budget"]},
+  {tag:"02 · ORGANISER",title:"On construit le plan de la solution",text:"Nous transformons le besoin en une structure lisible : les éléments à créer, leur ordre, les contenus nécessaires et la manière dont le client utilisera la solution.",list:["Architecture et parcours utilisateur","Organisation des pages ou modules","Liste des contenus et éléments à fournir"]},
+  {tag:"03 · CONCEVOIR",title:"On donne forme à votre projet",text:"Nous préparons l'interface, les composants et le fonctionnement. Vous pouvez examiner la direction proposée et demander des ajustements avant la finalisation.",list:["Maquette et identité visuelle","Conception des écrans et interactions","Validation des choix avec vous"]},
+  {tag:"04 · RÉALISER",title:"On teste, on ajuste et on livre",text:"La solution est construite puis vérifiée sur les usages prévus. Après validation, elle est publiée ou remise avec les explications nécessaires à sa prise en main.",list:["Développement et intégration","Tests sur téléphone et ordinateur","Corrections, publication et accompagnement"]}
+ ];
+ let active=0;
+ scene.innerHTML='<div class="room-kicker">'+s.cat+' · EXPÉRIENCE AMSSS</div><h2 class="room-title">'+s.title+'</h2><p class="room-description">'+s.detail+'</p><div class="room-journey"><div class="room-journey-nav" id="roomJourneyNav"></div><div class="room-stage"><section class="room-stage-copy" id="roomStageCopy"></section><section class="room-preview" id="roomPreview"></section></div><div class="room-journey-controls"><button class="secondary" id="roomPrev">← Étape précédente</button><button class="primary" id="roomNext">Étape suivante →</button></div><p class="room-disclaimer">Aperçu pédagogique et illustratif. Le résultat réel est personnalisé selon votre activité, vos contenus et les fonctionnalités validées dans le devis.</p></div><section class="live-demo" id="liveDemo" style="display:none"><div class="live-demo-head"><div><span class="preview-label">À VOUS DE TESTER</span><h3>Explorez un mini site vitrine</h3><p>Changez de rubrique, testez les boutons et réduisez l'écran comme sur un téléphone.</p></div><div class="live-demo-tools"><button type="button" class="active" data-demo-device="desktop">Ordinateur</button><button type="button" data-demo-device="phone">Téléphone</button></div></div><div class="live-demo-frame" id="liveDemoFrame"><div class="live-demo-screen"><div class="live-demo-browser"><i></i><i></i><i></i><span>aperçu.local</span></div><div class="live-demo-site-nav"><div class="live-demo-brand">MAISON EXEMPLE</div><nav class="live-demo-tabs" aria-label="Navigation de démonstration"><button type="button" class="active" data-demo-page="home">Accueil</button><button type="button" data-demo-page="services">Services</button><button type="button" data-demo-page="contact">Contact</button></nav></div><div class="live-demo-content" id="liveDemoContent"></div></div></div><p class="live-demo-feedback" id="liveDemoFeedback" aria-live="polite">Démo interactive : aucun renseignement n'est envoyé ni enregistré.</p></section><div class="room-details"><div class="room-detail"><b>Ce que comprend le service</b><span>'+points.map((p,n)=>("0"+(n+1)+" · "+p)).join("<br>")+'</span></div><div class="room-detail"><b>Notre engagement</b><span>Un périmètre clair, des étapes expliquées, une validation avant livraison et un accompagnement adapté au projet.</span></div></div><div class="room-actions"><button class="primary" id="roomAdd">Ajouter au devis ↗</button><a class="secondary" href="https://wa.me/22788576676?text='+encodeURIComponent("Bonjour AMSSS, je souhaite en savoir plus sur : "+s.title)+'" target="_blank" rel="noopener">Discuter de cette solution</a></div>';
+ const liveDemo=document.getElementById("liveDemo");
+ if(i===0){
+  liveDemo.style.display="block";
+  const frame=document.getElementById("liveDemoFrame"),content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");
+  let demoPage="home";
+  const pages={
+   home:'<div class="live-demo-hero"><small>BIENVENUE CHEZ MAISON EXEMPLE</small><h4>Votre activité mérite une belle vitrine.</h4><p>Présentez votre entreprise, vos services et vos coordonnées dans un espace clair, accessible sur tous les écrans.</p><button type="button" class="live-demo-action" data-demo-go="services">Découvrir nos services</button></div><div class="live-demo-cards"><div class="live-demo-card"><b>Présentation</b><span>Racontez votre activité et vos valeurs.</span></div><div class="live-demo-card"><b>Services</b><span>Expliquez ce que vous proposez.</span></div><div class="live-demo-card"><b>Contact</b><span>Facilitez la prise de contact.</span></div></div>',
+   services:'<div class="live-demo-hero"><small>NOS PRESTATIONS</small><h4>Des solutions pensées pour vous.</h4><p>Cette page peut présenter vos offres, leurs avantages et les informations utiles à vos clients.</p></div><div class="live-demo-cards"><div class="live-demo-card"><b>Service essentiel</b><span>Description claire de votre première offre.</span></div><div class="live-demo-card"><b>Service premium</b><span>Une présentation de votre offre avancée.</span></div><div class="live-demo-card"><b>Accompagnement</b><span>Expliquez comment vous accompagnez vos clients.</span></div></div><p style="font-size:11px;color:#526b82;margin:12px 2px 0">Les offres, textes et visuels seront adaptés à votre entreprise.</p>',
+   contact:'<div class="live-demo-hero"><small>RESTONS EN CONTACT</small><h4>Parlons de votre projet.</h4><p>Sur le vrai site, cette rubrique peut afficher vos coordonnées, horaires, adresse et un moyen direct de vous joindre.</p><a class="live-demo-action" href="https://wa.me/22788576676?text='+encodeURIComponent("Bonjour, je découvre la démonstration AMSSS et souhaite en savoir plus.")+'" target="_blank" rel="noopener">Tester le contact WhatsApp ↗</a></div><div class="live-demo-cards"><div class="live-demo-card"><b>Téléphone</b><span>Votre numéro professionnel</span></div><div class="live-demo-card"><b>Adresse</b><span>Votre localisation</span></div><div class="live-demo-card"><b>Horaires</b><span>Vos heures d'ouverture</span></div></div>'
+  };
+  function renderDemo(){
+   content.innerHTML=pages[demoPage];
+   document.querySelectorAll("[data-demo-page]").forEach(b=>b.classList.toggle("active",b.dataset.demoPage===demoPage));
+   content.querySelectorAll("[data-demo-go]").forEach(b=>b.onclick=()=>{demoPage=b.dataset.demoGo;renderDemo();feedback.textContent="Vous avez ouvert la rubrique Services."});
+  }
+  document.querySelectorAll("[data-demo-page]").forEach(b=>b.onclick=()=>{demoPage=b.dataset.demoPage;renderDemo();feedback.textContent="Rubrique affichée : "+b.textContent+"."});
+  document.querySelectorAll("[data-demo-device]").forEach(b=>b.onclick=()=>{frame.classList.toggle("phone",b.dataset.demoDevice==="phone");document.querySelectorAll("[data-demo-device]").forEach(x=>x.classList.toggle("active",x===b));feedback.textContent=b.dataset.demoDevice==="phone"?"Aperçu en largeur téléphone.":"Aperçu en largeur ordinateur."});
+  renderDemo();
+ } else if(i===1){
+  liveDemo.style.display="block";
+  liveDemo.querySelector(".live-demo-head h3").textContent="Testez une mini-boutique en ligne";
+  liveDemo.querySelector(".live-demo-head p").textContent="Filtrez les articles et simulez l'ajout au panier.";
+  liveDemo.querySelector(".live-demo-tools").innerHTML='<span class="preview-label">CATALOGUE DÉMO</span>';
+  const content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");
+  let category="Tous",cart=0;
+  const products=[["Sac élégant","Mode","18 000 FCFA","👜"],["Parfum signature","Parfums","12 500 FCFA","✧"],["Écouteurs sans fil","Accessoires","15 000 FCFA","◉"],["Montre classique","Mode","22 000 FCFA","⌚"]];
+  function shop(){content.innerHTML='<div class="live-demo-hero"><small>BOUTIQUE EXEMPLE</small><h4>Une sélection pour vous.</h4><p>Un catalogue clair, consultable sur téléphone.</p><b>Panier simulé : '+cart+' article(s)</b></div><div class="chips">'+["Tous","Mode","Parfums","Accessoires"].map(c=>'<button type="button" class="chip '+(category===c?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join("")+'</div><div class="live-demo-cards">'+products.filter(p=>category==="Tous"||p[1]===category).map((p)=>'<div class="live-demo-card"><div style="font-size:28px;margin-bottom:8px">'+p[3]+'</div><b>'+p[0]+'</b><span>'+p[2]+'</span><button type="button" class="live-demo-action" data-cart="'+p[0]+'">Ajouter au panier</button></div>').join("")+'</div>';}
+  shop();content.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;shop();wire();feedback.textContent="Catégorie affichée : "+category});
+  function wire(){content.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;shop();wire()});content.querySelectorAll("[data-cart]").forEach(b=>b.onclick=()=>{cart++;shop();wire();feedback.textContent=b.dataset.cart+" ajouté à votre panier de démonstration."})}
+  wire();
+ } else if(i===2){
+  liveDemo.style.display="block";
+  liveDemo.querySelector(".live-demo-head h3").textContent="Explorez un tableau de bord de gestion";
+  liveDemo.querySelector(".live-demo-head p").textContent="Changez de vue et simulez une opération de stock.";
+  liveDemo.querySelector(".live-demo-tools").innerHTML='<span class="preview-label">GESTION DÉMO</span>';
+  const content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");let view="Résumé",stock=24;
+  function dashboard(){content.innerHTML='<div class="live-demo-hero"><small>ESPACE DE GESTION · EXEMPLE</small><h4>'+view+'</h4><p>Vue illustrative d’un outil interne adapté à votre organisation.</p></div><div class="live-demo-cards"><div class="live-demo-card"><b>Ventes du mois</b><span>485 000 FCFA</span></div><div class="live-demo-card"><b>Articles en stock</b><span>'+stock+'</span></div><div class="live-demo-card"><b>Clients suivis</b><span>38 fiches</span></div></div><div class="chips">'+["Résumé","Stock","Clients"].map(v=>'<button class="chip '+(v===view?'active':'')+'" type="button" data-view="'+v+'">'+v+'</button>').join("")+'</div><div class="live-demo-card"><b>'+ (view==="Stock"?"Gestion du stock":view==="Clients"?"Suivi des clients":"Activité récente")+'</b><span>'+ (view==="Stock"?"Ajustez une quantité pour simuler une entrée de stock.":view==="Clients"?"Fiches clients, historique et prochaines actions.":"Indicateurs synthétiques pour suivre l’activité.")+'</span>'+(view==="Stock"?'<button class="live-demo-action" type="button" id="stockAdd">+ Ajouter 1 unité</button>':"")+'</div>';}
+  function wireDash(){content.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;dashboard();wireDash();feedback.textContent="Vue "+view+" ouverte."});content.querySelector("#stockAdd")?.addEventListener("click",()=>{stock++;dashboard();wireDash();feedback.textContent="Stock de démonstration mis à jour : "+stock+" unités."})}
+  dashboard();wireDash();
+ } else if(i===3){
+  liveDemo.style.display="block";
+  liveDemo.querySelector(".live-demo-head h3").textContent="Discutez avec un assistant virtuel";
+  liveDemo.querySelector(".live-demo-head p").textContent="Choisissez une question pour découvrir une réponse simulée.";
+  liveDemo.querySelector(".live-demo-tools").innerHTML='<span class="preview-label">ASSISTANT DÉMO</span>';
+  const content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");
+  const answers={"Quels sont vos horaires ?":"Nous sommes ouverts du lundi au samedi. Les horaires exacts sont configurés selon votre activité.","Comment passer une commande ?":"Vous pouvez consulter le catalogue, choisir vos articles puis contacter l’équipe pour confirmer la commande.","Où êtes-vous situés ?":"L’adresse et les indications d’accès peuvent être intégrées à la base de connaissances de votre assistant."};
+  content.innerHTML='<div class="live-demo-hero"><small>ASSISTANT AMSSS · SIMULATION</small><h4>Bonjour ! Comment puis-je vous aider ?</h4><p>Essayez une question fréquente ci-dessous.</p></div><div class="live-demo-cards">'+Object.keys(answers).map(q=>'<button type="button" class="live-demo-card" data-question="'+q+'"><b>'+q+'</b><span>Afficher une réponse</span></button>').join("")+'</div><div class="live-demo-card" id="assistantAnswer"><b>Réponse de démonstration</b><span>Sélectionnez une question pour afficher une réponse.</span></div>';
+  content.querySelectorAll("[data-question]").forEach(b=>b.onclick=()=>{content.querySelector("#assistantAnswer").innerHTML='<b>Assistant</b><span>'+answers[b.dataset.question]+'</span>';feedback.textContent="Réponse pré-écrite affichée. Aucun modèle IA ni service externe n'est appelé dans cette démo."});
+ } else if(i===4){
+  liveDemo.style.display="block";
+  liveDemo.querySelector(".live-demo-head h3").textContent="Prévisualisez une campagne digitale";
+  liveDemo.querySelector(".live-demo-head p").textContent="Sélectionnez un format pour voir comment un contenu peut être décliné.";
+  liveDemo.querySelector(".live-demo-tools").innerHTML='<span class="preview-label">STUDIO CRÉATIF</span>';
+  const content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");let format="Publication";
+  function campaign(){content.innerHTML='<div class="live-demo-hero"><small>APERÇU DE CAMPAGNE</small><h4>Faites découvrir votre activité.</h4><p>Un message cohérent, adapté au canal et à votre public.</p></div><div class="chips">'+["Publication","Story","Annonce"].map(x=>'<button type="button" class="chip '+(format===x?'active':'')+'" data-format="'+x+'">'+x+'</button>').join("")+'</div><div class="live-demo-card" style="text-align:center;padding:25px"><small style="color:#168fc5;font-weight:800">VOTRE MARQUE</small><h4 style="color:#18334b;font-size:23px;margin:12px 0">'+(format==="Story"?"Une story courte et directe":format==="Annonce"?"Une annonce avec appel à l'action":"Une publication qui présente votre valeur")+'</h4><p style="color:#526b82;font-size:12px">Visuel, texte et appel à l'action personnalisés selon votre offre.</p><button type="button" class="live-demo-action" id="campaignCta">Découvrir l'offre</button></div>';}
+  function wireCampaign(){content.querySelectorAll("[data-format]").forEach(b=>b.onclick=()=>{format=b.dataset.format;campaign();wireCampaign();feedback.textContent="Format "+format+" sélectionné."});content.querySelector("#campaignCta")?.addEventListener("click",()=>feedback.textContent="Aperçu du bouton d'appel à l'action : le lien final sera défini avec vous.")}
+  campaign();wireCampaign();
+ } else if(i===5){
+  liveDemo.style.display="block";
+  liveDemo.querySelector(".live-demo-head h3").textContent="Configurez un QR code de démonstration";
+  liveDemo.querySelector(".live-demo-head p").textContent="Modifiez le lien et le type de support pour visualiser la configuration.";
+  liveDemo.querySelector(".live-demo-tools").innerHTML='<span class="preview-label">QR STUDIO</span>';
+  const content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");let kind="Site web";
+  content.innerHTML='<div class="live-demo-hero"><small>AMSSS QR STUDIO · EXEMPLE</small><h4>Un accès rapide à vos informations.</h4><p>Choisissez la destination de votre QR code.</p></div><div class="live-demo-card"><label style="display:block;color:#526b82;font-size:11px;margin-bottom:7px">Type de QR code</label><select id="qrKind" style="padding:10px;border-radius:9px;border:1px solid #c6d5e1;width:100%;margin-bottom:12px"><option>Site web</option><option>Catalogue</option><option>Contact</option><option>Réseaux sociaux</option></select><label style="display:block;color:#526b82;font-size:11px;margin-bottom:7px">Lien ou destination (exemple)</label><input id="qrTarget" value="https://exemple.ne" style="padding:10px;border-radius:9px;border:1px solid #c6d5e1;width:100%"><button class="live-demo-action" type="button" id="qrPreview">Actualiser l’aperçu</button><div style="margin:18px auto 0;width:116px;height:116px;border:9px solid white;outline:1px solid #cbd5e1;background:repeating-conic-gradient(#142d46 0 25%,white 0 50%) 0/13px 13px"></div><p id="qrCaption" style="text-align:center;color:#526b82;font-size:11px">QR code fictif · '+kind+'</p></div>';
+  content.querySelector("#qrKind").onchange=e=>kind=e.target.value;
+  content.querySelector("#qrPreview").onclick=()=>{const target=content.querySelector("#qrTarget").value.trim();content.querySelector("#qrCaption").textContent="Aperçu fictif · "+kind+" · "+(target||"destination à définir");feedback.textContent="Configuration de démonstration actualisée. Aucun vrai QR code n'a été généré."};
+ }
+ const nav=document.getElementById("roomJourneyNav"),copy=document.getElementById("roomStageCopy"),preview=document.getElementById("roomPreview");
+ function renderPhase(){
+  nav.innerHTML=phases.map((p,n)=>'<button class="'+(n===active?"active":"")+'" data-phase="'+n+'"><span>ÉTAPE 0'+(n+1)+'</span>'+p.tag.split(" · ")[1]+'</button>').join("");
+  nav.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>{active=+b.dataset.phase;renderPhase()});
+  const p=phases[active];
+  copy.innerHTML='<span class="eyebrow">'+p.tag+'</span><h3>'+p.title+'</h3><p>'+p.text+'</p><ul>'+p.list.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
+  const previewTitle=active===0?"Votre activité, ses besoins et ses clients":active===1?"Le plan des pages et fonctionnalités":active===2?"La maquette de votre future interface":"Un aperçu du résultat final";
+  const previewText=active===0?"Une présentation adaptée à votre entreprise et à vos objectifs.":active===1?"Une navigation simple pour guider les visiteurs vers les bonnes informations.":active===2?"Une identité visuelle cohérente avec votre marque.":"Un site responsive, prêt à présenter vos services et à recevoir des demandes.";
+  const isWeb=i===0;
+  preview.innerHTML='<div class="preview-label">'+(active===3?"APERÇU FINAL":"APERÇU DE CONCEPTION")+'</div><div class="preview-window"><div class="preview-top"><i></i><i></i><i></i></div><div class="preview-page"><div class="preview-nav"><span>'+(isWeb?"VOTRE ENTREPRISE":"ESPACE AMSSS")+'</span><span>'+(isWeb?"ACCUEIL　 SERVICES　 CONTACT":"TABLEAU　 OUTILS　 AIDE")+'</span></div><div class="preview-hero"><small>'+(isWeb?"BIENVENUE CHEZ NOUS":"VOTRE SOLUTION NUMÉRIQUE")+'</small><strong>'+previewTitle+'</strong><p>'+previewText+'</p><span class="preview-cta">'+(isWeb?"Nous contacter":"Découvrir")+'</span></div><div class="preview-cards"><span></span><span></span><span></span></div></div></div><p style="font-size:11px;color:#b9cee0;line-height:1.6;margin:12px 0 0">'+(active===3?"Illustration du rendu attendu : les textes, images, couleurs et rubriques seront remplacés par ceux du client.":"La démonstration évolue avec chaque étape du projet.")+'</p>';
+  document.getElementById("roomPrev").disabled=active===0;
+  document.getElementById("roomNext").textContent=active===3?"Recommencer ↻":"Étape suivante →";
+ }
+ document.getElementById("roomPrev").onclick=()=>{active=Math.max(0,active-1);renderPhase()};
+ document.getElementById("roomNext").onclick=()=>{active=active===3?0:active+1;renderPhase()};
+ renderPhase();
+ room.classList.add("open");room.setAttribute("aria-hidden","false");document.body.classList.add("room-open");
+ document.getElementById("roomAdd").onclick=()=>{closeRoom();addTool(i)};
+}
+function closeRoom(){const room=document.getElementById("amsss-room");room.classList.remove("open");room.setAttribute("aria-hidden","true");document.body.classList.remove("room-open")}
+document.getElementById("roomClose").onclick=closeRoom;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRoom()});
 function addTool(i){if(!quoteData.tools.includes(services[i].title))quoteData.tools.push(services[i].title);buildChecks();updateSummary();go("quote")}
 function buildChecks(){document.getElementById("toolChecks").innerHTML=services.map((s,i)=>'<label><input type="checkbox" value="'+s.title+'" '+(quoteData.tools.includes(s.title)?"checked":"")+'> '+s.title+'</label>').join("");document.querySelectorAll("#toolChecks input").forEach(c=>c.onchange=()=>{quoteData.tools=c.checked?[...quoteData.tools,c.value]:quoteData.tools.filter(x=>x!==c.value);updateSummary()})}
 function renderPortfolio(filter="Tout"){document.getElementById("portfolioFilters").innerHTML=["Tout","E-commerce","Institutionnel"].map(c=>'<button class="chip '+(filter===c?'active':'')+'" data-pfilter="'+c+'">'+c+(c==="Tout"?" (2)":"")+'</button>').join("");document.getElementById("portfolioGrid").innerHTML=portfolio.filter(p=>filter==="Tout"||p[1]===filter).map(p=>'<article class="portfolio"><span class="tag">'+p[1]+'</span><br><strong>'+p[0]+'</strong><p>'+p[3]+'</p><a class="textbtn" href="'+p[2]+'" target="_blank" rel="noopener">Visiter le site ↗</a></article>').join("");document.querySelectorAll("[data-pfilter]").forEach(b=>b.onclick=()=>renderPortfolio(b.dataset.pfilter))}
@@ -131,9 +380,48 @@ const splashMessages=["Bienvenue chez AMSSS. La technologie au service de vos am
 
 
 const revealObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -30px 0px"}):null;
-function observeReveals(){document.querySelectorAll(".section,.step,.service,.pack,.portfolio,.contactitem,.audience-card,.hero-copy,.hero-visual,.section-head").forEach(el=>{el.classList.add("reveal");if(revealObserver)revealObserver.observe(el);else el.classList.add("in-view")})}
+function observeReveals(){document.querySelectorAll(".section,.step,.service,.pack,.portfolio,.contactitem,.audience-card,.hero-copy,.hero-visual,.section-head,.lab-card").forEach((el,i)=>{el.classList.add("reveal");if(el.matches(".service,.pack,.portfolio,.step,.contactitem,.lab-card"))el.style.setProperty("--cin-delay",Math.min(i%6,5)*85+"ms");if(revealObserver)revealObserver.observe(el);else el.classList.add("in-view")})}
 observeReveals();
 window.addEventListener("scroll",()=>{const max=document.documentElement.scrollHeight-window.innerHeight;document.getElementById("scrollProgress").style.width=(max>0?(window.scrollY/max*100):0)+"%"},{passive:true});
+
+
+/* AMSSS Living Motion Engine */
+(()=>{
+ const canvas=document.getElementById("amsss-motion"),clock=document.getElementById("amsssClock");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d",{alpha:true});
+ const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let w=0,h=0,dpr=1,points=[],raf=0,last=0;
+ const pointer={x:-1000,y:-1000};
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.max(18,Math.min(48,Math.round(w*h/26000)));
+  points=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:1+Math.random()*1.5,phase:Math.random()*6.28}));
+ }
+ function draw(t){
+  if(document.hidden){raf=0;return}
+  if(t-last<32){raf=requestAnimationFrame(draw);return}last=t;ctx.clearRect(0,0,w,h);
+  for(let i=0;i<points.length;i++){
+   const p=points[i];p.x+=p.vx;p.y+=p.vy;p.phase+=.012;
+   if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.65+Math.sin(p.phase)*.25),0,Math.PI*2);ctx.fillStyle="rgba(91,199,245,.3)";ctx.fill();
+   for(let j=i+1;j<points.length;j++){const q=points[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<118){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba(70,169,220,"+((1-d/118)*.14)+")";ctx.lineWidth=.7;ctx.stroke()}}
+   const d=Math.hypot(p.x-pointer.x,p.y-pointer.y);if(d<125){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pointer.x,pointer.y);ctx.strokeStyle="rgba(103,211,255,"+((1-d/125)*.22)+")";ctx.stroke()}
+  }
+  raf=requestAnimationFrame(draw);
+ }
+ function start(){if(!reduce&&!raf&&!document.hidden)raf=requestAnimationFrame(draw)}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+ resize();start();window.addEventListener("resize",()=>{resize();start()},{passive:true});
+ document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
+ window.addEventListener("pointermove",e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});
+ window.addEventListener("pointerleave",()=>{pointer.x=-1000;pointer.y=-1000});
+ if(clock){const tick=()=>clock.textContent=new Intl.DateTimeFormat("fr-FR",{timeZone:"Africa/Niamey",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());tick();setInterval(tick,1000)}
+ document.querySelectorAll(".service,.pack,.portfolio,.step,.contactitem,.lab-card").forEach(card=>card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();card.style.setProperty("--mx",(e.clientX-r.left)+"px");card.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true}));
+ const visual=document.querySelector(".hero-visual");
+ if(visual&&window.matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduce){visual.addEventListener("pointermove",e=>{const r=visual.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;visual.style.transform="perspective(900px) rotateX("+(-y*3)+"deg) rotateY("+(x*4)+"deg)"},{passive:true});visual.addEventListener("pointerleave",()=>visual.style.transform="")}
+})();
 
 </script>
 <script src="/pwa-register.js"></script>
