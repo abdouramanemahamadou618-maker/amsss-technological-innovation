@@ -37,6 +37,27 @@ body{background:radial-gradient(ellipse at 14% 12%,#0b477333,transparent 34%),ra
 #liveClock{font-variant-numeric:tabular-nums;color:var(--cyan2)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#amsss-motion{display:none}.reveal{opacity:1;transform:none}}
 @media(max-width:560px){#amsss-motion{opacity:.25}.hero-card{animation-duration:11s}}
+
+/* Interactive service journeys */
+.modalback{overflow:auto;align-items:flex-start}.modal.service-modal{width:min(920px,100%);margin:auto;max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(18px,3vw,30px)}
+.service-modal .modal-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-right:42px}
+.service-modal .journey-intro{color:var(--muted);line-height:1.7;max-width:760px}
+.journey-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.journey-step{border:1px solid var(--line);background:#091a33;color:var(--muted);border-radius:12px;padding:11px 9px;text-align:left;font-size:12px;font-weight:750;min-height:68px}
+.journey-step b{display:block;color:var(--cyan2);font-size:11px;margin-bottom:5px}
+.journey-step.active{background:#0ea5e922;border-color:var(--cyan);color:#fff}
+.journey-body{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.journey-explain,.journey-visual{border:1px solid var(--line);background:#091a33;border-radius:17px;padding:18px;min-width:0}
+.journey-explain h4{font-size:19px;margin:8px 0}.journey-explain p{color:var(--muted);font-size:13px;line-height:1.75}
+.journey-explain ul{padding-left:19px;color:var(--muted);font-size:13px;line-height:1.9}
+.journey-visual{display:flex;flex-direction:column;justify-content:center;min-height:245px;background:radial-gradient(ellipse at 80% 0%,#0ea5e922,transparent 55%),#0b1d38}
+.demo-browser{border:1px solid #3b6085;border-radius:12px;overflow:hidden;background:#f4f7fb;color:#10213a;box-shadow:0 12px 30px #0004}
+.demo-bar{height:24px;background:#dce6f0;display:flex;align-items:center;gap:5px;padding:0 9px}.demo-bar i{width:6px;height:6px;border-radius:50%;background:#8da4ba}
+.demo-site{padding:13px}.demo-nav{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:900;color:#18365b}.demo-hero{margin-top:12px;padding:17px 12px;border-radius:8px;background:linear-gradient(125deg,#0c3157,#1679a8);color:#fff}.demo-hero small{font-size:7px;letter-spacing:1px}.demo-hero strong{display:block;font-size:18px;line-height:1.15;margin:7px 0}.demo-hero p{font-size:8px;line-height:1.5;opacity:.9}.demo-cta{display:inline-block;background:#fff;color:#12385c;border-radius:5px;padding:6px 8px;font-size:8px;font-weight:900}.demo-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.demo-blocks span{height:34px;border-radius:5px;background:#e1ebf4;border:1px solid #cbd9e7}
+.journey-controls{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:16px}.journey-controls button:disabled{opacity:.35;cursor:not-allowed}
+.journey-note{font-size:11px;color:var(--muted2);margin-top:12px}
+@media(max-width:650px){.journey-steps{grid-template-columns:repeat(2,1fr)}.journey-body{grid-template-columns:1fr}.journey-visual{min-height:205px}.service-modal .modal-top{padding-right:36px}}
+
 </style>
 </head>
 <body>
@@ -79,7 +100,46 @@ function go(tab){document.querySelectorAll(".view").forEach(v=>v.classList.toggl
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
 function card(s,i){return '<article class="service" style="animation-delay:'+i*55+'ms"><div class="ico">'+s.icon+'</div><h3>'+s.title+'</h3><p>'+s.desc+'</p><button class="textbtn" data-detail="'+services.indexOf(s)+'">En savoir plus →</button>　<button class="textbtn" data-add="'+services.indexOf(s)+'">+ Ajouter au devis</button></article>'}
 function renderServices(){document.getElementById("homeServices").innerHTML=services.map((s,i)=>card(s,i)).join("");document.getElementById("filters").innerHTML=["Tous","Web & Plateformes","Commerce & Gestion","IA, Marketing & QR"].map(c=>'<button class="chip '+(currentFilter===c?'active':'')+'" data-filter="'+c+'">'+c+'</button>').join("");document.getElementById("serviceGrid").innerHTML=services.filter(s=>currentFilter==="Tous"||s.cat===currentFilter).map((s,i)=>card(s,i)).join("");document.getElementById("packs").innerHTML=packs.map(p=>'<article class="pack"><h3>'+p[0]+'</h3><div class="price pricevalue">'+money(p[1])+'</div><p>'+p[2]+'</p><ul>'+p[3].map(x=>'<li>'+x+'</li>').join("")+'</ul><button class="textbtn" data-pack="'+p[0]+'">Choisir ce pack →</button></article>').join("");document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;renderServices()});document.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>detail(+b.dataset.detail));document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addTool(+b.dataset.add));document.querySelectorAll("[data-pack]").forEach(b=>b.onclick=()=>{quoteData.pack=b.dataset.pack;go("quote");updateSummary()});document.getElementById("showPrices").onchange=e=>document.querySelectorAll(".pricevalue").forEach(p=>p.style.display=e.target.checked?"block":"none")}
-function detail(i){let s=services[i];document.getElementById("modalContent").innerHTML='<span class="eyebrow">'+s.cat+'</span><h3>'+s.title+'</h3><p>'+s.detail+'</p><button class="primary" id="modalAdd">+ Ajouter au devis</button>';document.getElementById("modal").classList.add("open");document.getElementById("modalAdd").onclick=()=>{addTool(i);document.getElementById("modal").classList.remove("open")}}
+const journeys=[
+{label:"Cadrage",title:"Comprendre le besoin",text:"On commence par comprendre l'activité, les clients et le résultat attendu. Cette étape évite de construire un site joli mais inutile.",items:["Échange sur votre activité et vos objectifs","Identification des clients et des informations utiles","Définition des pages et fonctionnalités prioritaires"]},
+{label:"Structure",title:"Organiser le contenu",text:"Nous préparons le plan du site : les pages, les rubriques et le parcours que suivra un visiteur pour trouver une information ou vous contacter.",items:["Accueil, services, à propos et contact selon le besoin","Organisation des textes, photos et appels à l'action","Navigation simple sur téléphone et ordinateur"]},
+{label:"Design",title:"Créer la maquette",text:"Nous définissons l'identité visuelle et l'apparence des écrans avant de finaliser le développement. Vous pouvez valider la direction graphique.",items:["Choix des couleurs, typographies et ambiance","Maquette des écrans principaux","Ajustements après vos retours"]},
+{label:"Livraison",title:"Construire, tester et publier",text:"Le site est intégré, adapté aux écrans, testé puis mis en ligne. Vous recevez le lien à partager à vos clients.",items:["Intégration des pages et des interactions","Tests mobile, ordinateur, liens et formulaire","Publication et vérification finale"]}
+];
+const genericJourneys=[
+["Analyse du besoin","Comprendre vos objectifs, vos utilisateurs et les tâches à simplifier.",["Échange et collecte des besoins","Définition du périmètre","Priorités et critères de réussite"]],
+["Plan de solution","Définir les fonctionnalités, les contenus et le parcours utilisateur.",["Architecture de la solution","Organisation des écrans et données","Validation du fonctionnement attendu"]],
+["Conception","Créer une maquette ou un prototype pour rendre la solution concrète.",["Identité visuelle et interface","Prototype des écrans essentiels","Ajustements avec vos retours"]],
+["Réalisation & tests","Construire, vérifier et préparer la mise en service.",["Développement et intégrations","Tests sur les cas d'usage","Mise en ligne et prise en main"]]
+];
+function detail(i){
+ const s=services[i],isWeb=i===0;
+ const stages=isWeb?journeys:genericJourneys.map((x,n)=>({label:x[0],title:x[0],text:x[1],items:x[2]}));
+ let active=0;
+ const modal=document.getElementById("modal"),content=document.getElementById("modalContent");
+ content.innerHTML='<div class="modal-top"><div><span class="eyebrow">'+s.cat+'</span><h3>'+s.title+'</h3></div></div><p class="journey-intro">'+s.detail+' Découvrez le déroulement du projet, de la première discussion à la livraison.</p><div class="journey-steps" id="journeySteps"></div><div class="journey-body"><section class="journey-explain" id="journeyExplain"></section><section class="journey-visual" id="journeyVisual"></section></div><div class="journey-controls"><button class="secondary" id="journeyPrev">← Précédent</button><button class="primary" id="journeyNext">Étape suivante →</button></div><p class="journey-note">Démonstration illustrative : les écrans et fonctionnalités finaux sont adaptés à chaque client et validés avant réalisation.</p><div class="actions"><button class="primary" id="modalAdd">+ Ajouter ce service au devis</button></div>';
+ const steps=document.getElementById("journeySteps"),explain=document.getElementById("journeyExplain"),visual=document.getElementById("journeyVisual");
+ function renderStage(){
+  steps.innerHTML=stages.map((st,n)=>'<button class="journey-step '+(n===active?'active':'')+'" data-stage="'+n+'"><b>ÉTAPE 0'+(n+1)+'</b>'+st.label+'</button>').join("");
+  steps.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>{active=+b.dataset.stage;renderStage()});
+  const st=stages[active];
+  explain.innerHTML='<span class="eyebrow">ÉTAPE 0'+(active+1)+' / 04</span><h4>'+st.title+'</h4><p>'+st.text+'</p><ul>'+st.items.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
+  if(isWeb){
+   const titles=["Votre activité, clairement présentée","Un parcours simple pour vos visiteurs","Une identité visuelle cohérente","Un site prêt à être partagé"];
+   const descriptions=["Un message d'accueil, votre activité et un contact visible.","Des rubriques organisées pour trouver rapidement l'information.","Une interface lisible, harmonieuse et adaptée à votre marque.","Un rendu final responsive avec vos contenus et vos coordonnées."];
+   visual.innerHTML='<span class="eyebrow">APERÇU DU SITE VITRINE</span><div class="demo-browser"><div class="demo-bar"><i></i><i></i><i></i></div><div class="demo-site"><div class="demo-nav"><span>VOTRE ENTREPRISE</span><span>ACCUEIL　 SERVICES　 CONTACT</span></div><div class="demo-hero"><small>BIENVENUE CHEZ NOUS</small><strong>'+titles[active]+'</strong><p>'+descriptions[active]+'</p><span class="demo-cta">Nous contacter</span></div><div class="demo-blocks"><span></span><span></span><span></span></div></div></div><p style="font-size:11px;color:var(--muted);line-height:1.6;margin:12px 0 0">'+(active===3?"Aperçu de la direction finale : le vrai site sera personnalisé avec le nom, les photos, les couleurs et les informations du client.":"Maquette évolutive : chaque étape ajoute une partie du futur site.")+'</p>';
+  }else{
+   visual.innerHTML='<span class="eyebrow">APERÇU DU RÉSULTAT</span><div style="border:1px solid var(--line);border-radius:13px;padding:18px;background:#102746"><div style="font-size:10px;color:var(--cyan2);font-weight:900;letter-spacing:1px">ESPACE DE DÉMONSTRATION</div><div style="font-size:22px;font-weight:900;margin:12px 0">Votre solution, étape par étape.</div><div style="height:8px;border-radius:9px;background:#19395d;overflow:hidden"><div style="height:100%;width:'+((active+1)*25)+'%;background:linear-gradient(90deg,var(--cyan),var(--green))"></div></div><p style="font-size:12px;color:var(--muted);line-height:1.7">Progression de la démonstration : '+((active+1)*25)+' %. À la livraison, vous disposerez d'une solution configurée selon vos besoins et validée avec vous.</p></div>';
+  }
+  document.getElementById("journeyPrev").disabled=active===0;
+  document.getElementById("journeyNext").textContent=active===3?"Revoir depuis le début ↻":"Étape suivante →";
+ }
+ document.getElementById("journeyPrev").onclick=()=>{active=Math.max(0,active-1);renderStage()};
+ document.getElementById("journeyNext").onclick=()=>{active=active===3?0:active+1;renderStage()};
+ document.getElementById("modalAdd").onclick=()=>{addTool(i);modal.classList.remove("open")};
+ modal.querySelector(".modal").classList.add("service-modal");
+ renderStage();modal.classList.add("open");
+}
 function addTool(i){if(!quoteData.tools.includes(services[i].title))quoteData.tools.push(services[i].title);buildChecks();updateSummary();go("quote")}
 function buildChecks(){document.getElementById("toolChecks").innerHTML=services.map((s,i)=>'<label><input type="checkbox" value="'+s.title+'" '+(quoteData.tools.includes(s.title)?"checked":"")+'> '+s.title+'</label>').join("");document.querySelectorAll("#toolChecks input").forEach(c=>c.onchange=()=>{quoteData.tools=c.checked?[...quoteData.tools,c.value]:quoteData.tools.filter(x=>x!==c.value);updateSummary()})}
 function renderPortfolio(filter="Tout"){document.getElementById("portfolioFilters").innerHTML=["Tout","E-commerce","Institutionnel"].map(c=>'<button class="chip '+(filter===c?'active':'')+'" data-pfilter="'+c+'">'+c+(c==="Tout"?" (2)":"")+'</button>').join("");document.getElementById("portfolioGrid").innerHTML=portfolio.filter(p=>filter==="Tout"||p[1]===filter).map(p=>'<article class="portfolio"><span class="tag">'+p[1]+'</span><br><strong>'+p[0]+'</strong><p>'+p[3]+'</p><a class="textbtn" href="'+p[2]+'" target="_blank" rel="noopener">Visiter le site ↗</a></article>').join("");document.querySelectorAll("[data-pfilter]").forEach(b=>b.onclick=()=>renderPortfolio(b.dataset.pfilter))}
