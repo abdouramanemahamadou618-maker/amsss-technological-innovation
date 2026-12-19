@@ -292,7 +292,6 @@ function detail(i){
   document.querySelectorAll("[data-demo-page]").forEach(b=>b.onclick=()=>{demoPage=b.dataset.demoPage;renderDemo();feedback.textContent="Rubrique affichée : "+b.textContent+"."});
   document.querySelectorAll("[data-demo-device]").forEach(b=>b.onclick=()=>{frame.classList.toggle("phone",b.dataset.demoDevice==="phone");document.querySelectorAll("[data-demo-device]").forEach(x=>x.classList.toggle("active",x===b));feedback.textContent=b.dataset.demoDevice==="phone"?"Aperçu en largeur téléphone.":"Aperçu en largeur ordinateur."});
   renderDemo();
- }
  } else if(i===1){
   liveDemo.style.display="block";
   liveDemo.querySelector(".live-demo-head h3").textContent="Testez une mini-boutique en ligne";
