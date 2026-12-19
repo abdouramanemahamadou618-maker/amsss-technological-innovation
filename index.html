@@ -228,6 +228,8 @@ body.room-open{overflow:hidden}
 </head>
 <body>
 <canvas id="amsss-motion" aria-hidden="true"></canvas>
+<!-- AMSSS_SPLASH_FAILSAFE: ferme le préchargement même si le script principal rencontre une erreur -->
+<script>window.setTimeout(function(){var splash=document.getElementById("splash");if(splash){splash.classList.add("hide");}},8500);</script>
 <div id="splash" role="status" aria-label="Chargement de AMSSS"><div class="splashinner"><div class="splashlogo"><span class="wave"></span><span class="wave two"></span><img id="splashLogo" src="/logo.svg" width="108" height="108" alt="Logo AMSSS" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='/icon-192.png';"></div><h2>AMSSS Technological Innovation</h2><p class="splashmessage" id="splashMessage" aria-live="polite">Bienvenue chez AMSSS. La technologie au service de vos ambitions.</p><div class="bar"><span></span></div></div></div>
 <div class="scroll-progress" id="scrollProgress"></div><div class="app">
 <header><div class="wrap head"><a class="brand" href="#" data-tab="home"><img src="/logo.svg" alt=""><span>AMSSS Technological Innovation<small>LA TECHNOLOGIE AU SERVICE DE VOS AMBITIONS</small></span></a><nav class="desktop-nav" id="desktopNav"><button class="tabbtn active" data-tab="home">Accueil</button><button class="tabbtn" data-tab="services">Services</button><button class="tabbtn" data-tab="portfolio">Portfolio</button><button class="tabbtn" data-tab="training">Academy</button><button class="tabbtn" data-tab="quote">Devis</button></nav><button class="install" id="installBtn">Installer</button></div></header>
