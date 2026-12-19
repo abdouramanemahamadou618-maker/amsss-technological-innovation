@@ -293,6 +293,55 @@ function detail(i){
   document.querySelectorAll("[data-demo-device]").forEach(b=>b.onclick=()=>{frame.classList.toggle("phone",b.dataset.demoDevice==="phone");document.querySelectorAll("[data-demo-device]").forEach(x=>x.classList.toggle("active",x===b));feedback.textContent=b.dataset.demoDevice==="phone"?"Aperçu en largeur téléphone.":"Aperçu en largeur ordinateur."});
   renderDemo();
  }
+ } else if(i===1){
+  liveDemo.style.display="block";
+  liveDemo.querySelector(".live-demo-head h3").textContent="Testez une mini-boutique en ligne";
+  liveDemo.querySelector(".live-demo-head p").textContent="Filtrez les articles et simulez l'ajout au panier.";
+  liveDemo.querySelector(".live-demo-tools").innerHTML='<span class="preview-label">CATALOGUE DÉMO</span>';
+  const content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");
+  let category="Tous",cart=0;
+  const products=[["Sac élégant","Mode","18 000 FCFA","👜"],["Parfum signature","Parfums","12 500 FCFA","✧"],["Écouteurs sans fil","Accessoires","15 000 FCFA","◉"],["Montre classique","Mode","22 000 FCFA","⌚"]];
+  function shop(){content.innerHTML='<div class="live-demo-hero"><small>BOUTIQUE EXEMPLE</small><h4>Une sélection pour vous.</h4><p>Un catalogue clair, consultable sur téléphone.</p><b>Panier simulé : '+cart+' article(s)</b></div><div class="chips">'+["Tous","Mode","Parfums","Accessoires"].map(c=>'<button type="button" class="chip '+(category===c?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join("")+'</div><div class="live-demo-cards">'+products.filter(p=>category==="Tous"||p[1]===category).map((p)=>'<div class="live-demo-card"><div style="font-size:28px;margin-bottom:8px">'+p[3]+'</div><b>'+p[0]+'</b><span>'+p[2]+'</span><button type="button" class="live-demo-action" data-cart="'+p[0]+'">Ajouter au panier</button></div>').join("")+'</div>';}
+  shop();content.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;shop();wire();feedback.textContent="Catégorie affichée : "+category});
+  function wire(){content.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;shop();wire()});content.querySelectorAll("[data-cart]").forEach(b=>b.onclick=()=>{cart++;shop();wire();feedback.textContent=b.dataset.cart+" ajouté à votre panier de démonstration."})}
+  wire();
+ } else if(i===2){
+  liveDemo.style.display="block";
+  liveDemo.querySelector(".live-demo-head h3").textContent="Explorez un tableau de bord de gestion";
+  liveDemo.querySelector(".live-demo-head p").textContent="Changez de vue et simulez une opération de stock.";
+  liveDemo.querySelector(".live-demo-tools").innerHTML='<span class="preview-label">GESTION DÉMO</span>';
+  const content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");let view="Résumé",stock=24;
+  function dashboard(){content.innerHTML='<div class="live-demo-hero"><small>ESPACE DE GESTION · EXEMPLE</small><h4>'+view+'</h4><p>Vue illustrative d’un outil interne adapté à votre organisation.</p></div><div class="live-demo-cards"><div class="live-demo-card"><b>Ventes du mois</b><span>485 000 FCFA</span></div><div class="live-demo-card"><b>Articles en stock</b><span>'+stock+'</span></div><div class="live-demo-card"><b>Clients suivis</b><span>38 fiches</span></div></div><div class="chips">'+["Résumé","Stock","Clients"].map(v=>'<button class="chip '+(v===view?'active':'')+'" type="button" data-view="'+v+'">'+v+'</button>').join("")+'</div><div class="live-demo-card"><b>'+ (view==="Stock"?"Gestion du stock":view==="Clients"?"Suivi des clients":"Activité récente")+'</b><span>'+ (view==="Stock"?"Ajustez une quantité pour simuler une entrée de stock.":view==="Clients"?"Fiches clients, historique et prochaines actions.":"Indicateurs synthétiques pour suivre l’activité.")+'</span>'+(view==="Stock"?'<button class="live-demo-action" type="button" id="stockAdd">+ Ajouter 1 unité</button>':"")+'</div>';}
+  function wireDash(){content.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;dashboard();wireDash();feedback.textContent="Vue "+view+" ouverte."});content.querySelector("#stockAdd")?.addEventListener("click",()=>{stock++;dashboard();wireDash();feedback.textContent="Stock de démonstration mis à jour : "+stock+" unités."})}
+  dashboard();wireDash();
+ } else if(i===3){
+  liveDemo.style.display="block";
+  liveDemo.querySelector(".live-demo-head h3").textContent="Discutez avec un assistant virtuel";
+  liveDemo.querySelector(".live-demo-head p").textContent="Choisissez une question pour découvrir une réponse simulée.";
+  liveDemo.querySelector(".live-demo-tools").innerHTML='<span class="preview-label">ASSISTANT DÉMO</span>';
+  const content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");
+  const answers={"Quels sont vos horaires ?":"Nous sommes ouverts du lundi au samedi. Les horaires exacts sont configurés selon votre activité.","Comment passer une commande ?":"Vous pouvez consulter le catalogue, choisir vos articles puis contacter l’équipe pour confirmer la commande.","Où êtes-vous situés ?":"L’adresse et les indications d’accès peuvent être intégrées à la base de connaissances de votre assistant."};
+  content.innerHTML='<div class="live-demo-hero"><small>ASSISTANT AMSSS · SIMULATION</small><h4>Bonjour ! Comment puis-je vous aider ?</h4><p>Essayez une question fréquente ci-dessous.</p></div><div class="live-demo-cards">'+Object.keys(answers).map(q=>'<button type="button" class="live-demo-card" data-question="'+q+'"><b>'+q+'</b><span>Afficher une réponse</span></button>').join("")+'</div><div class="live-demo-card" id="assistantAnswer"><b>Réponse de démonstration</b><span>Sélectionnez une question pour afficher une réponse.</span></div>';
+  content.querySelectorAll("[data-question]").forEach(b=>b.onclick=()=>{content.querySelector("#assistantAnswer").innerHTML='<b>Assistant</b><span>'+answers[b.dataset.question]+'</span>';feedback.textContent="Réponse pré-écrite affichée. Aucun modèle IA ni service externe n'est appelé dans cette démo."});
+ } else if(i===4){
+  liveDemo.style.display="block";
+  liveDemo.querySelector(".live-demo-head h3").textContent="Prévisualisez une campagne digitale";
+  liveDemo.querySelector(".live-demo-head p").textContent="Sélectionnez un format pour voir comment un contenu peut être décliné.";
+  liveDemo.querySelector(".live-demo-tools").innerHTML='<span class="preview-label">STUDIO CRÉATIF</span>';
+  const content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");let format="Publication";
+  function campaign(){content.innerHTML='<div class="live-demo-hero"><small>APERÇU DE CAMPAGNE</small><h4>Faites découvrir votre activité.</h4><p>Un message cohérent, adapté au canal et à votre public.</p></div><div class="chips">'+["Publication","Story","Annonce"].map(x=>'<button type="button" class="chip '+(format===x?'active':'')+'" data-format="'+x+'">'+x+'</button>').join("")+'</div><div class="live-demo-card" style="text-align:center;padding:25px"><small style="color:#168fc5;font-weight:800">VOTRE MARQUE</small><h4 style="color:#18334b;font-size:23px;margin:12px 0">'+(format==="Story"?"Une story courte et directe":format==="Annonce"?"Une annonce avec appel à l'action":"Une publication qui présente votre valeur")+'</h4><p style="color:#526b82;font-size:12px">Visuel, texte et appel à l'action personnalisés selon votre offre.</p><button type="button" class="live-demo-action" id="campaignCta">Découvrir l'offre</button></div>';}
+  function wireCampaign(){content.querySelectorAll("[data-format]").forEach(b=>b.onclick=()=>{format=b.dataset.format;campaign();wireCampaign();feedback.textContent="Format "+format+" sélectionné."});content.querySelector("#campaignCta")?.addEventListener("click",()=>feedback.textContent="Aperçu du bouton d'appel à l'action : le lien final sera défini avec vous.")}
+  campaign();wireCampaign();
+ } else if(i===5){
+  liveDemo.style.display="block";
+  liveDemo.querySelector(".live-demo-head h3").textContent="Configurez un QR code de démonstration";
+  liveDemo.querySelector(".live-demo-head p").textContent="Modifiez le lien et le type de support pour visualiser la configuration.";
+  liveDemo.querySelector(".live-demo-tools").innerHTML='<span class="preview-label">QR STUDIO</span>';
+  const content=document.getElementById("liveDemoContent"),feedback=document.getElementById("liveDemoFeedback");let kind="Site web";
+  content.innerHTML='<div class="live-demo-hero"><small>AMSSS QR STUDIO · EXEMPLE</small><h4>Un accès rapide à vos informations.</h4><p>Choisissez la destination de votre QR code.</p></div><div class="live-demo-card"><label style="display:block;color:#526b82;font-size:11px;margin-bottom:7px">Type de QR code</label><select id="qrKind" style="padding:10px;border-radius:9px;border:1px solid #c6d5e1;width:100%;margin-bottom:12px"><option>Site web</option><option>Catalogue</option><option>Contact</option><option>Réseaux sociaux</option></select><label style="display:block;color:#526b82;font-size:11px;margin-bottom:7px">Lien ou destination (exemple)</label><input id="qrTarget" value="https://exemple.ne" style="padding:10px;border-radius:9px;border:1px solid #c6d5e1;width:100%"><button class="live-demo-action" type="button" id="qrPreview">Actualiser l’aperçu</button><div style="margin:18px auto 0;width:116px;height:116px;border:9px solid white;outline:1px solid #cbd5e1;background:repeating-conic-gradient(#142d46 0 25%,white 0 50%) 0/13px 13px"></div><p id="qrCaption" style="text-align:center;color:#526b82;font-size:11px">QR code fictif · '+kind+'</p></div>';
+  content.querySelector("#qrKind").onchange=e=>kind=e.target.value;
+  content.querySelector("#qrPreview").onclick=()=>{const target=content.querySelector("#qrTarget").value.trim();content.querySelector("#qrCaption").textContent="Aperçu fictif · "+kind+" · "+(target||"destination à définir");feedback.textContent="Configuration de démonstration actualisée. Aucun vrai QR code n'a été généré."};
+ }
  const nav=document.getElementById("roomJourneyNav"),copy=document.getElementById("roomStageCopy"),preview=document.getElementById("roomPreview");
  function renderPhase(){
   nav.innerHTML=phases.map((p,n)=>'<button class="'+(n===active?"active":"")+'" data-phase="'+n+'"><span>ÉTAPE 0'+(n+1)+'</span>'+p.tag.split(" · ")[1]+'</button>').join("");
