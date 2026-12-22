@@ -238,6 +238,34 @@ html,body{max-width:100%;overflow-x:hidden}
 }
 .hero-copy.reveal,.hero-visual.reveal{filter:none}
 .hero-copy.reveal.in-view,.hero-visual.reveal.in-view{opacity:1;transform:none;filter:none}
+
+/* SPECTRAL-INSPIRED VISUAL POLISH — AMSSS identity preserved */
+:root{--amsss-glass:rgba(9,25,49,.72);--amsss-glow:rgba(56,189,248,.22)}
+body{background:radial-gradient(ellipse at 82% 13%,rgba(42,121,201,.18),transparent 34%),radial-gradient(ellipse at 8% 42%,rgba(13,148,190,.12),transparent 32%),linear-gradient(145deg,#061225 0%,#0b1d3a 54%,#07162c 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.28;background-image:linear-gradient(rgba(104,190,235,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(104,190,235,.075) 1px,transparent 1px);background-size:74px 74px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+header{top:10px;background:transparent;border:0;backdrop-filter:none}
+header .head{height:76px;padding:0 18px;border:1px solid rgba(120,201,245,.3);border-radius:28px;background:linear-gradient(115deg,rgba(245,250,255,.97),rgba(225,240,255,.9));color:#08172d;box-shadow:0 18px 50px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.9);backdrop-filter:blur(24px)}
+.brand{color:#08172d}.brand small{color:#526c89}.tabbtn{color:#526780}.tabbtn.active,.tabbtn:hover{background:rgba(14,165,233,.14);color:#075985}
+.install{box-shadow:0 8px 24px rgba(2,132,199,.28)}
+.hero{isolation:isolate}.hero:before{background:radial-gradient(circle,rgba(14,165,233,.28),rgba(14,165,233,0) 68%);filter:blur(38px)}.hero:after{background:radial-gradient(circle,rgba(99,102,241,.18),transparent 68%);filter:blur(42px)}
+.hero h1 em{background:linear-gradient(105deg,#9b8cff 0%,#4da8ff 48%,#28d4e8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero-visual{filter:drop-shadow(0 24px 42px rgba(0,0,0,.22))}.hero-photo{border:1px solid rgba(125,211,252,.38);box-shadow:0 28px 75px rgba(0,0,0,.38),0 0 0 8px rgba(56,189,248,.035)}
+.visual-chip{background:linear-gradient(120deg,#f8fbff,#dceeff);border:1px solid rgba(56,189,248,.28);box-shadow:0 14px 40px rgba(0,0,0,.24)}
+.visual-label{background:linear-gradient(135deg,rgba(8,31,62,.86),rgba(19,57,105,.76));border-color:rgba(125,211,252,.4);box-shadow:0 18px 45px rgba(0,0,0,.32)}
+.service,.panel,.pack,.portfolio,.lab-card,.step,.audience-card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(20,48,86,.94),rgba(9,27,53,.96));border-color:rgba(89,183,235,.25);box-shadow:0 16px 42px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035)}
+.service:before,.pack:before,.portfolio:before,.lab-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.16),transparent 65%);transition:opacity .25s}
+.service:hover:before,.pack:hover:before,.portfolio:hover:before,.lab-card:hover:before{opacity:1}
+.service:hover,.pack:hover,.portfolio:hover,.lab-card:hover{transform:translateY(-6px);border-color:rgba(103,211,255,.62);box-shadow:0 22px 50px rgba(0,0,0,.26),0 0 28px rgba(14,165,233,.09)}
+.ico{background:linear-gradient(135deg,rgba(99,102,241,.24),rgba(14,165,233,.2));border:1px solid rgba(125,211,252,.22);box-shadow:0 8px 22px rgba(14,165,233,.12)}
+.primary{background:linear-gradient(110deg,#2563eb,#0ea5e9 55%,#22b8cf);box-shadow:0 12px 30px rgba(14,165,233,.25)}
+.secondary{background:rgba(15,42,75,.72);backdrop-filter:blur(12px)}
+.marquee{background:linear-gradient(90deg,rgba(9,27,47,.72),rgba(18,48,83,.64),rgba(9,27,47,.72));border-color:rgba(103,211,255,.2)}
+.section-head h2{letter-spacing:-1.3px}.section-head h2:after{content:"";display:block;width:54px;height:3px;margin-top:12px;border-radius:8px;background:linear-gradient(90deg,#8b82ff,#38bdf8)}
+.amsss-live-clock{border:1px solid rgba(103,211,255,.24);background:rgba(7,22,43,.68);backdrop-filter:blur(16px);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.intro{border-color:rgba(103,211,255,.3);background:rgba(13,37,68,.76);backdrop-filter:blur(16px)}
+@media(max-width:560px){header{top:8px}header .head{height:68px;padding:0 12px;border-radius:25px;gap:8px}.brand{gap:8px}.brand span{font-size:11px}.brand small{font-size:8px;letter-spacing:.65px}.head>.install{font-size:11px;padding:9px 10px}.hero h1 em{background-image:linear-gradient(105deg,#a89aff,#55b9ff,#30d9e8)}}
+@media(prefers-reduced-motion:reduce){body:before{display:none}.service,.pack,.portfolio,.lab-card{transition:none}}
+
 </style>
 </head>
 <body>
