@@ -356,6 +356,20 @@ header{background:rgba(5,14,30,.64);border-bottom-color:rgba(91,199,245,.2);back
 @media(max-width:760px){.hero{min-height:auto;padding:48px 0 40px;grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(40px,11vw,60px)}.hero-visual{max-width:590px;margin:0 auto}.head:before{inset:6px -5px}.section-head h2{font-size:clamp(29px,8vw,40px)}}
 @media(hover:none){.service:hover,.pack:hover,.portfolio:hover,.lab-card:hover,.step:hover,.audience-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal:not(.in-view){opacity:1;transform:none}}
+
+/* Navigation mobile inspirée de MyNita, adaptée aux rubriques AMSSS */
+@media(max-width:560px){
+ .app{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ .bottomnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:0;position:fixed;left:0;right:0;bottom:0;z-index:50;min-height:88px;padding:12px 8px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(115deg,#07518e,#0863a7);border:0;border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.22);backdrop-filter:blur(18px)}
+ .bottomnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:62px;padding:3px 1px;background:transparent;border:0;border-radius:13px;color:rgba(255,255,255,.92);font-size:10px;font-weight:750;letter-spacing:.05px;transition:color .2s,transform .2s}
+ .bottomnav button .nav-icon{display:grid;place-items:center;height:27px;font-size:25px;line-height:1;font-weight:500;color:#fff}
+ .bottomnav button .nav-label{display:block;white-space:nowrap;font-size:10px;line-height:1.2}
+ .bottomnav button.active{color:#ffad58;background:transparent}
+ .bottomnav button.active .nav-icon{color:#ff9b45;transform:translateY(-1px)}
+ .bottomnav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+ .float-wa{bottom:calc(106px + env(safe-area-inset-bottom))}
+}
+@media(min-width:561px){.bottomnav{display:none}}
 </style>
 </head>
 <body>
@@ -405,7 +419,13 @@ header{background:rgba(5,14,30,.64);border-bottom-color:rgba(91,199,245,.2);back
 <section class="view" id="contact"><div class="section-head"><span class="eyebrow">Parlons de votre projet</span><h2>Contact AMSSS</h2><p>Une question, une idée ou un besoin ? Nous sommes disponibles pour échanger.</p></div><div class="contactgrid"><div class="contactitem"><small>WHATSAPP</small><strong>+227 88 57 66 76</strong><p><a class="textbtn" href="https://wa.me/22788576676" target="_blank" rel="noopener">Ouvrir WhatsApp ↗</a></p></div><div class="contactitem"><small>ADRESSE E-MAIL</small><strong>amsss.tech@gmail.com</strong><p><button class="textbtn" id="copyEmail">Copier l'adresse</button></p></div><div class="contactitem"><small>SITE WEB</small><strong>amsss.pages.dev</strong><p><a class="textbtn" href="https://amsss.pages.dev">Ouvrir le site ↗</a></p></div><div class="contactitem"><small>RÉSEAUX SOCIAUX</small><strong>@amsss.tech · AMSSS Technological Innovation</strong><p style="color:var(--muted);font-size:12px">TikTok · Facebook</p></div></div><div class="panel" style="margin-top:18px;display:flex;gap:25px;align-items:center;flex-wrap:wrap"><img class="qr" src="/qr-amsss.png" alt="QR code vers AMSSS Technological Innovation"><div><span class="eyebrow">Scannez pour nous retrouver</span><h3>Le site AMSSS en un scan</h3><p style="color:var(--muted);font-size:13px">Ce QR code ouvre directement le site AMSSS. Scannez-le pour découvrir nos services et nous contacter.</p><button class="secondary" id="downloadQr">Ouvrir le QR code</button></div></div></section>
 </main>
 <footer><div class="wrap">© 2026 AMSSS Technological Innovation · La technologie au service de vos ambitions.<br><span style="color:#94B4D6">Niamey, Niger · Développé par AMSSS Technological Innovation</span><nav class="legal-links" aria-label="Informations légales"><a href="/politique-confidentialite.html">Confidentialité</a><a href="/conditions-generales.html">Conditions générales</a><button type="button" id="manageCookies">Gérer les cookies</button></nav></div></footer>
-<nav class="bottomnav" id="bottomNav"><button class="active" data-tab="home"><span>⌂</span>Accueil</button><button data-tab="services"><span>✧</span>Services</button><button data-tab="portfolio"><span>▦</span>Portfolio</button><button data-tab="training"><span>✦</span>Academy</button><button data-tab="quote"><span>☷</span>Devis</button></nav>
+<nav class="bottomnav" id="bottomNav" aria-label="Navigation principale">
+<button class="active" data-tab="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Accueil</span></button>
+<button data-tab="services"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-label">Services</span></button>
+<button data-tab="portfolio"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Projets</span></button>
+<button data-tab="training"><span class="nav-icon" aria-hidden="true">✧</span><span class="nav-label">Academy</span></button>
+<button data-tab="quote"><span class="nav-icon" aria-hidden="true">☷</span><span class="nav-label">Devis</span></button>
+</nav>
 </div>
 <a class="float-wa" href="https://wa.me/22788576676" target="_blank" rel="noopener" aria-label="Contacter AMSSS sur WhatsApp">◉ WhatsApp</a>
 <div id="amsss-room" aria-hidden="true"><div class="room-backdrop"></div><div class="room-door"></div><article class="room-content"><button class="room-close" id="roomClose" aria-label="Fermer et revenir">← Retour</button><div id="roomScene"></div></article></div>
