@@ -615,4 +615,40 @@ document.querySelectorAll('.service,.pack,.portfolio,.lab-card,.step,.audience-c
 })();
 </script>
 
+
+<style id="amsss-touchlight-glass">
+/* AMSSS — Touchlight, verre dépoli et profondeur */
+body:after{
+ background:radial-gradient(430px circle at var(--pointer-x,50vw) var(--pointer-y,25vh),rgba(74,204,255,.16),rgba(48,211,174,.055) 34%,transparent 72%);
+ opacity:.95;transition:opacity .25s ease
+}
+.service,.pack,.portfolio,.lab-card,.step,.contactitem,.audience-card,.visual-label,.install-card{
+ backdrop-filter:blur(16px) saturate(135%);
+ -webkit-backdrop-filter:blur(16px) saturate(135%);
+}
+.service,.pack,.portfolio,.lab-card,.step,.contactitem{
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.service:before,.pack:before,.portfolio:before,.lab-card:before,.step:before,.contactitem:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(103,211,255,.13),transparent 68%);
+ opacity:.85;z-index:-1
+}
+@media(hover:none),(pointer:coarse){
+ body:after{background:radial-gradient(330px circle at var(--pointer-x,50vw) var(--pointer-y,25vh),rgba(74,204,255,.19),rgba(48,211,174,.07) 38%,transparent 75%)}
+ .service,.pack,.portfolio,.lab-card,.step,.contactitem,.audience-card{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:after{transition:none}
+}
+</style>
+
+<script id="amsss-touchlight-mobile">
+/* Le halo suit aussi le doigt sur écran tactile; aucun suivi permanent. */
+(()=>{const root=document.documentElement;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;
+let queued=false,x=innerWidth*.5,y=innerHeight*.25;
+const move=e=>{if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;x=e.clientX;y=e.clientY;if(!queued){queued=true;requestAnimationFrame(()=>{root.style.setProperty('--pointer-x',x+'px');root.style.setProperty('--pointer-y',y+'px');queued=false})}};
+addEventListener('pointerdown',move,{passive:true});addEventListener('pointermove',move,{passive:true});
+})();
+</script>
 </body></html>
