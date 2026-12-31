@@ -651,4 +651,80 @@ const move=e=>{if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;x=e.clie
 addEventListener('pointerdown',move,{passive:true});addEventListener('pointermove',move,{passive:true});
 })();
 </script>
+
+<style id="amsss-frosted-glass-v2">
+/* AMSSS — Sahelian frosted glass v2
+   Progressive enhancement: translucent fallback first, blur only when supported. */
+:root{
+  --glass-bg:rgba(12,30,51,.64);
+  --glass-bg-strong:rgba(8,23,42,.78);
+  --glass-edge:rgba(180,220,242,.19);
+  --glass-edge-light:rgba(220,244,255,.28);
+  --glass-shadow:0 18px 48px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.055);
+  --glass-blur:14px;
+}
+header{
+  background:rgba(5,16,30,.72);
+  border-bottom:1px solid rgba(126,202,235,.2);
+  box-shadow:0 12px 34px rgba(0,0,0,.13);
+}
+.head:before{border-color:rgba(160,215,241,.16);background:linear-gradient(110deg,rgba(255,255,255,.025),transparent 55%)}
+.hero-kicker,.hero-proof span,.orbit-node,.orbit-coordinate,.amsss-live-clock,.intro,
+.visual-label,.secondary,.marquee,.install-card,.contactitem,.modal,.summary,.faq details{
+  border:1px solid var(--glass-edge);
+  background:linear-gradient(135deg,rgba(19,48,73,.68),rgba(7,24,43,.72));
+  box-shadow:var(--glass-shadow);
+}
+.orbit-core{
+  background:radial-gradient(circle at 30% 22%,rgba(59,137,171,.88),rgba(15,48,70,.9) 48%,rgba(5,20,34,.96) 100%);
+  border-color:rgba(132,222,205,.55);
+  box-shadow:0 0 0 10px rgba(64,194,162,.045),0 0 0 24px rgba(64,194,162,.025),0 0 70px rgba(35,179,147,.2),inset 0 1px rgba(255,255,255,.2);
+}
+.service,.pack,.portfolio,.lab-card,.step,.audience-card,.contactitem,.panel{
+  background:linear-gradient(145deg,rgba(21,48,67,.72),rgba(7,24,40,.78));
+  border:1px solid var(--glass-edge);
+  box-shadow:var(--glass-shadow);
+}
+.service:after,.pack:after,.portfolio:after,.lab-card:after{
+  background:linear-gradient(130deg,rgba(205,241,244,.34),transparent 38%,rgba(69,190,157,.2));
+  opacity:.38;
+}
+.service:hover,.pack:hover,.portfolio:hover,.lab-card:hover{
+  border-color:rgba(119,220,196,.48);
+  box-shadow:0 24px 56px rgba(0,0,0,.28),0 0 24px rgba(55,190,157,.08);
+}
+.ico{background:linear-gradient(135deg,rgba(57,151,165,.22),rgba(51,178,137,.16));border-color:rgba(129,221,193,.25)}
+.secondary{color:#eaf7f5;border-color:rgba(145,216,202,.3)}
+.primary{box-shadow:0 12px 30px rgba(16,151,142,.2),inset 0 1px rgba(255,255,255,.18)}
+.visual-chip{background:rgba(226,241,237,.92);color:#102b35;border:1px solid rgba(255,255,255,.55)}
+.visual-label{background:linear-gradient(135deg,rgba(7,30,43,.78),rgba(12,58,58,.68));border-color:rgba(151,225,204,.34)}
+.bottomnav{
+  background:rgba(5,19,31,.82);
+  border-top:1px solid rgba(145,210,203,.2);
+  box-shadow:0 -12px 32px rgba(0,0,0,.2);
+}
+.modalback{background:rgba(1,10,17,.68)}
+.modal{background:linear-gradient(145deg,rgba(19,47,66,.94),rgba(6,22,38,.96));border-color:var(--glass-edge-light)}
+.field input,.field select,.field textarea{background:rgba(4,20,34,.72);border-color:rgba(156,207,213,.25)}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #7de2c1;outline-offset:3px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header,.hero-kicker,.hero-proof span,.orbit-node,.amsss-live-clock,.intro,
+  .visual-label,.secondary,.marquee,.install-card,.service,.pack,.portfolio,
+  .lab-card,.step,.audience-card,.contactitem,.panel,.bottomnav,.modal,.faq details{
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(128%);
+    backdrop-filter:blur(var(--glass-blur)) saturate(128%);
+  }
+  .bottomnav{-webkit-backdrop-filter:blur(18px) saturate(135%);backdrop-filter:blur(18px) saturate(135%)}
+}
+@media(max-width:760px){
+  :root{--glass-blur:11px}
+  header{background:rgba(5,16,30,.82)}
+  .service,.pack,.portfolio,.lab-card,.step,.audience-card,.contactitem,.panel{box-shadow:0 12px 30px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.045)}
+  .bottomnav{background:rgba(5,19,31,.9)}
+}
+@media(hover:none),(pointer:coarse){.service:hover,.pack:hover,.portfolio:hover,.lab-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.service,.pack,.portfolio,.lab-card,.secondary{transition:none!important}}
+</style>
+
 </body></html>
